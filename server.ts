@@ -18,6 +18,8 @@ import { COUNTRIES, statesOf, citiesOf } from "./places.js";
 import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
 import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
+import { getMarks, postMarks } from "./mockMarksAdmin.js";
+import type { MarksStore } from "./mockMarksAdmin.js";
 import { GOOGLE_REVIEW_URL } from "./feedbackConfig.js";
 import { simulateStandardReaction } from "./reactionEngine.js";
 
@@ -9061,6 +9063,45 @@ function buildApp(): express.Express {
         result: t.maxMarks ? resultFor(t.id, t.maxMarks) : null,
       })),
     });
+  });
+
+  // ── The teacher's marks sheet for the mock tests (admin panel: "Enter Mock Test Marks") ──
+  // The saving and publishing itself is in mockMarksAdmin.ts; here it is joined to the private storage and the class list.
+  const marksStore: MarksStore = {
+    // A file that does not exist yet reads as null; any other failure throws, so that a passing storage fault can never
+    // make a publish overwrite the results with nothing.
+    async read(name) {
+      const bucket = supabase.storage.from("downloads");
+      const { data: found, error: listError } = await bucket.list("", { limit: 100, search: name });
+      if (listError) throw new Error(listError.message);
+      if (!(found || []).some((f) => f.name === name)) return null;
+      const { data: blob, error } = await bucket.download(name);
+      if (error || !blob) throw new Error(error?.message || "empty download");
+      return await blob.text();
+    },
+    async write(name, text) {
+      const { error } = await supabase.storage.from("downloads").upload(name, Buffer.from(text), { contentType: "application/json", upsert: true });
+      if (error) throw new Error(error.message);
+    },
+    async classNames() {
+      const { data, error } = await supabase.from("users").select("name").eq("student_class", MOCK_SERIES.classLabel).eq("role", "student").eq("status", "approved");
+      if (error) throw new Error(error.message);
+      return (data || []).map((u: any) => String(u.name || "").trim()).filter(Boolean);
+    },
+  };
+
+  app.get("/api/admin/mock-marks", async (req, res) => {
+    if (!checkAdminAuth(req, res)) return;
+    const reply = await getMarks(marksStore, String(req.query.testId || ""));
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(reply.status).json(reply.body);
+  });
+
+  app.post("/api/admin/mock-marks", async (req, res) => {
+    if (!checkAdminAuth(req, res)) return;
+    const reply = await postMarks(marksStore, req.body);
+    if (reply.body?.published) mockResultsCache = null;
+    return res.status(reply.status).json(reply.body);
   });
 
   // ── COMPLAINTS, FEEDBACK & TESTIMONIALS ──

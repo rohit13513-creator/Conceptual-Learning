@@ -8,6 +8,7 @@ const ProfileCenter = lazyView(() => import('./components/ProfileCenter'));
 const StudentProfileCard = lazyView(() => import('./components/StudentProfileCard'));
 const AdminSchoolProgress = lazyView(() => import('./components/AdminSchoolProgress'));
 const AdminFeedback = lazyView(() => import('./components/AdminFeedback'));
+const AdminMockMarks = lazyView(() => import('./components/AdminMockMarks'));
 import { peekBank, loadBank } from './data/banks';
 import type { Bank } from './data/bankTypes';
 import OpticsCanvas, {
@@ -8868,6 +8869,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                 </button>
               </div>
             </div>
+
+            <AdminMockMarks token={user.token} isLightMode={isLightMode} />
 
             <AdminSchoolProgress token={user.token} isLightMode={isLightMode} />
 

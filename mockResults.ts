@@ -96,6 +96,77 @@ export function validateMockResult(r: MockResult, expectedMaxMarks?: number): st
   return bad;
 }
 
+// ── The teacher's marks sheet (admin panel: "Enter Mock Test Marks") ──
+export interface MarksEntry { key: string; marks: number | null; absent: boolean; remark: string }
+export interface SheetRow extends MarksEntry { name: string; onList: boolean }   // onList false: has marks but is no longer a class account
+export const MAX_REMARK = 300;
+
+/** an account name as it is shown: single spaces and capital first letters */
+export const tidyName = (s: string) => String(s || "").replace(/\s+/g, " ").trim().replace(/(^|\s)([a-z])/g, (_m, a: string, b: string) => a + b.toUpperCase());
+
+/** true when the published result records correct and wrong answers (it cannot be edited as plain marks) */
+export const hasAnswerCounts = (r: MockResult | undefined) => !!r && r.rows.some((x) => !isMarksOnly(x));
+
+/**
+ * One row for every student of the class, filled from the saved draft if there is one, otherwise from the published result. Published rows of
+ * students who are no longer on the list are kept, so publishing again never drops anybody's marks.
+ */
+export function marksSheet(result: MockResult | undefined, draft: MarksEntry[] | undefined, classNames: string[]): SheetRow[] {
+  const rows: SheetRow[] = [];
+  const used = new Set<MockResultRow>();
+  const saved = new Map((draft || []).map((e) => [e.key, e]));
+  const add = (key: string, name: string, onList: boolean, published: MockResultRow | undefined) => {
+    const d = saved.get(key);
+    const from: Omit<MarksEntry, "key"> = d ? { marks: d.marks, absent: d.absent, remark: d.remark }
+      : published ? { marks: published.finalMarks, absent: false, remark: published.remark || "" }
+      : { marks: null, absent: !!result && !(result.awaited || []).includes(key), remark: "" };
+    rows.push({ key, name, onList, marks: from.marks, absent: from.absent, remark: from.remark });
+  };
+  for (const full of classNames) {
+    const key = normName(full);
+    if (!key || rows.some((x) => x.key === key)) continue;
+    const published = result?.rows.find((r) => !used.has(r) && r.names.includes(key));
+    if (published) used.add(published);
+    add(key, published?.name || tidyName(full), true, published);
+  }
+  for (const r of result?.rows || []) if (!used.has(r)) add(r.names[0], r.name, false, r);
+  return rows.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** What is wrong with the entries themselves (an empty list means they can be saved). */
+export function sheetProblems(rows: SheetRow[], maxMarks: number): string[] {
+  const bad: string[] = [];
+  for (const x of rows) {
+    if (x.marks !== null) {
+      if (!Number.isFinite(x.marks) || x.marks < 0 || x.marks > maxMarks) bad.push(`${x.name}: marks must be between 0 and ${maxMarks}.`);
+      else if (Math.abs(Math.round(x.marks * 100) - x.marks * 100) > 1e-7) bad.push(`${x.name}: use at most two decimal places.`);
+      if (x.absent) bad.push(`${x.name}: has marks and is also ticked absent.`);
+    }
+    if (x.remark.length > MAX_REMARK) bad.push(`${x.name}: the remark is longer than ${MAX_REMARK} letters.`);
+  }
+  return bad;
+}
+
+/** The result to publish from the sheet: ranks worked out, blank students "awaited", absent students left out. */
+export function resultFromSheet(testId: string, maxMarks: number, previous: MockResult | undefined, rows: SheetRow[]): { result: MockResult; problems: string[] } {
+  const problems = sheetProblems(rows, maxMarks);
+  const withMarks = rows.filter((x) => x.marks !== null).sort((a, b) => (b.marks as number) - (a.marks as number) || a.name.localeCompare(b.name));
+  const result: MockResult = {
+    testId, maxMarks,
+    rows: withMarks.map((x) => {
+      const before = previous?.rows.find((r) => r.names.includes(x.key));
+      return {
+        rank: 1 + withMarks.filter((y) => (y.marks as number) > (x.marks as number)).length,
+        name: x.name, names: [...new Set([normName(x.name), x.key, ...(before?.names || [])])], finalMarks: x.marks as number, remark: x.remark.trim() || null,
+      };
+    }),
+    awaited: rows.filter((x) => x.onList && x.marks === null && !x.absent).map((x) => x.key),
+  };
+  if (withMarks.length === 0) problems.push("Enter the marks of at least one student.");
+  else if (!problems.length) problems.push(...validateMockResult(result, maxMarks));
+  return { result, problems };
+}
+
 /**
  * What one viewer may see of a result: the class figures and the top three for everybody; a student also gets only his or her own row;
  * the teacher (`isAdmin`) gets every row, the students whose marks are awaited and the Class X students who did not attempt.

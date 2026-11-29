@@ -1,8 +1,10 @@
 // Checks the code that handles Class X mock test results (mockResults.ts) on a made-up result: the marking arithmetic checks, the ranks with ties,
 // the top three with a shared rank, and the matching of account names. The real result is private data and is checked when it is published:
 //   npx tsx scripts/upload-mock-results.mts <file.json> --check
-import { validateMockResult, topThree, findMockRow, percentOf, mockResultView } from "../mockResults.ts";
-import type { MockResult } from "../mockResults.ts";
+import { validateMockResult, topThree, findMockRow, percentOf, mockResultView, marksSheet, resultFromSheet, hasAnswerCounts } from "../mockResults.ts";
+import type { MockResult, SheetRow } from "../mockResults.ts";
+import { getMarks, postMarks, RESULTS_FILE, DRAFT_FILE, BACKUP_FILE } from "../mockMarksAdmin.ts";
+import type { MarksStore } from "../mockMarksAdmin.ts";
 
 let bad = 0;
 const fail = (m: string) => { bad++; console.log("PROBLEM:", m); };
@@ -51,5 +53,61 @@ if (!sd.me || sd.me.attempted || !("awaited" in sd.me) || !sd.me.awaited) fail("
 if (!se.me || se.me.attempted || ("awaited" in se.me && se.me.awaited)) fail("an absent student is not awaited");
 const teacher = mockResultView(written, 80, { isAdmin: true, name: "Teacher", classNames });
 if (teacher.me || teacher.all?.length !== 3 || JSON.stringify(teacher.notAttempted) !== '["Student E"]' || JSON.stringify(teacher.awaited) !== '["Student D"]') fail("the teacher's view: " + JSON.stringify([teacher.notAttempted, teacher.awaited]));
+// the teacher's marks sheet
+const cls = ["student a", "Student  B", "Student C", "Student D", "Student E", "New Joiner"];
+const sheet = marksSheet(written, undefined, cls);
+const rowOf = (rows: SheetRow[], key: string) => rows.find((x) => x.key === key)!;
+if (sheet.length !== 6 || rowOf(sheet, "student a").marks !== 77 || rowOf(sheet, "student b").name !== "Student B") fail("the sheet lists every student with published marks: " + JSON.stringify(sheet));
+if (rowOf(sheet, "student d").absent || rowOf(sheet, "student d").marks !== null) fail("an awaited student is blank");
+if (!rowOf(sheet, "student e").absent) fail("a student outside a published result shows as absent");
+const blankSheet = marksSheet(undefined, undefined, cls);
+if (blankSheet.some((x) => x.absent || x.marks !== null) || rowOf(blankSheet, "new joiner").name !== "New Joiner") fail("a new test starts blank");
+if (marksSheet(written, undefined, ["Student A"]).filter((x) => !x.onList).length !== 2) fail("published students who left the list are kept");
+const draft = [{ key: "student c", marks: 51, absent: false, remark: "checked" }];
+if (rowOf(marksSheet(written, draft, cls), "student c").marks !== 51) fail("a saved draft wins over the published marks");
+const edited = sheet.map((x) => x.key === "student d" ? { ...x, marks: 55 } : x.key === "student c" ? { ...x, marks: 51, remark: " good " } : x);
+const made = resultFromSheet("w", 80, written, edited);
+if (made.problems.length) fail("a good sheet was rejected: " + made.problems.join("; "));
+if (JSON.stringify(made.result.rows.map((x) => [x.rank, x.name, x.finalMarks])) !== JSON.stringify([[1, "Student A", 77], [2, "Student B", 70.5], [3, "Student D", 55], [4, "Student C", 51]])) fail("ranks from the sheet: " + JSON.stringify(made.result.rows));
+if (made.result.rows[3].remark !== "good" || JSON.stringify(made.result.awaited) !== "[]") fail("remark trimmed and nobody awaited: " + JSON.stringify([made.result.rows[3].remark, made.result.awaited]));
+if (JSON.stringify(resultFromSheet("w", 80, undefined, blankSheet.map((x) => x.key === "student a" ? { ...x, marks: 0 } : x.key === "student b" ? { ...x, absent: true } : x)).result.awaited?.sort()) !== JSON.stringify(["new joiner", "student c", "student d", "student e"])) fail("blank students are awaited, absent ones are not");
+const wrong = (patch: Partial<SheetRow>) => resultFromSheet("w", 80, written, edited.map((x) => x.key === "student a" ? { ...x, ...patch } : x)).problems.length;
+if (!wrong({ marks: 81 }) || !wrong({ marks: -2 }) || !wrong({ marks: NaN }) || !wrong({ marks: 3.333 }) || !wrong({ absent: true }) || !wrong({ remark: "x".repeat(301) })) fail("bad entries were not caught");
+if (!resultFromSheet("w", 80, undefined, blankSheet).problems.length) fail("an empty sheet must not be published");
+if (hasAnswerCounts(written) || !hasAnswerCounts(good) || hasAnswerCounts(undefined)) fail("which results have answer counts");
+// saving and publishing, with a pretend storage: what is written, what is kept, and what happens when the storage fails
+const files = new Map<string, string>();
+let failRead = "", failWrite = "";
+const writes: string[] = [];
+const store: MarksStore = {
+  read: async (n) => { if (n === failRead) throw new Error("storage down"); return files.get(n) ?? null; },
+  write: async (n, t) => { if (n === failWrite) throw new Error("storage down"); writes.push(n); files.set(n, t); },
+  classNames: async () => ["Student A", "Student B"],
+};
+const first = JSON.stringify({ "x-bio-1": { testId: "x-bio-1", maxMarks: 75, rows: [row(1, "Student A", 70, 4, 1)] } });
+files.set(RESULTS_FILE, first);
+const send = (entries: any[], publish: boolean, testId = "x-test-3") => postMarks(store, { testId, entries, publish });
+const full = [{ key: "student a", marks: "31", absent: false, remark: "" }, { key: "student b", marks: null, absent: true, remark: "" }];
+const saved = await send(full, false);
+if (saved.status !== 200 || saved.body.published || files.get(RESULTS_FILE) !== first || JSON.stringify(writes) !== JSON.stringify([DRAFT_FILE])) fail("Save must change only the draft: " + JSON.stringify([saved, writes]));
+const opened = await getMarks(store, "x-test-3");
+if (opened.body.rows[0].marks !== 31 || !opened.body.draftSavedAt || opened.body.published) fail("the saved draft is shown again: " + JSON.stringify(opened.body));
+writes.length = 0;
+failRead = RESULTS_FILE;
+if ((await send(full, true)).status !== 500 || writes.length || files.get(RESULTS_FILE) !== first) fail("a failed read must write nothing");
+failRead = ""; failWrite = BACKUP_FILE;
+if ((await send(full, true)).status !== 500 || files.get(RESULTS_FILE) !== first) fail("without a backup nothing is published");
+failWrite = ""; writes.length = 0;
+const pub = await send(full, true);
+const now = JSON.parse(files.get(RESULTS_FILE)!);
+if (pub.status !== 200 || pub.body.appeared !== 1 || now["x-test-3"].rows[0].finalMarks !== 31 || JSON.stringify(now["x-bio-1"]) !== JSON.stringify(JSON.parse(first)["x-bio-1"])) fail("publish adds the test and keeps the others: " + JSON.stringify(pub));
+if (files.get(BACKUP_FILE) !== first || JSON.parse(files.get(DRAFT_FILE)!)["x-test-3"]) fail("the old version is backed up and the draft cleared");
+if ((await send(full, true, "x-bio-1")).status !== 400) fail("a result with answer counts cannot be changed");
+if ((await send([{ key: "student a", marks: 41, absent: false, remark: "" }], false)).status !== 400) fail("marks above 40 are refused even for a draft");
+if ((await send([{ key: "someone else", marks: 1 }], true)).status !== 409) fail("an unknown student is refused");
+if ((await send(full, true, "x-zzz")).status !== 404 || (await send([], true)).status !== 400) fail("unknown test or no entries");
+const twins: MarksStore = { ...store, classNames: async () => ["Student A", "student  a"] };
+if ((await postMarks(twins, { testId: "x-test-3", entries: full.slice(0, 1), publish: true })).status !== 409) fail("two accounts with one name are refused");
+if ((await getMarks({ ...store, classNames: async () => [] }, "x-test-3")).status !== 500) fail("an empty class list is a fault, not an empty class");
 console.log(bad ? `${bad} problem(s)` : "all mock result checks pass");
 process.exit(bad ? 1 : 0);
