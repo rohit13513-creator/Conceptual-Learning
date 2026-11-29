@@ -101,8 +101,8 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <style>${CSS}</style>${o.ld ? jsonLd(o.ld) : ""}</head>
 <body><header><img src="/favicon.svg" alt=""><a class="brand" href="/">${BRAND}</a><a href="/forum">Forum</a><a class="btn" href="/">Join or log in</a></header>
 <main>${o.body}
-<div class="join"><h2 style="margin-top:0">Have a question of your own?</h2><p>Join ${BRAND} for concept-first Maths and Science learning for Class VIII, IX and X: notes, question banks, simulators, homework feedback and Learners Adda.</p><a class="btn" href="/">Visit ${BRAND}</a></div></main>
-<footer>&copy; ${new Date().getFullYear()} ${BRAND} · <a href="/">www.conceptuallearning.online</a> · Questions are shown after the teacher approves them.</footer></body></html>`;
+<div class="join"><h2 style="margin-top:0">Have a question of your own?</h2><p>Join ${BRAND} for concept-first Maths and Science learning for Class VIII, IX and X: notes, question banks, simulators, homework feedback and Learners Adda.</p><a class="btn" href="/">Join ${BRAND}</a></div></main>
+<footer>&copy; ${new Date().getFullYear()} ${BRAND} · <a href="/">www.conceptuallearning.online</a></footer></body></html>`;
 }
 
 /** the writer's icon, name and a line below it; plain text, so that no profile can be opened */
