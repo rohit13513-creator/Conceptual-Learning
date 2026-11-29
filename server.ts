@@ -18,6 +18,7 @@ import { COUNTRIES, statesOf, citiesOf } from "./places.js";
 import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
 import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
+import { publicName, toPublicThreads, listPage, questionPage, missingPage, busyPage, sitemapXml } from "./publicForum.js";
 import { getMarks, postMarks } from "./mockMarksAdmin.js";
 import type { MarksStore } from "./mockMarksAdmin.js";
 import { GOOGLE_REVIEW_URL } from "./feedbackConfig.js";
@@ -2121,6 +2122,12 @@ function mapForumReplyRow(row: any): ForumReply {
     status: row.status,
     createdAt: row.created_at,
   };
+}
+
+/** A forum post as one requester may receive it: someone who is not logged in never gets an e-mail address, and sees a first name only. */
+function forumPostFor<T extends { authorEmail: string; authorName: string }>(requester: string, post: T): T {
+  if (requester) return post;
+  return { ...post, authorEmail: "", authorName: publicName(post.authorName, ADMIN_EMAILS.includes(post.authorEmail)) };
 }
 
 // ── PROFILE PRIVACY ──
@@ -11176,7 +11183,7 @@ ${keptNote}` : keptNote;
     const visible = (threadRows || []).filter((t: any) => t.status === "approved" || t.author_email === requester);
 
     const threads = visible.map((t: any) => ({
-      ...mapForumThreadRow(t),
+      ...forumPostFor(requester, mapForumThreadRow(t)),
       replyCount: replyCountByThread.get(t.id) || 0,
     }));
 
@@ -11249,9 +11256,47 @@ ${keptNote}` : keptNote;
     const visibleReplies = (replyRows || []).filter((r: any) => r.status === "approved" || r.author_email === requester || isAdmin);
 
     return res.json({
-      thread: mapForumThreadRow(threadRow),
-      replies: visibleReplies.map(mapForumReplyRow),
+      thread: forumPostFor(requester, mapForumThreadRow(threadRow)),
+      replies: visibleReplies.map((r: any) => forumPostFor(requester, mapForumReplyRow(r))),
     });
+  });
+
+  // ── PUBLIC LEARNERS ADDA: pages for everybody and for search engines (see publicForum.ts). Approved posts only. ──
+  // The pages may be kept by Vercel's network for ten minutes, so that search engine visits do not start the server each time.
+  async function readPublicForum() {
+    const [threads, replies] = await Promise.all([
+      supabase.from("forum_threads").select("*").eq("status", "approved").order("created_at", { ascending: false }).limit(1000),
+      supabase.from("forum_replies").select("*").eq("status", "approved").limit(5000),
+    ]);
+    if (threads.error || replies.error) throw new Error(threads.error?.message || replies.error?.message);
+    return toPublicThreads(threads.data || [], replies.data || [], (email) => ADMIN_EMAILS.includes(email));
+  }
+  const sendPublic = (res: express.Response, status: number, type: string, body: string) => {
+    res.setHeader("Cache-Control", status === 200 || status === 301 ? "public, max-age=0, s-maxage=600, stale-while-revalidate=600" : "no-store");
+    if (status === 503) res.setHeader("Retry-After", "600");
+    return res.status(status).type(type).send(body);
+  };
+  app.get(["/forum", "/forum/:id", "/forum/:id/:slug"], async (req, res) => {
+    try {
+      const threads = await readPublicForum();
+      const id = String(req.params.id || "");
+      if (!id) return sendPublic(res, 200, "html", listPage(threads));
+      const thread = threads.find((t) => t.id === id);
+      if (!thread) return sendPublic(res, 404, "html", missingPage());
+      if (`/forum/${id}/${req.params.slug || ""}` !== thread.path) { res.setHeader("Location", thread.path); return sendPublic(res, 301, "text", "Moved"); }
+      return sendPublic(res, 200, "html", questionPage(thread, threads));
+    } catch (e: any) {
+      console.error("Public forum page failed:", e?.message);
+      return sendPublic(res, 503, "html", busyPage());
+    }
+  });
+  app.get("/sitemap.xml", async (_req, res) => {
+    try {
+      return sendPublic(res, 200, "application/xml", sitemapXml(await readPublicForum()));
+    } catch (e: any) {
+      console.error("Sitemap failed:", e?.message);
+      return sendPublic(res, 503, "text", "Please try again later.");
+    }
   });
 
   // Reply to a thread, with an optional image
