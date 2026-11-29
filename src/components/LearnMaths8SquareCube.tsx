@@ -13,6 +13,10 @@ import {
   ChevronRight,
   GitBranch,
 } from "lucide-react";
+import { DownloadNotesLink } from "./DownloadNotesLink";
+
+const NOTES_PDF_URL = "/download/downloads/Class-8-Maths-Square-and-Cube-Notes.pdf";
+const NOTES_PDF_NAME = "Class-8-Maths-Square-and-Cube-Notes.pdf";
 
 type MathsTopicId =
   | "introduction"
@@ -159,6 +163,7 @@ export function LearnMaths8SquareCube({ isLightMode = false, onCompleteNotes, on
             <Hash className="w-4 h-4 text-cyan-400" />
             <span className={`text-sm uppercase tracking-widest font-black font-mono ${isLightMode ? "text-slate-800" : "text-cyan-400"}`}>Squares & Cubes</span>
           </div>
+          <DownloadNotesLink href={NOTES_PDF_URL} fileName={NOTES_PDF_NAME} isLightMode={isLightMode} compact />
         </div>
       </div>
 
@@ -171,6 +176,7 @@ export function LearnMaths8SquareCube({ isLightMode = false, onCompleteNotes, on
               <h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-850" : "text-slate-100"}`}>Squares & Cubes</h3>
             </div>
           </div>
+          <DownloadNotesLink href={NOTES_PDF_URL} fileName={NOTES_PDF_NAME} isLightMode={isLightMode} />
         </div>
 
         <nav className="flex-1 p-2 space-y-1">
