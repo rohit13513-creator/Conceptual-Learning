@@ -16,7 +16,7 @@ import { VERIFY_SYSTEM, VERIFY_TOOL, buildClaimText, decideVerification } from "
 import { signMarksReviewToken, verifyMarksReviewToken } from "./marksReviewToken.js";
 import { COUNTRIES, statesOf, citiesOf } from "./places.js";
 import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
-import { findMockRow, normName, percentOf, topThree } from "./mockResults.js";
+import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
 import { GOOGLE_REVIEW_URL } from "./feedbackConfig.js";
 import { simulateStandardReaction } from "./reactionEngine.js";
@@ -9050,20 +9050,7 @@ function buildApp(): express.Express {
     }
     const resultFor = (testId: string, maxMarks: number) => {
       const r = MOCK_RESULTS[testId];
-      if (!r) return null;
-      const finals = r.rows.map((x) => x.finalMarks);
-      const average = finals.reduce((a, b) => a + b, 0) / finals.length;
-      const highest = Math.max(...finals);
-      const mine = isAdmin ? null : findMockRow(r, row.name);
-      const one = (x: (typeof r.rows)[number]) => ({ rank: x.rank, name: x.name, correct: x.correct, wrong: x.wrong, notAttempted: x.notAttempted, marks: x.marks, penalty: x.penalty, finalMarks: x.finalMarks, percent: percentOf(x.finalMarks, maxMarks), remark: x.remark });
-      return {
-        maxMarks, appeared: r.rows.length, average: Math.round(average * 100) / 100, averagePercent: percentOf(average, maxMarks),
-        highest: { marks: highest, names: r.rows.filter((x) => x.finalMarks === highest).map((x) => x.name) },
-        topThree: topThree(r),
-        me: isAdmin ? null : mine ? { attempted: true, ...one(mine) } : { attempted: false },
-        all: isAdmin ? r.rows.map(one) : null,
-        notAttempted: isAdmin && classNames ? classNames.filter((n) => !r.rows.some((x) => x.names.includes(normName(n)))).sort((a, b) => a.localeCompare(b)) : null,
-      };
+      return r ? mockResultView(r, maxMarks, { isAdmin, name: row.name, classNames }) : null;
     };
     return res.json({
       series: { title: MOCK_SERIES.title, summary: MOCK_SERIES.summary, totalTests: MOCK_SERIES.totalTests },

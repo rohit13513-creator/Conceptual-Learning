@@ -8,16 +8,17 @@ import { ClipboardCheck, Award, BookOpenCheck, ChevronDown, Download, Eye, Clock
 // writing the paper); a student who is not in the result is told that the test was not attempted. The teacher sees every row.
 
 interface MockRow {
-  rank: number; name: string; correct: number; wrong: number; notAttempted: number;
-  marks: number; penalty: number; finalMarks: number; percent: number; remark: string | null;
+  rank: number; name: string; correct?: number; wrong?: number; notAttempted?: number;   // a written paper has only the final marks
+  marks?: number; penalty?: number; finalMarks: number; percent: number; remark: string | null;
 }
 interface MockResultInfo {
   maxMarks: number; appeared: number; average: number; averagePercent: number;
   highest: { marks: number; names: string[] };
   topThree: { rank: number; names: string[]; finalMarks: number; percent: number }[];
-  me: null | ({ attempted: true } & MockRow) | { attempted: false };
+  me: null | ({ attempted: true } & MockRow) | { attempted: false; awaited?: boolean };
   all: MockRow[] | null;
   notAttempted: string[] | null;
+  awaited?: string[] | null;
 }
 interface MockTestInfo {
   id: string; number: number; title: string; subject: string; date: string;
@@ -26,6 +27,7 @@ interface MockTestInfo {
   result: MockResultInfo | null;
 }
 const num = (n: number) => (Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100));
+const hasCounts = (r: MockResultInfo) => !!r.all?.some((x) => x.correct !== undefined);
 const joinNames = (names: string[]) => (names.length <= 1 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]);
 interface MockTestsResponse { series: { title: string; summary: string; totalTests: number } | null; tests: MockTestInfo[]; canDownload: boolean }
 
@@ -106,24 +108,24 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
               <span className="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-cyan-500/15 text-cyan-500">Rank {me.rank} of {r.appeared}</span>
             </div>
             <p className={`text-3xl font-black leading-none ${heading}`}>{num(me.finalMarks)} <span className={`text-base ${muted}`}>/ {r.maxMarks} ({num(me.percent)}%)</span></p>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            {me.correct !== undefined && <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {stat('Correct', String(me.correct), 'text-emerald-500')}
               {stat('Wrong', String(me.wrong), 'text-red-500')}
               {stat('Not attempted', String(me.notAttempted))}
-              {stat('Marks', num(me.marks))}
+              {stat('Marks', num(me.marks ?? 0))}
               {stat('Penalty', me.penalty ? num(me.penalty) : 'None', me.penalty ? 'text-red-500' : '')}
               {stat('Final', num(me.finalMarks), 'text-cyan-500')}
-            </div>
-            <div className={`flex items-start gap-2 rounded-lg px-3 py-2.5 text-xs font-bold ${me.remark ? (light ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-amber-500/10 text-amber-300 border border-amber-500/25') : (light ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25')}`}>
+            </div>}
+            {(me.correct !== undefined || me.remark) && <div className={`flex items-start gap-2 rounded-lg px-3 py-2.5 text-xs font-bold ${me.remark ? (light ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-amber-500/10 text-amber-300 border border-amber-500/25') : (light ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25')}`}>
               {me.remark ? <AlertCircle className="w-4 h-4 shrink-0 mt-px" /> : <CheckCircle2 className="w-4 h-4 shrink-0 mt-px" />}
               <span><b>Remarks: </b>{me.remark || 'No penalty. No error was noted in the way you wrote your answers.'}</span>
-            </div>
+            </div>}
           </div>
         )}
         {me && !me.attempted && (
           <div className={`flex items-start gap-2 rounded-lg px-3 py-2.5 text-xs font-bold ${light ? 'bg-slate-100 text-slate-700 border border-slate-200' : 'bg-slate-800/70 text-slate-300 border border-slate-700'}`}>
             <AlertCircle className="w-4 h-4 shrink-0 mt-px" />
-            <span>You did not attempt this test, so there is no result for you.</span>
+            <span>{'awaited' in me && me.awaited ? 'Your result for this test is not available yet.' : 'You did not attempt this test, so there is no result for you.'}</span>
           </div>
         )}
 
@@ -131,20 +133,20 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
           <div className={`${panel} space-y-2`}>
             <p className={`text-xs font-black uppercase tracking-wider ${heading}`}>All results (teacher only)</p>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs min-w-[640px]">
+              <table className={`w-full text-left text-xs ${hasCounts(r) ? 'min-w-[640px]' : ''}`}>
                 <thead><tr className={`font-black uppercase tracking-wider ${muted}`}>
-                  {['Rank', 'Student', 'Correct', 'Wrong', 'Not att.', 'Marks', 'Penalty', `Final / ${r.maxMarks}`, '%'].map((h) => <th key={h} className="py-1.5 pr-3">{h}</th>)}
+                  {['Rank', 'Student', ...(hasCounts(r) ? ['Correct', 'Wrong', 'Not att.', 'Marks', 'Penalty'] : []), `${hasCounts(r) ? 'Final' : 'Marks'} / ${r.maxMarks}`, '%'].map((h) => <th key={h} className="py-1.5 pr-3">{h}</th>)}
                 </tr></thead>
                 <tbody>
                   {r.all.map((x) => (
                     <React.Fragment key={x.name}>
                       <tr className={`border-t font-semibold ${light ? 'border-slate-200 text-slate-800' : 'border-slate-800 text-slate-200'}`}>
                         <td className="py-1.5 pr-3 font-black">{x.rank}</td><td className="py-1.5 pr-3 font-bold">{x.name}</td>
-                        <td className="py-1.5 pr-3">{x.correct}</td><td className="py-1.5 pr-3">{x.wrong}</td><td className="py-1.5 pr-3">{x.notAttempted}</td>
-                        <td className="py-1.5 pr-3">{num(x.marks)}</td><td className="py-1.5 pr-3">{x.penalty ? num(x.penalty) : '-'}</td>
+                        {hasCounts(r) && <><td className="py-1.5 pr-3">{x.correct}</td><td className="py-1.5 pr-3">{x.wrong}</td><td className="py-1.5 pr-3">{x.notAttempted}</td>
+                        <td className="py-1.5 pr-3">{num(x.marks ?? 0)}</td><td className="py-1.5 pr-3">{x.penalty ? num(x.penalty) : '-'}</td></>}
                         <td className="py-1.5 pr-3 font-black">{num(x.finalMarks)}</td><td className="py-1.5 pr-3">{num(x.percent)}%</td>
                       </tr>
-                      {x.remark && <tr><td /><td colSpan={8} className={`pb-1.5 text-[11px] font-semibold ${muted}`}>{x.remark}</td></tr>}
+                      {x.remark && <tr><td /><td colSpan={hasCounts(r) ? 8 : 3} className={`pb-1.5 text-[11px] font-semibold ${muted}`}>{x.remark}</td></tr>}
                     </React.Fragment>
                   ))}
                 </tbody>
@@ -152,6 +154,9 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
             </div>
             {r.notAttempted && r.notAttempted.length > 0 && (
               <p className={`text-xs font-semibold ${muted}`}><b className={heading}>Did not attempt ({r.notAttempted.length}): </b>{r.notAttempted.join(', ')}</p>
+            )}
+            {r.awaited && r.awaited.length > 0 && (
+              <p className={`text-xs font-semibold ${muted}`}><b className={heading}>Marks not entered yet ({r.awaited.length}): </b>{r.awaited.join(', ')}</p>
             )}
           </div>
         )}

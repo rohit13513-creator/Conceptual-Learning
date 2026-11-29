@@ -1,7 +1,7 @@
 // Checks the code that handles Class X mock test results (mockResults.ts) on a made-up result: the marking arithmetic checks, the ranks with ties,
 // the top three with a shared rank, and the matching of account names. The real result is private data and is checked when it is published:
 //   npx tsx scripts/upload-mock-results.mts <file.json> --check
-import { validateMockResult, topThree, findMockRow, percentOf } from "../mockResults.ts";
+import { validateMockResult, topThree, findMockRow, percentOf, mockResultView } from "../mockResults.ts";
 import type { MockResult } from "../mockResults.ts";
 
 let bad = 0;
@@ -33,5 +33,23 @@ if (JSON.stringify(tie3.map((t) => [t.rank, t.names])) !== JSON.stringify([[1, [
 if (findMockRow(good, "  STUDENT   a ")?.name !== "Student A" || findMockRow(good, "a")?.name !== "Student A") fail("name matching ignores case and spaces and uses the listed names");
 if (findMockRow(good, "Student") || findMockRow(good, "Student F") || findMockRow(undefined, "Student A")) fail("name matching must not match a different or missing student");
 if (percentOf(67, 75) !== 89.33 || percentOf(24.25, 75) !== 32.33) fail("percentages are rounded to two places");
+// a written paper: only final marks, with one student whose marks are awaited
+const w = (rank: number, name: string, finalMarks: number) => ({ rank, name, names: [name.toLowerCase()], finalMarks, remark: null });
+const written: MockResult = { testId: "w", maxMarks: 80, rows: [w(1, "Student A", 77), w(2, "Student B", 70.5), w(3, "Student C", 8)], awaited: ["student d"] };
+if (validateMockResult(written, 80).length) fail("a correct written-paper result was rejected: " + validateMockResult(written, 80).join("; "));
+const brokenW = (f: (r: MockResult) => void) => { const c: MockResult = JSON.parse(JSON.stringify(written)); f(c); return validateMockResult(c, 80); };
+if (!brokenW((r) => { r.rows[0].finalMarks = 81; }).length) fail("marks above the maximum were not caught");
+if (!brokenW((r) => { r.rows[2].finalMarks = -1; }).length) fail("negative marks were not caught");
+if (!brokenW((r) => { r.rows[1].correct = 3; }).length) fail("a mix of the two kinds of row was not caught");
+if (!brokenW((r) => { r.awaited = ["student a"]; }).length) fail("an awaited student who has marks was not caught");
+const classNames = ["Student A", "Student B", "Student C", "Student D", "Student E"];
+const asStudent = (name: string) => mockResultView(written, 80, { isAdmin: false, name, classNames: null });
+const sb = asStudent("Student B"), sd = asStudent("Student D"), se = asStudent("Student E");
+if (!sb.me || !sb.me.attempted || sb.me.finalMarks !== 70.5 || sb.me.percent !== 88.13) fail("a student's own written-paper row: " + JSON.stringify(sb.me));
+if (sb.all || sb.notAttempted || sb.awaited || JSON.stringify(sb).includes("Student D")) fail("a student must not receive the other lists");
+if (!sd.me || sd.me.attempted || !("awaited" in sd.me) || !sd.me.awaited) fail("an awaited student must not be told the test was not attempted");
+if (!se.me || se.me.attempted || ("awaited" in se.me && se.me.awaited)) fail("an absent student is not awaited");
+const teacher = mockResultView(written, 80, { isAdmin: true, name: "Teacher", classNames });
+if (teacher.me || teacher.all?.length !== 3 || JSON.stringify(teacher.notAttempted) !== '["Student E"]' || JSON.stringify(teacher.awaited) !== '["Student D"]') fail("the teacher's view: " + JSON.stringify([teacher.notAttempted, teacher.awaited]));
 console.log(bad ? `${bad} problem(s)` : "all mock result checks pass");
 process.exit(bad ? 1 : 0);
