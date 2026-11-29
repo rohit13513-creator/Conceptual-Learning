@@ -110,7 +110,8 @@ await check("mock test solutions saved copy, offline student", "m", "x-maths-1/s
 await check("mock test solutions saved copy, ONLINE student is refused", "m", "x-maths-1/solutions/download", { cookie: tok("online@x.com") }, 403);
 await check("mock test solutions, no login", "m", "x-maths-1/solutions", {}, 401);
 await check("mock test solutions, student of another class is refused", "m", "x-maths-1/solutions", { cookie: tok("ix@x.com") }, 403);
-await check("mock test with no files yet (test 3) is 'not available'", "m", "x-test-3/paper", { cookie: tok("offline@x.com") }, 404);
+await check("mock test 3 question paper, offline student: opens", "m", "x-test-3/paper", { cookie: tok("offline@x.com") }, 302, (r) => ((r.headers.get("location") || "").includes("mock-x-test-3-paper.pdf") ? null : "bad location"));
+await check("mock test 3 answer key (none given) is 'not available'", "m", "x-test-3/key", { cookie: tok("offline@x.com") }, 404);
 await check("mock test, solutions of a test that has none", "m", "x-bio-1/solutions", { cookie: tok("offline@x.com") }, 404);
 await check("mock test, unknown test","m", "x-zzz-9/paper", { cookie: tok("offline@x.com") }, 400);
 await check("mock test, wrong file kind", "m", "x-bio-1/secret", { cookie: tok("offline@x.com") }, 400);

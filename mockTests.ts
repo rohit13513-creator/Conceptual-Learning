@@ -69,6 +69,8 @@ export const MOCK_TESTS: MockTest[] = [
     date: "2026-11-29",
     durationMinutes: 60,
     maxMarks: 40,
+    paperFile: "mock-x-test-3-paper.pdf",
+    solutionsFile: "mock-x-test-3-solutions.pdf",
   },
 ];
 
