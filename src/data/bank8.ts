@@ -17,6 +17,13 @@ import { AREA8_LONG } from './area8_long';
 import { AREA8_COMPETENCY } from './area8_case';
 import { AREA8_NCERT_SOLVED } from './area8_ncert';
 import { AREA8_SELF_ASSESSMENT } from './area8_self';
+import { GT8_MCQS } from './gt8_mcq';
+import { GT8_ASSERTIONS } from './gt8_ar';
+import { GT8_VERY_SHORT, GT8_SHORT } from './gt8_short';
+import { GT8_LONG } from './gt8_long';
+import { GT8_COMPETENCY } from './gt8_case';
+import { GT8_NCERT_SOLVED } from './gt8_ncert';
+import { GT8_SELF_ASSESSMENT } from './gt8_self';
 import { BP8_MCQS } from './bp8_mcq';
 import { BP8_ASSERTIONS } from './bp8_ar';
 import { BP8_VERY_SHORT, BP8_SHORT } from './bp8_short';
@@ -56,7 +63,17 @@ import { SCIENCE8EC_SOLVED_QUESTIONS, SCIENCE8EC_MCQS, SCIENCE8EC_VERY_SHORT, SC
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
-  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'area') {
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'themes') {
+    return {
+          ncert: GT8_NCERT_SOLVED,
+          mcqs: GT8_MCQS,
+          veryshort: GT8_VERY_SHORT,
+          short: GT8_SHORT,
+          long: GT8_LONG,
+          assertion: GT8_ASSERTIONS,
+          competency: GT8_COMPETENCY,
+    };
+  } else if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'area') {
     return {
           ncert: AREA8_NCERT_SOLVED,
           mcqs: AREA8_MCQS,
@@ -201,6 +218,7 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'themes') return GT8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'area') return AREA8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'baudhayana') return BP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'fractions') return FD8_SELF_ASSESSMENT;
