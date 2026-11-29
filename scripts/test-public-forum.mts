@@ -1,6 +1,9 @@
 // Checks the public Learners Adda pages (publicForum.ts): only approved posts, first names only, no e-mail addresses or phone numbers,
 // nothing a user writes can become part of the page's code, and the data search engines read is correct. Run: npx tsx scripts/test-public-forum.mts
-import { toPublicThreads, listPage, questionPage, sitemapXml, publicName, redact, slugify, TEACHER_LABEL, SITE } from "../publicForum.ts";
+import { readFileSync } from "node:fs";
+import { toPublicThreads, listPage, questionPage, sitemapXml, publicName, redact, slugify, TEACHER_LABEL, SITE, forumResponse, sitemapResponse, everyRow, PER_PAGE } from "../publicForum.ts";
+import type { ForumSource } from "../publicForum.ts";
+import { indexNowMessage, tellSearchEngines, INDEXNOW_KEY, INDEXNOW_URL } from "../indexNow.ts";
 
 let bad = 0;
 const check = (ok: unknown, m: string) => { if (!ok) { bad++; console.log("PROBLEM:", m); } };
@@ -53,5 +56,42 @@ check(publicName("  rohan  gupta ", false) === "Rohan" && publicName("12345", fa
 check(redact("ring +91 98765-43210 now") === "ring [removed] now" && redact("the answer is 1234567 and 3.14159265358979") === "the answer is 1234567 and 3.14159265358979" && redact("a @ b.com") === "[removed]", "redaction leaves ordinary numbers");
 check(slugify("√2 + ?") === "2" && slugify("???") === "question" && slugify("x".repeat(200)).length === 70, "slugs");
 check(slugify('It\'s "time" to sleep') === "its-time-to-sleep" && slugify("Which hormone and which part of the brain control the feeling of being very sleepy") === "which-hormone-and-which-part-of-the-brain-control-the-feeling-of-being", "slugs keep whole words");
+// many questions: a pretend database that, like the real one, never gives more than 1000 rows at a time
+const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const COUNT = 2600;
+const manyT = Array.from({ length: COUNT }, (_, i) => ({ id: uuid(i), title: `Question number ${i} about forces and motion in daily life`, body: "details of the doubt", author_email: "s@x.com", author_name: "Sam Lee", image_url: null, status: "approved", created_at: new Date(Date.UTC(2026, 0, 1) + i * 60000).toISOString() })).reverse();
+const manyR = Array.from({ length: 3100 }, (_, i) => ({ id: `r${i}`, thread_id: uuid(i % COUNT), body: `answer ${i}`, author_email: teacher, author_name: "T", image_url: null, status: "approved", created_at: new Date(Date.UTC(2026, 2, 1) + i * 60000).toISOString() }));
+let largest = 0;
+const source: ForumSource = {
+  countThreads: async () => manyT.length,
+  threads: async (from, count) => manyT.slice(from, from + Math.min(count, 1000)),
+  thread: async (id) => manyT.find((x) => x.id === id) || null,
+  replies: async (ids, from, count) => { if (ids) largest = Math.max(largest, ids.length); return manyR.filter((x) => !ids || ids.includes(x.thread_id)).slice(from, from + Math.min(count, 1000)); },
+};
+const isT = (e: string) => e === teacher;
+const p1 = await forumResponse(source, isT, {});
+check(p1.status === 200 && (p1.body.match(/class="card"><h2>/g) || []).length === PER_PAGE && p1.body.includes("Page 1 of 104") && p1.body.includes('rel="next" href="/forum?page=2"') && !p1.body.includes('rel="prev"') && p1.body.includes(`Question number ${COUNT - 1} `), "first page of many");
+const last = await forumResponse(source, isT, { page: "104" });
+check(last.status === 200 && last.body.includes("Question number 0 ") && last.body.includes('rel="prev" href="/forum?page=103"') && !last.body.includes('rel="next"') && last.body.includes(`<link rel="canonical" href="${SITE}/forum?page=104">`) && last.body.includes("(page 104)") && last.body.includes('"position":2576'), "last page of many");
+check((await forumResponse(source, isT, { page: "105" })).status === 404 && (await forumResponse(source, isT, { page: "abc" })).status === 404 && (await forumResponse(source, isT, { page: "0" })).status === 404 && (await forumResponse(source, isT, { page: "1" })).location === "/forum", "page numbers that do not exist");
+const oldest = await forumResponse(source, isT, { id: uuid(0) });
+check(oldest.status === 301 && oldest.location === `/forum/${uuid(0)}/question-number-0-about-forces-and-motion-in-daily-life`, "address without words moves: " + oldest.location);
+const old = await forumResponse(source, isT, { id: uuid(0), slug: oldest.location!.split("/")[3] });
+check(old.status === 200 && old.body.includes("answer 0") && old.body.includes("answer 2600") && old.body.includes("More questions"), "the oldest question, with every answer");
+check((await forumResponse(source, isT, { id: "not-a-real-id" })).status === 404 && (await forumResponse(source, isT, { id: uuid(999999) })).status === 404, "unknown questions");
+const big = await sitemapResponse(source, isT);
+check(big.status === 200 && (big.body.match(/<loc>/g) || []).length === COUNT + 2, "the site map lists every question: " + (big.body.match(/<loc>/g) || []).length);
+check(largest <= 100, "questions are asked for in small groups: " + largest);
+check((await everyRow(async (from) => (from < 7 ? [from, from + 1, from + 2].slice(0, 7 - from) : []))).length === 7, "every row is collected even when fewer arrive than asked for");
+
+// telling Bing: only our public addresses, only from the live site, and a failure never disturbs anything
+const msg = indexNowMessage(["/forum", "/forum", "//evil.example/x", "https://evil.example/", `/forum/${uuid(1)}/q`]);
+check(msg.host === "www.conceptuallearning.online" && JSON.stringify(msg.urlList) === JSON.stringify([`${SITE}/forum`, `${SITE}/forum/${uuid(1)}/q`]) && msg.keyLocation === `${SITE}/${INDEXNOW_KEY}.txt`, "message to the search engine: " + JSON.stringify(msg));
+check(readFileSync(`public/${INDEXNOW_KEY}.txt`, "utf8").trim() === INDEXNOW_KEY, "the key file is published and holds the key");
+const sent: any[] = [];
+const fake = (async (url: string, init: any) => { sent.push([url, JSON.parse(init.body)]); return { status: 200 }; }) as any;
+check((await tellSearchEngines(["/forum"], { live: false, send: fake })) === null && sent.length === 0, "nothing is sent outside the live site");
+check((await tellSearchEngines(["/forum"], { live: true, send: fake })) === 200 && sent.length === 1 && sent[0][0] === INDEXNOW_URL && sent[0][1].urlList[0] === `${SITE}/forum`, "sent from the live site");
+check((await tellSearchEngines(["/forum"], { live: true, send: (async () => { throw new Error("down"); }) as any })) === null, "a search engine that is down is ignored");
 console.log(bad ? `${bad} problem(s)` : "all public forum checks pass");
 process.exit(bad ? 1 : 0);

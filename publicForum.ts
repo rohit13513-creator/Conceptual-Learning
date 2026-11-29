@@ -40,13 +40,15 @@ const safeImage = (u: string | null | undefined) => (u && /^https:\/\/[a-z0-9-]+
 
 /** the approved posts as the public may see them, newest first */
 export function toPublicThreads(threads: ThreadRow[], replies: ReplyRow[], isTeacher: (email: string) => boolean): PublicThread[] {
+  const byThread = new Map<string, ReplyRow[]>(); // grouped once, so that thousands of posts stay quick
+  for (const r of replies) if (r.status === "approved") { const list = byThread.get(r.thread_id); if (list) list.push(r); else byThread.set(r.thread_id, [r]); }
   return threads.filter((t) => t.status === "approved").sort((a, b) => b.created_at.localeCompare(a.created_at)).map((t) => {
     const title = clean(t.title), body = clean(t.body);
     // a title of one or two words ("Biology") is the subject; the real question is then in the text below it
     const titleIsTopic = title.split(/\s+/).length <= 2 && body.length > title.length;
     const question = titleIsTopic ? body : title;
     const details = titleIsTopic || body.length < 15 || oneLine(body) === oneLine(title) ? "" : body;
-    const mine = replies.filter((r) => r.thread_id === t.id && r.status === "approved").sort((a, b) => a.created_at.localeCompare(b.created_at)).map((r): PublicReply => {
+    const mine = (byThread.get(t.id) || []).sort((a, b) => a.created_at.localeCompare(b.created_at)).map((r): PublicReply => {
       const teacher = isTeacher(r.author_email);
       return { body: clean(r.body), author: publicName(r.author_name, teacher), isTeacher: teacher, fromAsker: !teacher && r.author_email === t.author_email, createdAt: r.created_at, imageUrl: safeImage(r.image_url) };
     });
@@ -74,6 +76,7 @@ h1{color:#fff;font-size:24px;line-height:1.35;margin:12px 0}h2{color:#fff;font-s
 .meta{color:#94a3b8;font-size:13px}.tag{display:inline-block;border:1px solid #155e75;color:#67e8f9;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
 .teacher{border-color:#155e75}img.post{max-width:100%;height:auto;border-radius:10px;margin-top:8px}
 .join{text-align:center;background:linear-gradient(135deg,#083344,#0f172a);border:1px solid #155e75;border-radius:16px;padding:20px;margin:28px 0}
+.pages{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
 footer{color:#94a3b8;font-size:13px;border-top:1px solid #1e293b;text-align:center}`;
 
 function page(o: { title: string; description: string; path: string; body: string; ld?: unknown; noindex?: boolean }): string {
@@ -93,14 +96,19 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 
 const answerCard = (a: PublicReply, i: number) => `<div class="card${a.isTeacher ? " teacher" : ""}" id="answer-${i + 1}">${paragraphs(a.body)}${a.imageUrl ? `<img class="post" src="${esc(a.imageUrl)}" alt="Picture with the answer" loading="lazy">` : ""}<div class="meta">${esc(a.author)} · ${date(a.createdAt)}</div></div>`;
 
-export function listPage(threads: PublicThread[]): string {
+const listPath = (n: number) => (n <= 1 ? "/forum" : `/forum?page=${n}`);
+
+/** one page of the list of questions; `pages` is how many such pages there are */
+export function listPage(threads: PublicThread[], pageNo = 1, pages = 1, perPage = PER_PAGE): string {
+  const more = pageNo > 1 ? ` (page ${pageNo})` : "";
+  const nav = pages > 1 ? `<nav class="pages" aria-label="More pages">${pageNo > 1 ? `<a rel="prev" href="${listPath(pageNo - 1)}">&larr; Newer questions</a>` : "<span></span>"}<span class="meta">Page ${pageNo} of ${pages}</span>${pageNo < pages ? `<a rel="next" href="${listPath(pageNo + 1)}">Older questions &rarr;</a>` : "<span></span>"}</nav>` : "";
   const cards = threads.map((t) => `<div class="card"><h2><a href="${esc(t.path)}">${esc(cut(t.question, 160))}</a></h2>${t.topic ? `<span class="tag">${esc(t.topic)}</span> ` : ""}<span class="meta">Asked by ${esc(t.author)} · ${date(t.createdAt)} · ${t.answers.length} ${t.answers.length === 1 ? "answer" : "answers"}</span>${t.answers[0] ? `<p>${esc(cut(t.answers[0].body, 170))}</p>` : ""}</div>`).join("");
   return page({
-    title: `Learners Adda: Maths and Science questions with answers | ${BRAND}`,
-    description: "Questions asked by school students in Maths and Science, answered by the teacher at Conceptual Learning Online. Read the answers or join to ask your own.",
-    path: "/forum",
-    body: `<h1>Learners Adda: questions and answers</h1><p class="meta">Maths and Science doubts asked by students, with answers from the teacher.</p>${cards || '<div class="card">The first questions will appear here soon.</div>'}`,
-    ld: { "@context": "https://schema.org", "@type": "ItemList", itemListElement: threads.slice(0, 100).map((t, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + t.path, name: cut(t.question, 160) })) },
+    title: `Learners Adda: Maths and Science questions with answers${more} | ${BRAND}`,
+    description: `Questions asked by school students in Maths and Science, answered by the teacher at Conceptual Learning Online. Read the answers or join to ask your own.${more}`,
+    path: listPath(pageNo),
+    body: `<h1>Learners Adda: questions and answers${more}</h1><p class="meta">Maths and Science doubts asked by students, with answers from the teacher.</p>${cards || '<div class="card">The first questions will appear here soon.</div>'}${nav}`,
+    ld: { "@context": "https://schema.org", "@type": "ItemList", itemListElement: threads.map((t, i) => ({ "@type": "ListItem", position: (pageNo - 1) * perPage + i + 1, url: SITE + t.path, name: cut(t.question, 160) })) },
   });
 }
 
@@ -134,9 +142,67 @@ ${more.length ? `<h2>More questions</h2><div class="card"><ul>${more.map((o) => 
 export const missingPage = () => page({ title: `Question not found | ${BRAND}`, description: "This question is not available.", path: "/forum", noindex: true, body: '<h1>This question is not available</h1><p><a href="/forum">See all questions</a></p>' });
 export const busyPage = () => page({ title: `Please try again | ${BRAND}`, description: "The questions could not be loaded just now.", path: "/forum", noindex: true, body: '<h1>The questions could not be loaded just now</h1><p>Please try again in a few minutes.</p>' });
 
+// ── answering a request, for any number of questions ──
+export const PER_PAGE = 25;          // questions on one page of the list
+export const SITEMAP_MAX = 49000;    // a site map may hold 50,000 addresses
+const BATCH = 1000;                  // the database never returns more rows than this at one time
+const ID_GROUP = 100;                // questions named in one request for replies
+
+/** Where the posts come from (server.ts gives the database; the tests give made-up rows). Only APPROVED posts. */
+export interface ForumSource {
+  countThreads(): Promise<number>;
+  threads(from: number, count: number): Promise<ThreadRow[]>;                                        // newest first
+  thread(id: string): Promise<ThreadRow | null>;
+  replies(threadIds: string[] | null, from: number, count: number): Promise<ReplyRow[]>;             // null: of every question
+}
+/** asks again and again until nothing more comes, so that no row is left behind */
+export async function everyRow<T>(get: (from: number, count: number) => Promise<T[]>, most = 200000): Promise<T[]> {
+  const all: T[] = [];
+  while (all.length < most) {
+    const rows = await get(all.length, BATCH);
+    if (!rows.length) break;
+    all.push(...rows);
+  }
+  return all;
+}
+async function repliesOf(source: ForumSource, ids: string[]): Promise<ReplyRow[]> {
+  const all: ReplyRow[] = [];
+  for (let i = 0; i < ids.length; i += ID_GROUP) all.push(...(await everyRow((from, count) => source.replies(ids.slice(i, i + ID_GROUP), from, count))));
+  return all;
+}
+
+export interface PageReply { status: number; body: string; location?: string }
+const QUESTION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** /forum, /forum?page=N, /forum/<id> and /forum/<id>/<words> */
+export async function forumResponse(source: ForumSource, isTeacher: (email: string) => boolean, ask: { id?: string; slug?: string; page?: unknown }, perPage = PER_PAGE): Promise<PageReply> {
+  const missing: PageReply = { status: 404, body: missingPage() };
+  if (!ask.id) {
+    if (ask.page !== undefined && !/^[1-9]\d{0,5}$/.test(String(ask.page))) return missing;
+    if (String(ask.page) === "1") return { status: 301, body: "Moved", location: "/forum" };
+    const pageNo = ask.page === undefined ? 1 : Number(ask.page);
+    const pages = Math.max(1, Math.ceil((await source.countThreads()) / perPage));
+    if (pageNo > pages) return missing;
+    const rows = await source.threads((pageNo - 1) * perPage, perPage);
+    return { status: 200, body: listPage(toPublicThreads(rows, await repliesOf(source, rows.map((t) => t.id)), isTeacher), pageNo, pages, perPage) };
+  }
+  if (!QUESTION_ID.test(ask.id)) return missing;
+  const row = await source.thread(ask.id);
+  if (!row || row.status !== "approved") return missing;
+  const thread = toPublicThreads([row], await repliesOf(source, [row.id]), isTeacher)[0];
+  if (`/forum/${ask.id}/${ask.slug || ""}` !== thread.path) return { status: 301, body: "Moved", location: thread.path };
+  return { status: 200, body: questionPage(thread, toPublicThreads(await source.threads(0, 7), [], isTeacher)) };
+}
+
+export async function sitemapResponse(source: ForumSource, isTeacher: (email: string) => boolean): Promise<PageReply> {
+  const rows = await everyRow((from, count) => source.threads(from, count), SITEMAP_MAX);
+  const replies = await everyRow((from, count) => source.replies(null, from, count));
+  return { status: 200, body: sitemapXml(toPublicThreads(rows.slice(0, SITEMAP_MAX), replies, isTeacher)) };
+}
+
 export function sitemapXml(threads: PublicThread[]): string {
   const latest = (t: PublicThread) => [t.createdAt, ...t.answers.map((a) => a.createdAt), ...t.followUps.map((a) => a.createdAt)].sort().pop() as string;
   const url = (path: string, priority: string, lastmod?: string) => `  <url>\n    <loc>${esc(SITE + path)}</loc>${lastmod ? `\n    <lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod>` : ""}\n    <priority>${priority}</priority>\n  </url>`;
-  const newest = threads.map(latest).sort().pop();
+  const newest = threads.map(latest).reduce<string | undefined>((a, b) => (a === undefined || b > a ? b : a), undefined);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url("/", "1.0"), url("/forum", "0.9", newest), ...threads.map((t) => url(t.path, "0.7", latest(t)))].join("\n")}\n</urlset>\n`;
 }

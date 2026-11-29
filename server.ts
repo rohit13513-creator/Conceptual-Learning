@@ -18,7 +18,9 @@ import { COUNTRIES, statesOf, citiesOf } from "./places.js";
 import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
 import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
-import { publicName, toPublicThreads, listPage, questionPage, missingPage, busyPage, sitemapXml } from "./publicForum.js";
+import { publicName, toPublicThreads, busyPage, forumResponse, sitemapResponse, everyRow } from "./publicForum.js";
+import type { ForumSource } from "./publicForum.js";
+import { tellSearchEngines } from "./indexNow.js";
 import { getMarks, postMarks } from "./mockMarksAdmin.js";
 import type { MarksStore } from "./mockMarksAdmin.js";
 import { GOOGLE_REVIEW_URL } from "./feedbackConfig.js";
@@ -11168,26 +11170,26 @@ ${keptNote}` : keptNote;
     const tokenPayload = verifySessionToken(authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "");
     const requester = tokenPayload?.email || "";
 
-    const [{ data: threadRows }, { data: replyRows }] = await Promise.all([
-      supabase.from("forum_threads").select("*").order("created_at", { ascending: false }).limit(200),
-      supabase.from("forum_replies").select("thread_id, status"),
-    ]);
-
-    const replyCountByThread = new Map<string, number>();
-    (replyRows || []).forEach((r: any) => {
-      if (r.status === "approved") {
-        replyCountByThread.set(r.thread_id, (replyCountByThread.get(r.thread_id) || 0) + 1);
-      }
-    });
+    // 200 at a time, newest first; ?offset= gives the older ones ("Show older questions").
+    const APP_PAGE = 200;
+    const offset = Math.min(Math.max(0, parseInt(String(req.query.offset || "0"), 10) || 0), 1_000_000);
+    const { data: threadRows } = await supabase.from("forum_threads").select("*").order("created_at", { ascending: false }).order("id").range(offset, offset + APP_PAGE - 1);
 
     const visible = (threadRows || []).filter((t: any) => t.status === "approved" || t.author_email === requester);
+
+    const replyCountByThread = new Map<string, number>();
+    for (let i = 0; i < visible.length; i += 100) {
+      const ids = visible.slice(i, i + 100).map((t: any) => t.id);
+      const replyRows = await everyRow<any>(async (from, count) => (await supabase.from("forum_replies").select("thread_id").eq("status", "approved").in("thread_id", ids).order("id").range(from, from + count - 1)).data || []);
+      replyRows.forEach((r: any) => replyCountByThread.set(r.thread_id, (replyCountByThread.get(r.thread_id) || 0) + 1));
+    }
 
     const threads = visible.map((t: any) => ({
       ...forumPostFor(requester, mapForumThreadRow(t)),
       replyCount: replyCountByThread.get(t.id) || 0,
     }));
 
-    return res.json({ threads });
+    return res.json({ threads, nextOffset: (threadRows || []).length === APP_PAGE ? offset + APP_PAGE : null });
   });
 
   // Start a new thread, with an optional image
@@ -11232,6 +11234,7 @@ ${keptNote}` : keptNote;
       return res.status(500).json({ error: "Failed to post thread." });
     }
 
+    if (insertedRow.status === "approved") await announceQuestion(await publicQuestionPath(insertedRow.id));
     return res.json({ success: true, thread: mapForumThreadRow(insertedRow) });
   });
 
@@ -11263,14 +11266,26 @@ ${keptNote}` : keptNote;
 
   // ── PUBLIC LEARNERS ADDA: pages for everybody and for search engines (see publicForum.ts). Approved posts only. ──
   // The pages may be kept by Vercel's network for ten minutes, so that search engine visits do not start the server each time.
-  async function readPublicForum() {
-    const [threads, replies] = await Promise.all([
-      supabase.from("forum_threads").select("*").eq("status", "approved").order("created_at", { ascending: false }).limit(1000),
-      supabase.from("forum_replies").select("*").eq("status", "approved").limit(5000),
-    ]);
-    if (threads.error || replies.error) throw new Error(threads.error?.message || replies.error?.message);
-    return toPublicThreads(threads.data || [], replies.data || [], (email) => ADMIN_EMAILS.includes(email));
-  }
+  const rowsOrThrow = <T,>(r: { data: T[] | null; error: { message: string } | null }): T[] => { if (r.error) throw new Error(r.error.message); return r.data || []; };
+  const publicForumSource: ForumSource = {
+    async countThreads() {
+      const { count, error } = await supabase.from("forum_threads").select("id", { count: "exact", head: true }).eq("status", "approved");
+      if (error) throw new Error(error.message);
+      return count || 0;
+    },
+    threads: async (from, count) => rowsOrThrow(await supabase.from("forum_threads").select("*").eq("status", "approved").order("created_at", { ascending: false }).order("id").range(from, from + count - 1)),
+    async thread(id) {
+      const { data, error } = await supabase.from("forum_threads").select("*").eq("id", id).maybeSingle();
+      if (error) throw new Error(error.message);
+      return data;
+    },
+    async replies(threadIds, from, count) {
+      let q = supabase.from("forum_replies").select("*").eq("status", "approved");
+      if (threadIds) q = q.in("thread_id", threadIds);
+      return rowsOrThrow(await q.order("created_at").order("id").range(from, from + count - 1));
+    },
+  };
+  const isTeacherEmail = (email: string) => ADMIN_EMAILS.includes(email);
   const sendPublic = (res: express.Response, status: number, type: string, body: string) => {
     res.setHeader("Cache-Control", status === 200 || status === 301 ? "public, max-age=0, s-maxage=600, stale-while-revalidate=600" : "no-store");
     if (status === 503) res.setHeader("Retry-After", "600");
@@ -11278,13 +11293,9 @@ ${keptNote}` : keptNote;
   };
   app.get(["/forum", "/forum/:id", "/forum/:id/:slug"], async (req, res) => {
     try {
-      const threads = await readPublicForum();
-      const id = String(req.params.id || "");
-      if (!id) return sendPublic(res, 200, "html", listPage(threads));
-      const thread = threads.find((t) => t.id === id);
-      if (!thread) return sendPublic(res, 404, "html", missingPage());
-      if (`/forum/${id}/${req.params.slug || ""}` !== thread.path) { res.setHeader("Location", thread.path); return sendPublic(res, 301, "text", "Moved"); }
-      return sendPublic(res, 200, "html", questionPage(thread, threads));
+      const reply = await forumResponse(publicForumSource, isTeacherEmail, { id: req.params.id, slug: req.params.slug, page: req.query.page });
+      if (reply.location) res.setHeader("Location", reply.location);
+      return sendPublic(res, reply.status, reply.status === 301 ? "text" : "html", reply.body);
     } catch (e: any) {
       console.error("Public forum page failed:", e?.message);
       return sendPublic(res, 503, "html", busyPage());
@@ -11292,12 +11303,31 @@ ${keptNote}` : keptNote;
   });
   app.get("/sitemap.xml", async (_req, res) => {
     try {
-      return sendPublic(res, 200, "application/xml", sitemapXml(await readPublicForum()));
+      return sendPublic(res, 200, "application/xml", (await sitemapResponse(publicForumSource, isTeacherEmail)).body);
     } catch (e: any) {
       console.error("Sitemap failed:", e?.message);
       return sendPublic(res, 503, "text", "Please try again later.");
     }
   });
+
+  // The public address of a question as it is now, or null when it is not public. Used to tell search engines about changes.
+  async function publicQuestionPath(threadId: string): Promise<string | null> {
+    try {
+      const row = await publicForumSource.thread(threadId);
+      return row && row.status === "approved" ? toPublicThreads([row], [], isTeacherEmail)[0].path : null;
+    } catch (e: any) {
+      console.warn("Question address not read:", e?.message);
+      return null;
+    }
+  }
+  // Tells Bing about a question page that appeared, changed or was removed (see indexNow.ts). From the live website only.
+  async function announceQuestion(path: string | null) {
+    if (path) await tellSearchEngines([path, "/forum"], { live: process.env.VERCEL_ENV === "production" });
+  }
+  async function replyThreadId(replyId: string): Promise<{ threadId: string; approved: boolean } | null> {
+    const { data } = await supabase.from("forum_replies").select("thread_id, status").eq("id", replyId).maybeSingle();
+    return data ? { threadId: data.thread_id, approved: data.status === "approved" } : null;
+  }
 
   // Reply to a thread, with an optional image
   app.post("/api/forum/threads/:id/replies", (req, res, next) => {
@@ -11345,6 +11375,7 @@ ${keptNote}` : keptNote;
       return res.status(500).json({ error: "Failed to post reply." });
     }
 
+    if (insertedRow.status === "approved") await announceQuestion(await publicQuestionPath(id));
     return res.json({ success: true, reply: mapForumReplyRow(insertedRow) });
   });
 
@@ -11352,11 +11383,13 @@ ${keptNote}` : keptNote;
   app.get("/api/admin/forum/pending", async (req, res) => {
     if (!checkAdminAuth(req, res)) return;
 
-    const [{ data: pendingThreads }, { data: pendingReplies }, { data: allThreads }] = await Promise.all([
+    const [{ data: pendingThreads }, { data: pendingReplies }] = await Promise.all([
       supabase.from("forum_threads").select("*").eq("status", "pending").order("created_at", { ascending: false }),
       supabase.from("forum_replies").select("*").eq("status", "pending").order("created_at", { ascending: false }),
-      supabase.from("forum_threads").select("id, title"),
     ]);
+    // only the questions that the waiting replies belong to, so that this works however many questions there are
+    const replyThreadIds = [...new Set((pendingReplies || []).map((r: any) => r.thread_id))].slice(0, 300);
+    const { data: allThreads } = replyThreadIds.length ? await supabase.from("forum_threads").select("id, title").in("id", replyThreadIds) : { data: [] as any[] };
 
     const titleById = new Map((allThreads || []).map((t: any) => [t.id, t.title]));
 
@@ -11376,6 +11409,7 @@ ${keptNote}` : keptNote;
     if (!id) return res.status(400).json({ error: "Thread id is required." });
 
     await supabase.from("forum_threads").update({ status: "approved" }).eq("id", id);
+    await announceQuestion(await publicQuestionPath(String(id)));
     return res.json({ success: true });
   });
 
@@ -11386,6 +11420,8 @@ ${keptNote}` : keptNote;
     if (!id) return res.status(400).json({ error: "Reply id is required." });
 
     await supabase.from("forum_replies").update({ status: "approved" }).eq("id", id);
+    const of = await replyThreadId(String(id));
+    if (of) await announceQuestion(await publicQuestionPath(of.threadId));
     return res.json({ success: true });
   });
 
@@ -11395,7 +11431,9 @@ ${keptNote}` : keptNote;
     const { id } = req.body;
     if (!id) return res.status(400).json({ error: "Thread id is required." });
 
+    const path = await publicQuestionPath(String(id)); // read before it is gone
     await supabase.from("forum_threads").delete().eq("id", id);
+    await announceQuestion(path);
     return res.json({ success: true });
   });
 
@@ -11405,7 +11443,9 @@ ${keptNote}` : keptNote;
     const { id } = req.body;
     if (!id) return res.status(400).json({ error: "Reply id is required." });
 
+    const of = await replyThreadId(String(id)); // read before it is gone
     await supabase.from("forum_replies").delete().eq("id", id);
+    if (of?.approved) await announceQuestion(await publicQuestionPath(of.threadId));
     return res.json({ success: true });
   });
 

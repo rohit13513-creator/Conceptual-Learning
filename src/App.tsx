@@ -633,6 +633,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   // Forum States
   const [forumThreads, setForumThreads] = useState<any[]>([]);
   const [forumThreadsLoading, setForumThreadsLoading] = useState(false);
+  const [forumNextOffset, setForumNextOffset] = useState<number | null>(null); // older questions still to be shown
+  const [forumOlderLoading, setForumOlderLoading] = useState(false);
   const [forumActiveThreadId, setForumActiveThreadId] = useState<string | null>(null);
   const [forumThreadDetail, setForumThreadDetail] = useState<any | null>(null);
   const [forumReplies, setForumReplies] = useState<any[]>([]);
@@ -1701,10 +1703,30 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
       });
       const data = await resp.json();
       setForumThreads(data.threads || []);
+      setForumNextOffset(data.nextOffset ?? null);
     } catch (err) {
       // Silent
     } finally {
       setForumThreadsLoading(false);
+    }
+  };
+
+  const fetchOlderForumThreads = async () => {
+    if (forumNextOffset === null || forumOlderLoading) return;
+    setForumOlderLoading(true);
+    try {
+      const resp = await fetch(`/api/forum/threads?offset=${forumNextOffset}`, {
+        headers: user?.token ? { 'Authorization': `Bearer ${user.token}` } : {}
+      });
+      const data = await resp.json();
+      if (resp.ok) {
+        setForumThreads((now) => [...now, ...(data.threads || []).filter((t: any) => !now.some((x) => x.id === t.id))]);
+        setForumNextOffset(data.nextOffset ?? null);
+      }
+    } catch (err) {
+      // Silent: the button stays, so it can be pressed again
+    } finally {
+      setForumOlderLoading(false);
     }
   };
 
@@ -8835,6 +8857,11 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                       </div>
                     </button>
                   ))}
+                  {forumNextOffset !== null && (
+                    <button type="button" onClick={fetchOlderForumThreads} disabled={forumOlderLoading} className={`w-full py-2.5 rounded-xl text-xs font-black uppercase tracking-wider border cursor-pointer disabled:opacity-50 ${isLightMode ? 'bg-white border-slate-300 text-slate-700' : 'bg-slate-900/60 border-slate-700 text-slate-200'}`}>
+                      {forumOlderLoading ? 'Loading...' : 'Show older questions'}
+                    </button>
+                  )}
                 </div>
               )}
             </div>
