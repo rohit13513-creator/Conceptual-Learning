@@ -140,7 +140,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
         <a href="#how" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("how")?.scrollIntoView(), 60); }} className={navLink}>How we work</a>
         <a href="#results" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("results")?.scrollIntoView(), 60); }} className={navLink}>Results</a>
         <a href="#portal" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("portal")?.scrollIntoView(), 60); }} className={navLink}>Portal</a>
-        <a href="/forum" className={navLink}>Questions</a>
+        <a href="/forum" className={navLink}>Forum</a>
         <button onClick={() => setShowAbout(true)} className={navLink}>About Us</button>
         <a href="#join" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("join")?.scrollIntoView(), 60); }} className={navLink}>Contact</a>
         <button onClick={onToggleTheme} aria-label="Toggle light or dark mode" className={`p-2 rounded-lg cursor-pointer ${light ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-800'}`}>
@@ -351,7 +351,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
           <div className="flex items-center justify-center gap-4 mb-2">
             <button onClick={() => { setShowAbout(true); window.scrollTo({ top: 0 }); }} className="font-bold text-cyan-400 hover:text-cyan-300 cursor-pointer">About Us</button>
             <a href="#join" className="font-bold text-cyan-400 hover:text-cyan-300">Contact</a>
-            <a href="/forum" className="font-bold text-cyan-400 hover:text-cyan-300">Learners Adda: Questions and Answers</a>
+            <a href="/forum" className="font-bold text-cyan-400 hover:text-cyan-300">Learners Adda Forum</a>
           </div>
           &copy; {new Date().getFullYear()} Conceptual Learning Online
         </footer>

@@ -8735,7 +8735,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                           {replyImage && <span className="text-[10px] text-slate-500 truncate max-w-[160px]">{replyImage.name}</span>}
                         </div>
                         <p className={`text-[10px] font-semibold ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
-                          Approved replies are public on the internet, with your first name only. Do not write your phone number, address or school name.
+                          Approved replies are public on the internet, with your name. Do not write your phone number, address or school name.
                         </p>
                         <button
                           type="submit"
@@ -8803,7 +8803,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                       {newThreadImage && <span className="text-[10px] text-slate-500 truncate max-w-[160px]">{newThreadImage.name}</span>}
                     </div>
                     <p className={`text-[10px] font-semibold ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
-                      Your post will be reviewed by an admin before it's visible to others. Once approved, it is public on the internet, with your first name only. Do not write your phone number, address or school name, or attach a photo of yourself.
+                      Your post will be reviewed by an admin before it's visible to others. Once approved, it is public on the internet, with your name. Do not write your phone number, address or school name, or attach a photo of yourself.
                     </p>
                     <button
                       type="submit"
@@ -10501,7 +10501,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               <h3 className="text-sm font-black tracking-tight flex items-center gap-1.5 uppercase font-mono tracking-widest text-amber-400">
                 <MessageSquare className="w-4 h-4 text-amber-400" /> Pending Learners Adda Posts
               </h3>
-              <p className={`text-[11px] mt-1 font-semibold ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>New threads and replies waiting for your approval before they become visible. Approving a post makes it public on the internet (first name only), so check the words and the picture for personal details.</p>
+              <p className={`text-[11px] mt-1 font-semibold ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>New threads and replies waiting for your approval before they become visible. Approving a post makes it public on the internet with the student&apos;s full name, so check the words and the picture for personal details.</p>
 
               <div className={`mt-4 divide-y max-h-[420px] overflow-y-auto ${isLightMode ? 'divide-slate-200' : 'divide-slate-800/60'}`}>
                 {forumPendingLoading ? (

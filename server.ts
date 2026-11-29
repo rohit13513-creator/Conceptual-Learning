@@ -18,7 +18,7 @@ import { COUNTRIES, statesOf, citiesOf } from "./places.js";
 import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
 import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
-import { publicName, toPublicThreads, busyPage, forumResponse, sitemapResponse, everyRow } from "./publicForum.js";
+import { publicName, toPublicThreads, busyPage, forumResponse, sitemapResponse, everyRow, PER_PAGE } from "./publicForum.js";
 import type { ForumSource } from "./publicForum.js";
 import { tellSearchEngines } from "./indexNow.js";
 import { getMarks, postMarks } from "./mockMarksAdmin.js";
@@ -2126,7 +2126,7 @@ function mapForumReplyRow(row: any): ForumReply {
   };
 }
 
-/** A forum post as one requester may receive it: someone who is not logged in never gets an e-mail address, and sees a first name only. */
+/** A forum post as one requester may receive it: someone who is not logged in never gets an e-mail address, and sees the public form of the name. */
 function forumPostFor<T extends { authorEmail: string; authorName: string }>(requester: string, post: T): T {
   if (requester) return post;
   return { ...post, authorEmail: "", authorName: publicName(post.authorName, ADMIN_EMAILS.includes(post.authorEmail)) };
@@ -11291,9 +11291,31 @@ ${keptNote}` : keptNote;
     if (status === 503) res.setHeader("Retry-After", "600");
     return res.status(status).type(type).send(body);
   };
+  // The profile photos of the TEACHER accounts, for the public pages. A stored photo's own address contains the account's
+  // e-mail address, so the pages use an address of this site instead, and only teacher photos can be opened through it.
+  async function teacherPhotos(): Promise<{ email: string; key: string; url: string }[]> {
+    const { data, error } = await supabase.from("users").select("email, photo_url").in("email", ADMIN_EMAILS);
+    if (error) throw new Error(error.message);
+    return (data || []).filter((u: any) => u.photo_url).map((u: any) => ({ email: u.email, url: u.photo_url, key: crypto.createHash("sha256").update(String(u.photo_url)).digest("hex").slice(0, 24) }));
+  }
+  app.get("/forum/photo/:key", async (req, res) => {
+    try {
+      const photo = (await teacherPhotos()).find((p) => p.key === req.params.key);
+      const picture = photo ? await fetch(photo.url) : null;
+      const type = picture?.headers.get("content-type") || "";
+      if (!picture?.ok || !/^image\/(jpeg|png|webp|gif)$/.test(type)) return sendPublic(res, 404, "text", "Not found");
+      res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+      return res.status(200).type(type).send(Buffer.from(await picture.arrayBuffer()));
+    } catch (e: any) {
+      console.error("Forum photo failed:", e?.message);
+      return sendPublic(res, 503, "text", "Please try again later.");
+    }
+  });
   app.get(["/forum", "/forum/:id", "/forum/:id/:slug"], async (req, res) => {
     try {
-      const reply = await forumResponse(publicForumSource, isTeacherEmail, { id: req.params.id, slug: req.params.slug, page: req.query.page });
+      const photos = await teacherPhotos().catch(() => []);
+      const photoOf = (email: string) => { const p = photos.find((x) => x.email === email); return p ? `/forum/photo/${p.key}` : null; };
+      const reply = await forumResponse(publicForumSource, isTeacherEmail, { id: req.params.id, slug: req.params.slug, page: req.query.page }, PER_PAGE, photoOf);
       if (reply.location) res.setHeader("Location", reply.location);
       return sendPublic(res, reply.status, reply.status === 301 ? "text" : "html", reply.body);
     } catch (e: any) {

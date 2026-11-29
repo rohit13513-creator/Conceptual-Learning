@@ -1,24 +1,29 @@
 // The public side of Learners Adda: pages that anybody (and search engines) can read at /forum, and the sitemap that lists them.
-// Only posts the teacher has APPROVED are shown. A visitor never receives an e-mail address; a student is shown by first name only; e-mail
-// addresses and phone numbers typed inside a post are removed. Everything written by users is escaped before it is put into a page.
+// Only posts the teacher has APPROVED are shown. A visitor never receives an e-mail address. Each writer is shown by name with an icon (the
+// teacher's decision, 29 November 2026): students by a coloured circle with their initials, never by photo; a teacher account by its profile
+// photo if it has one. Names cannot be tapped: no profile can be opened from these pages. E-mail addresses and phone numbers typed inside a
+// post are removed. Everything written by users is escaped before it is put into a page.
 // The server (server.ts) reads the database and calls these functions. Checked by scripts/test-public-forum.mts.
 
 export const SITE = "https://www.conceptuallearning.online";
 const BRAND = "Conceptual Learning Online";
-export const TEACHER_LABEL = `Teacher, ${BRAND}`;
 
 export interface ThreadRow { id: string; title: string; body: string; author_email: string; author_name: string; image_url?: string | null; status: string; created_at: string }
 export interface ReplyRow extends Omit<ThreadRow, "title"> { thread_id: string }
-export interface PublicReply { body: string; author: string; isTeacher: boolean; fromAsker: boolean; createdAt: string; imageUrl: string | null }
-export interface PublicThread { id: string; topic: string; question: string; details: string; author: string; createdAt: string; imageUrl: string | null; path: string; answers: PublicReply[]; followUps: PublicReply[] }
+export interface Writer { author: string; isTeacher: boolean; photo: string | null }   // photo: an address on this site, teachers only
+export interface PublicReply extends Writer { body: string; fromAsker: boolean; createdAt: string; imageUrl: string | null }
+export interface PublicThread extends Writer { id: string; topic: string; question: string; details: string; createdAt: string; imageUrl: string | null; path: string; answers: PublicReply[]; followUps: PublicReply[] }
+export type PhotoOf = (email: string) => string | null;
 
-/** a student is shown by first name only */
+/** the name as it is shown: the account name with capital first letters; a teacher account without its "(Admin)" note */
 export function publicName(fullName: string, isTeacher: boolean): string {
-  if (isTeacher) return TEACHER_LABEL;
-  const first = String(fullName || "").trim().split(/\s+/)[0] || "";
-  if (!/^[\p{L}][\p{L}\p{M}'.-]{1,24}$/u.test(first)) return "A student";
-  return first[0].toUpperCase() + first.slice(1);
+  const name = String(fullName || "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  if (!/^[\p{L}][\p{L}\p{M} '.-]{0,59}$/u.test(name)) return isTeacher ? BRAND : "A student"; // not a name: digits, addresses, symbols
+  return name.replace(/(^|\s)(\p{Ll})/gu, (_m, a: string, b: string) => a + b.toUpperCase());
 }
+export const initials = (name: string) => name.split(/\s+/).filter(Boolean).filter((_p, i, all) => i === 0 || i === all.length - 1).map((p) => p[0].toUpperCase()).join("") || "?";
+const AVATAR_COLOURS = ["#22d3ee", "#34d399", "#fbbf24", "#f472b6", "#a78bfa", "#fb923c", "#60a5fa", "#f87171"];
+const colourOf = (name: string) => AVATAR_COLOURS[[...name].reduce((n, c) => (n * 31 + c.codePointAt(0)!) % 9973, 7) % AVATAR_COLOURS.length];
 
 /** removes e-mail addresses and phone numbers that somebody typed into a post */
 export function redact(text: string): string {
@@ -39,7 +44,11 @@ export function slugify(s: string): string {
 const safeImage = (u: string | null | undefined) => (u && /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/forum\/[A-Za-z0-9._\-/%]+$/i.test(u) ? u : null);
 
 /** the approved posts as the public may see them, newest first */
-export function toPublicThreads(threads: ThreadRow[], replies: ReplyRow[], isTeacher: (email: string) => boolean): PublicThread[] {
+export function toPublicThreads(threads: ThreadRow[], replies: ReplyRow[], isTeacher: (email: string) => boolean, photoOf: PhotoOf = () => null): PublicThread[] {
+  const writer = (p: { author_email: string; author_name: string }): Writer => {
+    const teacher = isTeacher(p.author_email);
+    return { author: publicName(p.author_name, teacher), isTeacher: teacher, photo: teacher ? photoOf(p.author_email) : null };
+  };
   const byThread = new Map<string, ReplyRow[]>(); // grouped once, so that thousands of posts stay quick
   for (const r of replies) if (r.status === "approved") { const list = byThread.get(r.thread_id); if (list) list.push(r); else byThread.set(r.thread_id, [r]); }
   return threads.filter((t) => t.status === "approved").sort((a, b) => b.created_at.localeCompare(a.created_at)).map((t) => {
@@ -49,11 +58,11 @@ export function toPublicThreads(threads: ThreadRow[], replies: ReplyRow[], isTea
     const question = titleIsTopic ? body : title;
     const details = titleIsTopic || body.length < 15 || oneLine(body) === oneLine(title) ? "" : body;
     const mine = (byThread.get(t.id) || []).sort((a, b) => a.created_at.localeCompare(b.created_at)).map((r): PublicReply => {
-      const teacher = isTeacher(r.author_email);
-      return { body: clean(r.body), author: publicName(r.author_name, teacher), isTeacher: teacher, fromAsker: !teacher && r.author_email === t.author_email, createdAt: r.created_at, imageUrl: safeImage(r.image_url) };
+      const by = writer(r);
+      return { body: clean(r.body), ...by, fromAsker: !by.isTeacher && r.author_email === t.author_email, createdAt: r.created_at, imageUrl: safeImage(r.image_url) };
     });
     return {
-      id: t.id, topic: titleIsTopic ? title : "", question, details, author: publicName(t.author_name, isTeacher(t.author_email)), createdAt: t.created_at,
+      id: t.id, topic: titleIsTopic ? title : "", question, details, ...writer(t), createdAt: t.created_at,
       imageUrl: safeImage(t.image_url), path: `/forum/${t.id}/${slugify(question)}`, answers: mine.filter((r) => !r.fromAsker), followUps: mine.filter((r) => r.fromAsker),
     };
   });
@@ -77,6 +86,8 @@ h1{color:#fff;font-size:24px;line-height:1.35;margin:12px 0}h2{color:#fff;font-s
 .teacher{border-color:#155e75}img.post{max-width:100%;height:auto;border-radius:10px;margin-top:8px}
 .join{text-align:center;background:linear-gradient(135deg,#083344,#0f172a);border:1px solid #155e75;border-radius:16px;padding:20px;margin:28px 0}
 .pages{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.by{display:flex;align-items:center;gap:10px;margin:8px 0}.by b{color:#fff;font-size:14px}.by .tag{margin-left:6px}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#020617;object-fit:cover}
 footer{color:#94a3b8;font-size:13px;border-top:1px solid #1e293b;text-align:center}`;
 
 function page(o: { title: string; description: string; path: string; body: string; ld?: unknown; noindex?: boolean }): string {
@@ -88,13 +99,16 @@ ${o.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:type" content="website"><meta property="og:site_name" content="${BRAND}"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${SITE}/icon-192.png">
 <meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2"><meta name="theme-color" content="#060b14">
 <style>${CSS}</style>${o.ld ? jsonLd(o.ld) : ""}</head>
-<body><header><img src="/favicon.svg" alt=""><a class="brand" href="/">${BRAND}</a><a href="/forum">All questions</a><a class="btn" href="/">Join or log in</a></header>
+<body><header><img src="/favicon.svg" alt=""><a class="brand" href="/">${BRAND}</a><a href="/forum">Forum</a><a class="btn" href="/">Join or log in</a></header>
 <main>${o.body}
 <div class="join"><h2 style="margin-top:0">Have a question of your own?</h2><p>Join ${BRAND} for concept-first Maths and Science learning for Class VIII, IX and X: notes, question banks, simulators, homework feedback and Learners Adda.</p><a class="btn" href="/">Visit ${BRAND}</a></div></main>
 <footer>&copy; ${new Date().getFullYear()} ${BRAND} · <a href="/">www.conceptuallearning.online</a> · Questions are shown after the teacher approves them.</footer></body></html>`;
 }
 
-const answerCard = (a: PublicReply, i: number) => `<div class="card${a.isTeacher ? " teacher" : ""}" id="answer-${i + 1}">${paragraphs(a.body)}${a.imageUrl ? `<img class="post" src="${esc(a.imageUrl)}" alt="Picture with the answer" loading="lazy">` : ""}<div class="meta">${esc(a.author)} · ${date(a.createdAt)}</div></div>`;
+/** the writer's icon, name and a line below it; plain text, so that no profile can be opened */
+const byline = (w: Writer, line: string) => `<div class="by">${w.photo ? `<img class="av" src="${esc(w.photo)}" alt="" loading="lazy">` : `<span class="av" style="background:${colourOf(w.author)}" aria-hidden="true">${esc(initials(w.author))}</span>`}<div><b>${esc(w.author)}</b>${w.isTeacher ? '<span class="tag">Teacher</span>' : ""}<div class="meta">${line}</div></div></div>`;
+
+const answerCard = (a: PublicReply, i: number) => `<div class="card${a.isTeacher ? " teacher" : ""}" id="answer-${i + 1}">${byline(a, date(a.createdAt))}${paragraphs(a.body)}${a.imageUrl ? `<img class="post" src="${esc(a.imageUrl)}" alt="Picture with the answer" loading="lazy">` : ""}</div>`;
 
 const listPath = (n: number) => (n <= 1 ? "/forum" : `/forum?page=${n}`);
 
@@ -102,19 +116,19 @@ const listPath = (n: number) => (n <= 1 ? "/forum" : `/forum?page=${n}`);
 export function listPage(threads: PublicThread[], pageNo = 1, pages = 1, perPage = PER_PAGE): string {
   const more = pageNo > 1 ? ` (page ${pageNo})` : "";
   const nav = pages > 1 ? `<nav class="pages" aria-label="More pages">${pageNo > 1 ? `<a rel="prev" href="${listPath(pageNo - 1)}">&larr; Newer questions</a>` : "<span></span>"}<span class="meta">Page ${pageNo} of ${pages}</span>${pageNo < pages ? `<a rel="next" href="${listPath(pageNo + 1)}">Older questions &rarr;</a>` : "<span></span>"}</nav>` : "";
-  const cards = threads.map((t) => `<div class="card"><h2><a href="${esc(t.path)}">${esc(cut(t.question, 160))}</a></h2>${t.topic ? `<span class="tag">${esc(t.topic)}</span> ` : ""}<span class="meta">Asked by ${esc(t.author)} · ${date(t.createdAt)} · ${t.answers.length} ${t.answers.length === 1 ? "answer" : "answers"}</span>${t.answers[0] ? `<p>${esc(cut(t.answers[0].body, 170))}</p>` : ""}</div>`).join("");
+  const cards = threads.map((t) => `<div class="card"><h2><a href="${esc(t.path)}">${esc(cut(t.question, 160))}</a></h2>${byline(t, `Asked on ${date(t.createdAt)} · ${t.answers.length} ${t.answers.length === 1 ? "answer" : "answers"}`)}${t.topic ? `<span class="tag">${esc(t.topic)}</span>` : ""}${t.answers[0] ? `<p>${esc(cut(t.answers[0].body, 170))}</p>` : ""}</div>`).join("");
   return page({
-    title: `Learners Adda: Maths and Science questions with answers${more} | ${BRAND}`,
+    title: `Learners Adda Forum: Maths and Science questions with answers${more} | ${BRAND}`,
     description: `Questions asked by school students in Maths and Science, answered by the teacher at Conceptual Learning Online. Read the answers or join to ask your own.${more}`,
     path: listPath(pageNo),
-    body: `<h1>Learners Adda: questions and answers${more}</h1><p class="meta">Maths and Science doubts asked by students, with answers from the teacher.</p>${cards || '<div class="card">The first questions will appear here soon.</div>'}${nav}`,
+    body: `<h1>Learners Adda Forum${more}</h1><p class="meta">Maths and Science doubts asked by students, with answers from the teacher.</p>${cards || '<div class="card">The first questions will appear here soon.</div>'}${nav}`,
     ld: { "@context": "https://schema.org", "@type": "ItemList", itemListElement: threads.map((t, i) => ({ "@type": "ListItem", position: (pageNo - 1) * perPage + i + 1, url: SITE + t.path, name: cut(t.question, 160) })) },
   });
 }
 
 export function questionPage(t: PublicThread, others: PublicThread[]): string {
   const url = SITE + t.path;
-  const answer = (a: PublicReply, i: number) => ({ "@type": "Answer", text: a.body, datePublished: a.createdAt, url: `${url}#answer-${i + 1}`, author: { "@type": a.isTeacher ? "Organization" : "Person", name: a.isTeacher ? BRAND : a.author } });
+  const answer = (a: PublicReply, i: number) => ({ "@type": "Answer", text: a.body, datePublished: a.createdAt, url: `${url}#answer-${i + 1}`, author: { "@type": a.author === BRAND ? "Organization" : "Person", name: a.author } });
   const best = t.answers.findIndex((a) => a.isTeacher);
   const rest = t.answers.map((a, i) => [a, i] as const).filter(([, i]) => i !== best);
   const first = t.answers[best >= 0 ? best : 0];
@@ -123,10 +137,10 @@ export function questionPage(t: PublicThread, others: PublicThread[]): string {
     title: `${cut(t.question, 70)} | ${BRAND}`,
     description: cut(first ? `Answer: ${first.body}` : `${t.question} ${t.details}`, 158),
     path: t.path,
-    body: `<article><h1>${esc(t.question)}</h1>${t.topic ? `<span class="tag">${esc(t.topic)}</span> ` : ""}<span class="meta">Asked by ${esc(t.author)} · ${date(t.createdAt)}</span>
+    body: `<article><h1>${esc(t.question)}</h1>${t.topic ? `<span class="tag">${esc(t.topic)}</span>` : ""}${byline(t, `Asked on ${date(t.createdAt)}`)}
 ${t.details || t.imageUrl ? `<div class="card">${t.details ? paragraphs(t.details) : ""}${t.imageUrl ? `<img class="post" src="${esc(t.imageUrl)}" alt="Picture with the question" loading="lazy">` : ""}</div>` : ""}
 <h2>${t.answers.length ? (t.answers.length === 1 ? "Answer" : `${t.answers.length} answers`) : "Awaiting an answer"}</h2>${t.answers.map(answerCard).join("")}
-${t.followUps.length ? `<h2>Follow-up by ${esc(t.author)}</h2>${t.followUps.map((r) => `<div class="card">${paragraphs(r.body)}<div class="meta">${date(r.createdAt)}</div></div>`).join("")}` : ""}</article>
+${t.followUps.length ? `<h2>Follow-up by ${esc(t.author)}</h2>${t.followUps.map((r) => `<div class="card">${byline(r, date(r.createdAt))}${paragraphs(r.body)}</div>`).join("")}` : ""}</article>
 ${more.length ? `<h2>More questions</h2><div class="card"><ul>${more.map((o) => `<li><a href="${esc(o.path)}">${esc(cut(o.question, 120))}</a></li>`).join("")}</ul></div>` : ""}`,
     ld: {
       "@context": "https://schema.org", "@type": "QAPage",
@@ -139,7 +153,7 @@ ${more.length ? `<h2>More questions</h2><div class="card"><ul>${more.map((o) => 
   });
 }
 
-export const missingPage = () => page({ title: `Question not found | ${BRAND}`, description: "This question is not available.", path: "/forum", noindex: true, body: '<h1>This question is not available</h1><p><a href="/forum">See all questions</a></p>' });
+export const missingPage = () => page({ title: `Question not found | ${BRAND}`, description: "This question is not available.", path: "/forum", noindex: true, body: '<h1>This question is not available</h1><p><a href="/forum">Go to the forum</a></p>' });
 export const busyPage = () => page({ title: `Please try again | ${BRAND}`, description: "The questions could not be loaded just now.", path: "/forum", noindex: true, body: '<h1>The questions could not be loaded just now</h1><p>Please try again in a few minutes.</p>' });
 
 // ── answering a request, for any number of questions ──
@@ -175,7 +189,7 @@ export interface PageReply { status: number; body: string; location?: string }
 const QUESTION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** /forum, /forum?page=N, /forum/<id> and /forum/<id>/<words> */
-export async function forumResponse(source: ForumSource, isTeacher: (email: string) => boolean, ask: { id?: string; slug?: string; page?: unknown }, perPage = PER_PAGE): Promise<PageReply> {
+export async function forumResponse(source: ForumSource, isTeacher: (email: string) => boolean, ask: { id?: string; slug?: string; page?: unknown }, perPage = PER_PAGE, photoOf?: PhotoOf): Promise<PageReply> {
   const missing: PageReply = { status: 404, body: missingPage() };
   if (!ask.id) {
     if (ask.page !== undefined && !/^[1-9]\d{0,5}$/.test(String(ask.page))) return missing;
@@ -184,12 +198,12 @@ export async function forumResponse(source: ForumSource, isTeacher: (email: stri
     const pages = Math.max(1, Math.ceil((await source.countThreads()) / perPage));
     if (pageNo > pages) return missing;
     const rows = await source.threads((pageNo - 1) * perPage, perPage);
-    return { status: 200, body: listPage(toPublicThreads(rows, await repliesOf(source, rows.map((t) => t.id)), isTeacher), pageNo, pages, perPage) };
+    return { status: 200, body: listPage(toPublicThreads(rows, await repliesOf(source, rows.map((t) => t.id)), isTeacher, photoOf), pageNo, pages, perPage) };
   }
   if (!QUESTION_ID.test(ask.id)) return missing;
   const row = await source.thread(ask.id);
   if (!row || row.status !== "approved") return missing;
-  const thread = toPublicThreads([row], await repliesOf(source, [row.id]), isTeacher)[0];
+  const thread = toPublicThreads([row], await repliesOf(source, [row.id]), isTeacher, photoOf)[0];
   if (`/forum/${ask.id}/${ask.slug || ""}` !== thread.path) return { status: 301, body: "Moved", location: thread.path };
   return { status: 200, body: questionPage(thread, toPublicThreads(await source.threads(0, 7), [], isTeacher)) };
 }
