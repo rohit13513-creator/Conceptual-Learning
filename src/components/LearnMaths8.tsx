@@ -12,6 +12,10 @@ import {
   Ruler,
   GitBranch,
 } from "lucide-react";
+import { DownloadNotesLink } from "./DownloadNotesLink";
+
+const NOTES_PDF_URL = "/download/downloads/Class-8-Maths-Quadrilaterals-Notes.pdf";
+const NOTES_PDF_NAME = "Class-8-Maths-Quadrilaterals-Notes.pdf";
 
 type MathsTopicId =
   | "introduction"
@@ -166,6 +170,7 @@ export function LearnMaths8({ isLightMode = false, onCompleteNotes, onGoToSelfAs
             <Shapes className="w-4 h-4 text-cyan-400" />
             <span className={`text-sm uppercase tracking-widest font-black font-mono ${isLightMode ? "text-slate-800" : "text-cyan-400"}`}>Quadrilaterals</span>
           </div>
+          <DownloadNotesLink href={NOTES_PDF_URL} fileName={NOTES_PDF_NAME} isLightMode={isLightMode} compact />
         </div>
       </div>
 
@@ -178,6 +183,7 @@ export function LearnMaths8({ isLightMode = false, onCompleteNotes, onGoToSelfAs
               <h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-850" : "text-slate-100"}`}>Quadrilaterals Notes</h3>
             </div>
           </div>
+          <DownloadNotesLink href={NOTES_PDF_URL} fileName={NOTES_PDF_NAME} isLightMode={isLightMode} />
         </div>
 
         <nav className="flex-1 p-2 space-y-1">
