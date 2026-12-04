@@ -54,10 +54,27 @@ import { MAG10_LONG } from './mag10_long';
 import { MAG10_COMPETENCY } from './mag10_case';
 import { MAG10_NCERT_SOLVED } from './mag10_ncert';
 import { MAG10_SELF_ASSESSMENT } from './mag10_self';
+import { RN10_MCQS } from './rn10_mcq';
+import { RN10_ASSERTIONS } from './rn10_ar';
+import { RN10_VERY_SHORT, RN10_SHORT } from './rn10_short';
+import { RN10_LONG } from './rn10_long';
+import { RN10_COMPETENCY } from './rn10_case';
+import { RN10_NCERT_SOLVED } from './rn10_ncert';
+import { RN10_SELF_ASSESSMENT } from './rn10_self';
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, bioChapter10, chemChapter10, physicsChapter10 } = p;
-  if (preparingFor === '10th' && qbSubject === 'physics' && physicsChapter10 === 'magnetic') {
+  if (preparingFor === '10th' && qbSubject === 'maths') {
+    return {
+          ncert: RN10_NCERT_SOLVED,
+          mcqs: RN10_MCQS,
+          veryshort: RN10_VERY_SHORT,
+          short: RN10_SHORT,
+          long: RN10_LONG,
+          assertion: RN10_ASSERTIONS,
+          competency: RN10_COMPETENCY,
+    };
+  } else if (preparingFor === '10th' && qbSubject === 'physics' && physicsChapter10 === 'magnetic') {
     return {
           ncert: MAG10_NCERT_SOLVED,
           mcqs: MAG10_MCQS,
@@ -182,6 +199,7 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { qbSubject, bioChapter10, chemChapter10, physicsChapter10 } = p;
+  if (qbSubject === 'maths') return RN10_SELF_ASSESSMENT;
   if (qbSubject === 'physics' && physicsChapter10 === 'magnetic') return MAG10_SELF_ASSESSMENT;
   if (qbSubject === 'physics' && physicsChapter10 === 'electricity') return ELEC10_SELF_ASSESSMENT;
   return (qbSubject === 'chemistry' ? (chemChapter10 === 'carbon' ? CARBON10_SELF_ASSESSMENT : chemChapter10 === 'acids' ? ACID10_SELF_ASSESSMENT : chemChapter10 === 'metals' ? MNM10_SELF_ASSESSMENT : CHEMISTRY10_SELF_ASSESSMENT) : qbSubject === 'biology' ? (bioChapter10 === 'environment' ? ENV10_SELF_ASSESSMENT : bioChapter10 === 'heredity' ? HEREDITY10_SELF_ASSESSMENT : bioChapter10 === 'reproduction' ? REPRO10_SELF_ASSESSMENT : bioChapter10 === 'control-coordination' ? CC10_SELF_ASSESSMENT : BIOLOGY10_SELF_ASSESSMENT) : CLASSX_SELF_ASSESSMENT);

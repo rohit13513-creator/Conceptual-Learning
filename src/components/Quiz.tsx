@@ -89,7 +89,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [quizFinished]);
+  }, [hasStarted, quizFinished]);
 
   // Determine current active quiz pool
   const getActiveQuizPool = () => {
@@ -158,6 +158,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
       else if (selectedGrade === "12th") duration = 2400;
       else if (selectedGrade === "jee") duration = 3600;
     }
+    if (customQuestions && durationSeconds) duration = durationSeconds;
     setTimeLeft(duration);
     setCurrentIdx(0);
     setSelectedOpt(null);
@@ -301,7 +302,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
           <h4 className={`text-sm sm:text-base font-bold ${isLightMode ? 'text-slate-900' : 'text-slate-100'} leading-snug`}>
             {activeQuestion.question}
           </h4>
-          {(activeQuestion as any).figure && <QuestionFigure q={activeQuestion as any} />}
+          {((activeQuestion as any).figure || (activeQuestion as any).diagram) && <QuestionFigure q={activeQuestion as any} />}
 
           {/* Options Grid */}
           <div className="space-y-2">
@@ -432,8 +433,8 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
               {scaledScore >= 90
                 ? "Excellent score! Standard of concepts mastered. Outstanding work!"
                 : scaledScore >= 60
-                ? "Good passing understanding! Try running the interactive optics workbench model to clarify any incorrect questions."
-                : "Review your textbook topics! Use the Learn section to review key ray layouts, and double check physical sign rules."}
+                ? "Good passing understanding! Go through the questions you got wrong to clear any doubts."
+                : "Revise the chapter notes and then try the test again."}
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
@@ -509,7 +510,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
                     </div>
 
                     <h4 className={`text-xs sm:text-sm font-bold ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}>{q.question}</h4>
-                    {(q as any).figure && <QuestionFigure q={q as any} />}
+                    {((q as any).figure || (q as any).diagram) && <QuestionFigure q={q as any} />}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       {q.options.map((opt, optIndex) => {
