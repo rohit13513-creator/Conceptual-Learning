@@ -407,7 +407,7 @@ function formulas(): Scene {
   const card = (x: number, title: string, formula: string, note: string[]) => {
     sb.rect(x, 20, 220, 250, { rx: 12, fill: "#f8fafc", stroke: "#cbd5e1", sw: 1.6 });
     sb.text(x + 110, 46, title, { size: 13.5 });
-    sb.text(x + 110, 232, formula, { size: 14, fill: BLUE });
+    sb.text(x + 110, 244, formula, { size: 14, fill: BLUE });
     note.forEach((t, i) => sb.text(x + 110, 252 + i * 0, t, { size: 1 }));
   };
   card(10, "Straight wire", "B = μ_{0} I ÷ (2π r)", []);

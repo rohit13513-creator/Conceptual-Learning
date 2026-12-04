@@ -70,7 +70,7 @@ export const SOL8_NCERT_SOLVED: NCERTSolvedQuestion[] = [
     ["Switch on the balance; if it does not show zero, press the tare or reset button.", "Place a clean, dry watch glass on the pan, note the reading and press tare again to bring it to zero.", "Place the stone on the watch glass; the reading, for example 16.400 g, is the mass of the stone."],
     "The mass of the stone is the reading of the tared balance, for example 16.400 g.", "For a liquid, use a beaker in place of the watch glass.", "sl_balance"),
   Q("Activity 9.4", "Find the smallest volume that a 100 mL measuring cylinder can read.",
-    { "Capacity": "100 mL", "Between 10 mL and 20 mL": "10 divisions" }, "Smallest reading = volume between two big marks ÷ number of divisions",
+    { "Capacity": "100 mL", "Between 10 mL and 20 mL": "10 divisions" }, "Smallest reading = ⟦volume between two big marks¦number of divisions⟧",
     ["The volume between two bigger marks, for example 10 mL and 20 mL, is 10 mL.", "The number of divisions between them is 10.", "One small division = 10 ÷ 10 = 1 mL."],
     "The smallest volume that the 100 mL measuring cylinder can read is 1 mL.", "For 10 mL or 25 mL cylinders it is usually 0.1 mL, for 250 mL it is 2 mL and for 500 mL it is 5 mL.", "sl_cylinder"),
   Q("Text question 9.6", "Why are measuring cylinders always designed narrow and tall instead of wider and short like a beaker? How is the level of a coloured liquid measured?",

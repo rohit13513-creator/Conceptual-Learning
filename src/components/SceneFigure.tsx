@@ -1,9 +1,24 @@
 import React from "react";
+import { mt } from "./MathText";
 import { Scene, Item, parseMarkup } from "./sceneKit";
 
 // Draws a Scene (see sceneKit.ts). Every figure sits on a white card so it reads well in light and dark themes.
 
+// a label with a division in it: SVG text cannot stack, so it is laid out as page text centred on the same line
+const FracTxt: React.FC<{ it: Extract<Item, { k: "text" }> }> = ({ it }) => {
+  const w = 900, h = it.size * 3.2;
+  const x = it.anchor === "middle" ? it.x - w / 2 : it.anchor === "end" ? it.x - w : it.x;
+  return (
+    <foreignObject x={x} y={it.y - it.size * 0.35 - h / 2} width={w} height={h} style={{ overflow: "visible", pointerEvents: "none" }}>
+      <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: it.anchor === "middle" ? "center" : it.anchor === "end" ? "flex-end" : "flex-start", whiteSpace: "nowrap", lineHeight: 1.05, fontSize: it.size, fontWeight: it.bold ? 700 : 500, fontStyle: it.italic ? "italic" : undefined, fontFamily: "Inter, Arial, sans-serif", color: it.fill }}>
+        <span style={{ color: it.fill }}>{mt(it.t, (piece, at) => parseMarkup(piece).map((g, i) => (g.kind === "sub" ? <sub key={at + i}>{g.s}</sub> : g.kind === "sup" ? <sup key={at + i}>{g.s}</sup> : <React.Fragment key={at + i}>{g.s}</React.Fragment>)))}</span>
+      </div>
+    </foreignObject>
+  );
+};
+
 const Txt: React.FC<{ it: Extract<Item, { k: "text" }> }> = ({ it }) => {
+  if (it.t.includes("÷") || it.t.includes("⟦")) return <FracTxt it={it} />;
   const segs = parseMarkup(it.t);
   const kids: React.ReactNode[] = [];
   let shift = 0;
@@ -32,6 +47,6 @@ export const SceneFigure: React.FC<{ scene: Scene; max?: number }> = ({ scene, m
         }
       })}
     </svg>
-    {scene.caption && <figcaption className="text-center text-[12.5px] font-bold mt-1" style={{ color: "#475569" }}>{scene.caption}</figcaption>}
+    {scene.caption && <figcaption className="text-center text-[12.5px] font-bold mt-1" style={{ color: "#475569" }}>{mt(scene.caption)}</figcaption>}
   </figure>
 );

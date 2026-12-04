@@ -12,8 +12,13 @@ export const BROWN = "#92400e", LBROWN = "#fde8c8", TEAL = "#0f766e", LTEAL = "#
 export function box(sb: SceneBuilder, x: number, y: number, w: number, h: number, lines: string[], o: { fill?: string; stroke?: string; size?: number; bold?: boolean[]; sw?: number; fillText?: string } = {}) {
   sb.rect(x, y, w, h, { rx: 8, fill: o.fill ?? "#ffffff", stroke: o.stroke ?? INK, sw: o.sw ?? 1.8 });
   const size = o.size ?? 13, lh = size + 4;
-  const y0 = y + h / 2 - ((lines.length - 1) * lh) / 2 + size * 0.36;
-  lines.forEach((t, i) => sb.text(x + w / 2, y0 + i * lh, t, { size, bold: o.bold ? o.bold[i] : i === 0, fill: o.fillText ?? INK }));
+  // a line with a division is drawn as a stacked fraction, so it gets two lines' height
+  const tall = lines.map((t) => (/[÷⟦]/.test(t) ? lh * 2 : lh));
+  let top = y + h / 2 - tall.reduce((a, b) => a + b, 0) / 2;
+  lines.forEach((t, i) => {
+    sb.text(x + w / 2, top + tall[i] / 2 + size * 0.36, t, { size, bold: o.bold ? o.bold[i] : i === 0, fill: o.fillText ?? INK });
+    top += tall[i];
+  });
 }
 
 export function sun(sb: SceneBuilder, x: number, y: number, r = 16) {

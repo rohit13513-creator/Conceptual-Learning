@@ -77,7 +77,7 @@ export const FO_B: CTopic[] = [
       ] },
       { t: "dia", id: "fo_balance" },
       { t: "act", title: "Activities 5.10 and 5.11: Range and smallest reading",
-        steps: ["Look at the scale and note the **largest mark**: the maximum weight it can measure.", "Note the weight difference between two bigger marks (1 N between 0 and 1 N).", "Count the small divisions between those marks (5).", "Divide: **smallest reading = weight between the big marks ÷ number of divisions**."],
+        steps: ["Look at the scale and note the **largest mark**: the maximum weight it can measure.", "Note the weight difference between two bigger marks (1 N between 0 and 1 N).", "Count the small divisions between those marks (5).", "Divide: **smallest reading = ⟦weight between the big marks¦number of divisions⟧**."],
         see: ["The largest mark is **10 N**, so the range is **0 to 10 N**.", "One small division is 1 N ÷ 5 = **0.2 N**."],
         why: ["The **smallest value** the spring balance can read is **0.2 N**. Different balances have a different range and a different smallest division, so **look carefully** at the balance before you use it."] },
       { t: "act", title: "Activity 5.12: Measuring weight",

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { mt } from "./MathText";
 import { BarChart3, ChevronLeft, ChevronRight, Lightbulb, HelpCircle, ListChecks, PenLine, CheckCircle2 } from "lucide-react";
 import { DownloadNotesLink } from "./DownloadNotesLink";
 import { CANADA_DATA_TOPICS, CBlock } from "../data/canadaDataAnalysis";
@@ -13,7 +14,7 @@ const ICONS: Record<string, React.ElementType> = { Data: BarChart3, Graphs: BarC
 
 // "**bold**" markers inside a string become bold text
 function md(s: string): React.ReactNode {
-  return s.split("**").map((part, i) => (i % 2 === 1 ? <b key={i}>{part}</b> : <React.Fragment key={i}>{part}</React.Fragment>));
+  return s.split("**").map((part, i) => (i % 2 === 1 ? <b key={i}>{mt(part)}</b> : <React.Fragment key={i}>{mt(part)}</React.Fragment>));
 }
 
 const Table: React.FC<{ head: string[]; rows: string[][]; light: boolean }> = ({ head, rows, light }) => (
@@ -47,7 +48,7 @@ const Pic: React.FC<{ file: string; alt: string; caption: string; light: boolean
 const Block: React.FC<{ b: CBlock; light: boolean }> = ({ b, light }) => {
   switch (b.t) {
     case "p": return <p className="text-sm font-semibold leading-relaxed">{md(b.s)}</p>;
-    case "h": return <div className="flex items-center gap-2 text-[12.5px] font-black uppercase tracking-wider text-cyan-300 font-mono"><span className="w-1.5 h-1.5 rounded-full bg-cyan-400" /><span>{b.s}</span></div>;
+    case "h": return <div className="flex items-center gap-2 text-[12.5px] font-black uppercase tracking-wider text-cyan-300 font-mono"><span className="w-1.5 h-1.5 rounded-full bg-cyan-400" /><span>{mt(b.s)}</span></div>;
     case "ul": return <ul className="list-disc pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{md(it)}</li>)}</ul>;
     case "ol": return <ol className="list-decimal pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{md(it)}</li>)}</ol>;
     case "table": return <Table head={b.head} rows={b.rows} light={light} />;
@@ -71,7 +72,7 @@ const Block: React.FC<{ b: CBlock; light: boolean }> = ({ b, light }) => {
             <p className="text-sm font-bold leading-relaxed"><span className="text-cyan-400 mr-1.5">{q.n}.</span>{md(q.q)}</p>
             {q.table && <Table head={q.table.head} rows={q.table.rows} light={light} />}
             {q.img && <Pic file={q.img.file} alt={q.img.alt} caption={q.img.caption} light={light} />}
-            {q.parts && <ul className="space-y-1.5 pl-1">{q.parts.map((p, i) => <li key={i} className="text-sm font-semibold leading-relaxed">{p}</li>)}</ul>}
+            {q.parts && <ul className="space-y-1.5 pl-1">{q.parts.map((p, i) => <li key={i} className="text-sm font-semibold leading-relaxed">{mt(p)}</li>)}</ul>}
           </div>
         ))}
       </div>

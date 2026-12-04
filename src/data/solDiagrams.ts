@@ -187,7 +187,7 @@ function units(): Scene {
   box(sb, 20, 20, 320, 70, ["SI unit of density", "kilogram per cubic metre (kg per m^{3})"], { fill: LBLUE, stroke: BLUE, size: 13.5, bold: [true, false] });
   box(sb, 380, 20, 320, 70, ["Other units for liquids", "g per mL and g per cm^{3}"], { fill: LGREEN, stroke: GREEN, size: 13.5, bold: [true, false] });
   box(sb, 20, 108, 680, 70, ["1 kg per m^{3} = 1 g per L = 1 g per 1000 mL = 1 g per 1000 cm^{3}", "1 mL = 1 cm^{3}, so 10 mL of water is about 10 g and the density of water is about 1 g per cm^{3}"], { fill: LYELLOW, stroke: "#ca8a04", size: 13, bold: [true, false] });
-  box(sb, 20, 196, 330, 90, ["Relative density", "= density of the substance", "÷ density of water", "(no unit)"], { fill: LPURPLE, stroke: PURPLE, size: 13, bold: [true, false, false, false] });
+  box(sb, 20, 196, 330, 90, ["Relative density", "= ⟦density of the substance¦density of water⟧", "(no unit)"], { fill: LPURPLE, stroke: PURPLE, size: 13, bold: [true, false, false] });
   box(sb, 370, 196, 330, 90, ["Example: aluminium", "mass 27 g, volume 10 cm^{3}", "density = 27 ÷ 10 = 2.7 g per cm^{3}", "relative density = 2.7"], { fill: LORANGE, stroke: ORANGE, size: 13, bold: [true, false, false, false] });
   sb.text(360, 322, "Aluminium is 2.7 times denser than water", { size: 13, fill: GREY, bold: false });
   return sb.build();

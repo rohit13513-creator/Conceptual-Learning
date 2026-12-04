@@ -1,4 +1,5 @@
 import React from "react";
+import { mt } from './MathText';
 import { layoutFigure } from "./geoLayout";
 import type { GeoSpec } from "./geoLayout";
 import { layoutGraph } from "./graphLayout";
@@ -27,7 +28,7 @@ const GraphFigure: React.FC<{ spec: GeoSpec; max: number }> = ({ spec, max }) =>
           <text key={"t" + i} x={t.x} y={t.y} fontSize={t.size} fontWeight={t.bold ? 700 : 500} fill={t.fill} textAnchor={t.anchor} fontStyle={/^[−\d.]+$/.test(t.t) ? undefined : "italic"} stroke="#ffffff" strokeWidth={3} paintOrder="stroke">{t.t}</text>
         ))}
       </svg>
-      {spec.caption && <figcaption className="text-center text-[12px] font-bold mt-1" style={{ color: "#475569" }}>{spec.caption}</figcaption>}
+      {spec.caption && <figcaption className="text-center text-[12px] font-bold mt-1" style={{ color: "#475569" }}>{mt(spec.caption)}</figcaption>}
     </figure>
   );
 };
@@ -54,7 +55,7 @@ const CircleFigure: React.FC<{ spec: GeoSpec; max: number }> = ({ spec, max }) =
           <text key={"t" + i} x={t.x} y={t.y} fontSize={t.size} fontWeight={t.italic ? 800 : 700} fill={t.fill} textAnchor="middle" fontStyle={t.italic ? "italic" : undefined}>{t.t}</text>
         ))}
       </svg>
-      {spec.caption && <figcaption className="text-center text-[12px] font-bold mt-1" style={{ color: "#475569" }}>{spec.caption}</figcaption>}
+      {spec.caption && <figcaption className="text-center text-[12px] font-bold mt-1" style={{ color: "#475569" }}>{mt(spec.caption)}</figcaption>}
     </figure>
   );
 };

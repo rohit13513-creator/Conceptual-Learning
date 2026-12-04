@@ -19,7 +19,7 @@ export const TD8_VERY_SHORT: ShortQuestion[] = [
   v("When does including or removing one value leave the mean unchanged?", "When that value is equal to the mean, because it adds no distance on either side.", ["Value equal to the mean", "Reason"]),
   v("The mean of 12 values is 7. Every value is multiplied by 4. Find the new mean and the new sum.", "New mean = 4 × 7 = 28. New sum = 28 × 12 = 336.", ["Mean 28", "Sum 336"]),
   v("The mean of data is 23. What is the new mean if 8 is subtracted from every value?", "The mean also falls by 8: 23 − 8 = 15.", ["Rule", "15"]),
-  v("What is meant by frequency? Write the formula for the mean of a frequency table.", "Frequency is the number of times a value occurs. Mean = sum of (value × frequency) ÷ sum of frequencies.", ["Meaning", "Formula"]),
+  v("What is meant by frequency? Write the formula for the mean of a frequency table.", "Frequency is the number of times a value occurs. Mean = ⟦sum of (value × frequency)¦sum of frequencies⟧.", ["Meaning", "Formula"]),
   v("What is a cell in a spreadsheet? How is it named?", "A cell is one small box of the sheet. It is named by its column letter and row number, such as E5.", ["Small box", "Column and row"]),
   v("Write the formulas for the total and for the average of the cells from B3 to G3.", "Total: =SUM(B3:G3). Average: =AVERAGE(B3:G3).", ["SUM formula", "AVERAGE formula"]),
   v("What is a line graph? What is it mainly used for?", "A graph in which data points are joined by straight line segments. It is mainly used to show change over time.", ["Meaning", "Change over time"]),

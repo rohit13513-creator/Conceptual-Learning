@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { mt } from "./MathText";
 import { FlaskConical, ChevronLeft, ChevronRight, Lightbulb, HelpCircle, ListChecks, ShieldCheck, Beaker, MessageCircleQuestion, Atom, Brain, Droplets, Flame, Trophy, Zap, Leaf, Sun, Recycle, Network, Sigma } from "lucide-react";
 import { DownloadNotesLink } from "./DownloadNotesLink";
 import { SceneFigure } from "./SceneFigure";
@@ -108,7 +109,7 @@ const ICONS: Record<string, React.ElementType> = {
 
 // formulas get subscripts automatically; **bold** makes bold text; _{..} and ^{..} give subscripts and superscripts
 function chem(s: string, key: string): React.ReactNode {
-  return parseMarkup(fm(s)).map((g, i) => (g.kind === "sub" ? <sub key={key + i}>{g.s}</sub> : g.kind === "sup" ? <sup key={key + i}>{g.s}</sup> : <React.Fragment key={key + i}>{g.s}</React.Fragment>));
+  return mt(s, (piece, at) => parseMarkup(fm(piece)).map((g, i) => (g.kind === "sub" ? <sub key={key + at + i}>{g.s}</sub> : g.kind === "sup" ? <sup key={key + at + i}>{g.s}</sup> : <React.Fragment key={key + at + i}>{g.s}</React.Fragment>)));
 }
 // [a|b] is a stacked fraction (the maths chapters use it); everything else goes through the bold and formula handling
 function rich(s: string): React.ReactNode {

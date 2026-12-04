@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { mt } from "./MathText";
 import { Circle, ChevronLeft, ChevronRight, Lightbulb, HelpCircle, ListChecks, Trophy, Brain, Sigma, CheckCircle2, ShieldCheck } from "lucide-react";
 import { GeoFigure, GeoSpec } from "./GeoFigure";
 import { CIRCLES9_TOPICS, NBlock, NTopic } from "../data/circles9Notes";
@@ -18,7 +19,7 @@ const ICONS: Record<string, React.ElementType> = {
 
 // "**bold**" markers inside a string become bold text
 function md(s: string): React.ReactNode {
-  return s.split("**").map((part, i) => (i % 2 === 1 ? <b key={i}>{part}</b> : <React.Fragment key={i}>{part}</React.Fragment>));
+  return s.split("**").map((part, i) => (i % 2 === 1 ? <b key={i}>{mt(part)}</b> : <React.Fragment key={i}>{mt(part)}</React.Fragment>));
 }
 
 const Table: React.FC<{ head: string[]; rows: string[][]; light: boolean }> = ({ head, rows, light }) => (
@@ -50,7 +51,7 @@ const BRANCHES: Branch[] = [
   { title: "5. Arcs and angles", color: "#be123c", lines: ["Angle at centre = 2 × angle at circle", "Same segment: angles equal", "Angle in a semicircle = 90°", "Opposite sides of a chord: sum 180°"] },
   { title: "6. Concyclic points", color: "#0369a1", lines: ["Segment subtends equal angles", "at two points on the same side", "= the four points lie on a circle", "Used to prove points concyclic"] },
   { title: "7. Cyclic quadrilateral", color: "#15803d", lines: ["Opposite angles add up to 180°", "Converse is true", "Exterior angle = interior opposite", "Cyclic parallelogram = rectangle"] },
-  { title: "8. Key formulas", color: "#a21caf", lines: ["Chord = 2√(r² − d²)", "Right triangle: R = hypotenuse ÷ 2", "Hexagon side = r", "Chord = r: 60°, 30° (major), 150°"] },
+  { title: "8. Key formulas", color: "#a21caf", lines: ["Chord = 2√(r² − d²)", "Right triangle: R = half the hypotenuse", "Hexagon side = r", "Chord = r: 60°, 30° (major), 150°"] },
 ];
 
 // The textbook's own title for the Circles chapter; shown beside "Circles" on the notes screens.
@@ -108,7 +109,7 @@ const PropsMindMap: React.FC = () => (
             <span className="text-base font-black" style={{ color: "#ffffff" }}>{st.title}</span>
           </div>
           <ul className="px-3 py-2.5 space-y-1.5">
-            {st.lines.map((l) => <li key={l} className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{"• "}{l}</li>)}
+            {st.lines.map((l) => <li key={l} className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{"• "}{mt(l)}</li>)}
           </ul>
         </div>
       ))}
@@ -118,16 +119,16 @@ const PropsMindMap: React.FC = () => (
       <div className="divide-y" style={{ borderColor: "#e2e8f0" }}>
         {PROPS9_MAP.pairs.map((p) => (
           <div key={p.statement} className="px-3 py-2.5 space-y-1" style={{ borderColor: "#e2e8f0" }}>
-            <div className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{p.statement}</div>
+            <div className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{mt(p.statement)}</div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[14px] font-semibold leading-snug" style={{ color: "#475569" }}>Converse: {p.converse}</span>
+              <span className="text-[14px] font-semibold leading-snug" style={{ color: "#475569" }}>Converse: {mt(p.converse)}</span>
               <span className="text-xs font-black rounded-full px-2.5 py-0.5" style={p.holds ? { background: "#dcfce7", color: "#166534" } : { background: "#ffe4e6", color: "#9f1239" }}>{p.holds ? "TRUE" : "FALSE"}</span>
             </div>
           </div>
         ))}
       </div>
     </div>
-    <div className="rounded-xl px-4 py-3 text-center text-[15px] font-black leading-snug" style={{ background: "#fef3c7", color: "#78350f", border: "2px solid #f59e0b" }}>{PROPS9_MAP.rule}</div>
+    <div className="rounded-xl px-4 py-3 text-center text-[15px] font-black leading-snug" style={{ background: "#fef3c7", color: "#78350f", border: "2px solid #f59e0b" }}>{mt(PROPS9_MAP.rule)}</div>
   </div>
 );
 
@@ -150,7 +151,7 @@ const LinMindMap: React.FC = () => (
             <span className="text-base font-black" style={{ color: "#ffffff" }}>{st.title}</span>
           </div>
           <ul className="px-3 py-2.5 space-y-1.5">
-            {st.lines.map((l) => <li key={l} className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{"• "}{l}</li>)}
+            {st.lines.map((l) => <li key={l} className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{"• "}{mt(l)}</li>)}
           </ul>
         </div>
       ))}
@@ -160,14 +161,14 @@ const LinMindMap: React.FC = () => (
       <div className="divide-y" style={{ borderColor: "#e2e8f0" }}>
         {LIN9_MAP.cases.map((c) => (
           <div key={c.ratio} className="px-3 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1" style={{ borderColor: "#e2e8f0" }}>
-            <span className="text-[15px] font-black" style={{ color: "#1e293b" }}>{c.ratio}</span>
-            <span className="text-[14px] font-semibold" style={{ color: "#475569" }}>{c.lines}</span>
+            <span className="text-[15px] font-black" style={{ color: "#1e293b" }}>{mt(c.ratio)}</span>
+            <span className="text-[14px] font-semibold" style={{ color: "#475569" }}>{mt(c.lines)}</span>
             <span className="text-xs font-black rounded-full px-2.5 py-0.5" style={{ background: c.bg, color: c.color }}>{c.solutions}</span>
           </div>
         ))}
       </div>
     </div>
-    <div className="rounded-xl px-4 py-3 text-center text-[15px] font-black leading-snug" style={{ background: "#fef3c7", color: "#78350f", border: "2px solid #f59e0b" }}>{LIN9_MAP.rule}</div>
+    <div className="rounded-xl px-4 py-3 text-center text-[15px] font-black leading-snug" style={{ background: "#fef3c7", color: "#78350f", border: "2px solid #f59e0b" }}>{mt(LIN9_MAP.rule)}</div>
   </div>
 );
 
@@ -191,7 +192,7 @@ const CardsMindMap: React.FC<{ title: string; subtitle: string; map: CardsMap; t
             <span className="text-base font-black" style={{ color: "#ffffff" }}>{st.title}</span>
           </div>
           <ul className="px-3 py-2.5 space-y-1.5">
-            {st.lines.map((l) => <li key={l} className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{"• "}{l}</li>)}
+            {st.lines.map((l) => <li key={l} className="text-[15px] font-bold leading-snug" style={{ color: "#1e293b" }}>{"• "}{mt(l)}</li>)}
           </ul>
         </div>
       ))}
@@ -202,12 +203,12 @@ const CardsMindMap: React.FC<{ title: string; subtitle: string; map: CardsMap; t
         {map.compare.map((r) => (
           <div key={r.name} className="px-3 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1" style={{ borderColor: "#e2e8f0" }}>
             <span className="text-[15px] font-black" style={{ color: "#1e293b" }}>{r.name}</span>
-            <span className="text-[14px] font-semibold" style={{ color: "#475569" }}>{r.work}</span>
+            <span className="text-[14px] font-semibold" style={{ color: "#475569" }}>{mt(r.work)}</span>
           </div>
         ))}
       </div>
     </div>
-    <div className="rounded-xl px-4 py-3 text-center text-[15px] font-black leading-snug" style={{ background: "#fef3c7", color: "#78350f", border: "2px solid #f59e0b" }}>{map.rule}</div>
+    <div className="rounded-xl px-4 py-3 text-center text-[15px] font-black leading-snug" style={{ background: "#fef3c7", color: "#78350f", border: "2px solid #f59e0b" }}>{mt(map.rule)}</div>
   </div>
 );
 
@@ -232,7 +233,7 @@ const NOTES_PDFS: Partial<Record<Chapter, { url: string; name: string }>> = {
 const Block: React.FC<{ b: NBlock; light: boolean; chapter: Chapter }> = ({ b, light, chapter }) => {
   switch (b.t) {
     case "p": return <p className="text-sm font-semibold leading-relaxed">{md(b.s)}</p>;
-    case "h": return <div className="flex items-center gap-2 text-[12.5px] font-black uppercase tracking-wider text-cyan-300 font-mono"><span className="w-1.5 h-1.5 rounded-full bg-cyan-400" /><span>{b.s}</span></div>;
+    case "h": return <div className="flex items-center gap-2 text-[12.5px] font-black uppercase tracking-wider text-cyan-300 font-mono"><span className="w-1.5 h-1.5 rounded-full bg-cyan-400" /><span>{mt(b.s)}</span></div>;
     case "ul": return <ul className="list-disc pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{md(it)}</li>)}</ul>;
     case "ol": return <ol className="list-decimal pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{md(it)}</li>)}</ol>;
     case "table": return <Table head={b.head} rows={b.rows} light={light} />;

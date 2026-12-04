@@ -114,8 +114,8 @@ function viGraph(): Scene {
   const { X, Y } = axes(sb, 70, 250, 300, 200, 4, 8, { xtick: 1, ytick: 2, xlabel: "I (ampere)", ylabel: "V (volt)" });
   sb.line(X(0), Y(0), X(3.8), Y(7.6), { stroke: C.blue, sw: 2.6 });
   [1, 2, 3].forEach((i) => sb.circle(X(i), Y(2 * i), 4.4, { fill: C.red }));
-  sb.text(110, 52, "A straight line through the origin:", { size: 12.5, anchor: "start", fill: C.grey });
-  sb.text(110, 70, "V ÷ I is constant", { size: 12.5, anchor: "start", fill: C.grey });
+  sb.text(110, 46, "A straight line through the origin:", { size: 12.5, anchor: "start", fill: C.grey });
+  sb.text(110, 78, "V ÷ I is constant", { size: 12.5, anchor: "start", fill: C.grey });
   return sb.build();
 }
 

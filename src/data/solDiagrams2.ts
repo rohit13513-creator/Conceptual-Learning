@@ -280,7 +280,7 @@ function mindMap(): Scene {
     sb.rect(x, 820, 400, 100, { rx: 16, fill: "#ffffff", stroke: col, sw: 2.6 });
     sb.rect(x, 820, 400, 34, { rx: 16, fill: col });
     sb.text(x + 200, 843, a, { size: 14.5, fill: "#ffffff" });
-    sb.text(x + 200, 878, b2, { size: 14.5, fill: INK }); sb.text(x + 200, 900, c2, { size: 12, fill: INK, bold: false });
+    sb.text(x + 200, 878, b2, { size: 14.5, fill: INK }); sb.text(x + 200, 908, c2, { size: 12, fill: INK, bold: false });
   });
   return sb.build();
 }

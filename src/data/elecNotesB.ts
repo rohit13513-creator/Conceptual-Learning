@@ -21,7 +21,7 @@ export const ELEC_B: CTopic[] = [
       { t: "ul", items: [
         "In V = I R, R is a constant for the given wire at a given temperature. It is called its **resistance**.",
         "**Resistance** is the property of a conductor to **resist the flow of charges** through it. R = V ÷ I.",
-        "SI unit: the **ohm**, written Ω. If the potential difference across a conductor is 1 V and the current through it is 1 A, its resistance is **1 Ω**. 1 ohm = 1 volt ÷ 1 ampere.",
+        "SI unit: the **ohm**, written Ω. If the potential difference across a conductor is 1 V and the current through it is 1 A, its resistance is **1 Ω**. 1 ohm = ⟦1 volt¦1 ampere⟧.",
         "Cause: electrons are not completely free to move inside a conductor. They are held back by the attraction of the atoms among which they move, so their motion is retarded.",
         "From V = I R we also get **I = V ÷ R**. The current through a resistor is **inversely proportional to its resistance**: if the resistance is doubled, the current is halved.",
       ] },

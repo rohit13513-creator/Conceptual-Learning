@@ -6,7 +6,7 @@ import { mc, ar } from "./td8Util";
 
 export const TD8_MCQS: QuizQuestion[] = [
   // ───────────── LEVEL 1: basics ─────────────
-  mc("The mean of a set of values is", "the sum of all the values divided by the number of values", ["the middle value in order", "the value that occurs most often", "the largest value minus the smallest"], "Mean = sum ÷ number of values."),
+  mc("The mean of a set of values is", "the sum of all the values divided by the number of values", ["the middle value in order", "the value that occurs most often", "the largest value minus the smallest"], "Mean = ⟦sum¦number of values⟧."),
   mc("The median of a set of values is the", "middle value when the data is arranged in order", ["sum divided by the count", "most frequent value", "difference of the extremes"], "The data must first be put in order."),
   mc("The mean of 3 and 7 is", "5", ["4", "10", "21"], "(3 + 7) ÷ 2 = 5"),
   ar("The mean of two numbers lies exactly halfway between them.", "Their mean is their sum divided by 2.", 0, "Half of the sum is the point midway between the two numbers."),
@@ -26,7 +26,7 @@ export const TD8_MCQS: QuizQuestion[] = [
   mc("The median of 3, 5, 7, 8, 11, 12 and 13 is", "8", ["7", "9", "11"], "The 4th of 7 values is 8."),
   mc("The median of 2, 4, 6 and 8 is", "5", ["4", "6", "20"], "(4 + 6) ÷ 2 = 5"),
   mc("15 values have a mean of 134. Their sum is", "2010", ["149", "119", "8.9"], "134 × 15 = 2010"),
-  ar("The sum of data can be found from its mean and the number of values.", "Mean = sum of values ÷ number of values.", 0, "So sum = mean × number of values."),
+  ar("The sum of data can be found from its mean and the number of values.", "Mean = ⟦sum of values¦number of values⟧.", 0, "So sum = mean × number of values."),
   mc("The number of times a value occurs in the data is its", "frequency", ["range", "median", "mean"], "That is the meaning of frequency."),
   ar("The median of 4, 7, 8, 12 and 14 is 8.", "The median of 5 values in order is the 3rd value.", 0, "The 3rd value is 8."),
   mc("A spreadsheet is made of rows and columns of small boxes called", "cells", ["bars", "tiles", "charts"], "Each small box is a cell."),

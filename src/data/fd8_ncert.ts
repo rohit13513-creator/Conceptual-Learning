@@ -83,7 +83,7 @@ export const FD8_NCERT_SOLVED: NCERTSolvedQuestion[] = [
   Q("Figure it Out (1.1) Q5", "Write >, < or =: (i) 50% and 5% (ii) 5/10 and 50% (iii) 3/11 and 61% (iv) 30% and 1/3.", { "Pairs": "four" }, "Compare as percentages",
     ["(i) 50% > 5%.", "(ii) 5/10 = 50%.", "(iii) 3/11 < 1/2 < 61%.", "(iv) 1/3 ≈ 33.3% > 30%."], "(i) > (ii) = (iii) < (iv) <."),
   // ───────── Figure it Out: percentage of a quantity ─────────
-  Q("Figure it Out (1.2) Q1", "Find the missing numbers in the bar models: (i) 4 of 5 equal parts are 60 (worked example, whole 75); (ii) the whole is 90 with 10 equal parts, find one part in per cent and the value of 6 parts; (iii) the whole is 140 with 4 equal parts, find one part and the value of 3 parts.", { "Bars": "equal parts" }, "Part ÷ number of parts",
+  Q("Figure it Out (1.2) Q1", "Find the missing numbers in the bar models: (i) 4 of 5 equal parts are 60 (worked example, whole 75); (ii) the whole is 90 with 10 equal parts, find one part in per cent and the value of 6 parts; (iii) the whole is 140 with 4 equal parts, find one part and the value of 3 parts.", { "Bars": "equal parts" }, "⟦Part¦number of parts⟧",
     ["(i) One part 20%, 4 parts 80% = 60, so 100% = 75.", "(ii) One part 10%; 6 parts = 60% of 90 = 54.", "(iii) One part 25%; 3 parts = 75% of 140 = 105."], "(ii) 10% and 54; (iii) 25% and 105."),
   Q("Figure it Out (1.2) Q2", "Find (i) 25% of 160 (ii) 16% of 250 (iii) 62% of 360 (iv) 140% of 40 (v) 1% of 1 hour (vi) 7% of 10 kg.", { "Parts": "six" }, "y% of z = y/100 × z",
     ["(i) 40 (ii) 40 (iii) 223.2 (iv) 56.", "(v) 1% of 60 minutes = 0.6 minute = 36 seconds.", "(vi) 0.07 × 10 = 0.7 kg = 700 g."], "40, 40, 223.2, 56, 36 seconds, 700 g."),
@@ -172,7 +172,7 @@ export const FD8_NCERT_SOLVED: NCERTSolvedQuestion[] = [
     ["Let the CP of one pencil be 1; the SP of 3 is 5, so SP of one is 5/3.", "Profit per pencil = 2/3 on a cost of 1."], "A profit of 66 2/3% (about 66.67%)."),
   Q("End of chapter Q10", "Bus fares rose 3% last year and 4% this year. What is the overall percentage increase?", { "Rises": "3%, 4%" }, "Multiply the multipliers",
     ["1.03 × 1.04 = 1.0712."], "7.12%."),
-  Q("End of chapter Q11", "The length of a rectangle is increased by 10% and the area is unchanged. By what exact percentage does the breadth decrease?", { "Length": "+10%", "Area": "same" }, "New breadth = area ÷ new length",
+  Q("End of chapter Q11", "The length of a rectangle is increased by 10% and the area is unchanged. By what exact percentage does the breadth decrease?", { "Length": "+10%", "Area": "same" }, "New breadth = ⟦area¦new length⟧",
     ["New breadth = b ÷ 1.1 = 10/11 of b.", "Decrease = 1/11 of b."], "9 1/11% (about 9.09%)."),
   Q("End of chapter Q12", "A 65 g chips packet has potato 70%, vegetable oil 24%, salt 3% and spices 3% (as in the picture). Find the weight of each.", { "Weight": "65 g" }, "Percentage of 65 g",
     ["Potato 45.5 g; oil 15.6 g; salt 1.95 g; spices 1.95 g."], "45.5 g, 15.6 g, 1.95 g, 1.95 g."),

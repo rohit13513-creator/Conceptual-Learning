@@ -81,7 +81,7 @@ export const TD_D: CTopic[] = [
       { t: "table", head: ["Idea", "Key result"], rows: [
         ["Mean as balance", "Total distance on the left = total distance on the right"], ["Value above or below the mean included", "Mean increases or decreases"],
         ["Add k to every value", "Mean increases by k"], ["Multiply every value by k", "Mean is multiplied by k"], ["Value above or below the median included", "Median moves that way, or stays"],
-        ["Sum of data", "Mean × number of values"], ["Mean with frequencies", "Sum of (value × frequency) ÷ sum of frequencies"], ["Spreadsheet formulas", "=SUM(range), =AVERAGE(range)"], ["Line graph", "Best to show change over time"],
+        ["Sum of data", "Mean × number of values"], ["Mean with frequencies", "⟦Sum of (value × frequency)¦sum of frequencies⟧"], ["Spreadsheet formulas", "=SUM(range), =AVERAGE(range)"], ["Line graph", "Best to show change over time"],
       ] },
     ],
   },

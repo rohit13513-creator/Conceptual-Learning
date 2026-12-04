@@ -58,7 +58,7 @@ export const AREA_A: CTopic[] = [
     id: "r3", category: "Rectangles", title: "Finding a Missing Side", heading: "Working Backwards from the Area",
     sub: "Other side = area divided by the known side.",
     blocks: [
-      { t: "key", title: "Rule", s: "If the area and one side of a rectangle are known, **the other side = area ÷ known side**." },
+      { t: "key", title: "Rule", s: "If the area and one side of a rectangle are known, **the other side = ⟦area¦known side⟧**." },
       { t: "dia", id: "area_missing" },
       ex("In figure (i), four rectangles of areas 28 in^{2}, 21 in^{2}, 35 in^{2} and 14 in^{2} meet at a point. Find the missing side marked ? in.",
         ["21 in^{2} rectangle: width 7 in, so height = 21 ÷ 7 = 3 in", "28 in^{2} rectangle: height = 4 + 3 = 7 in, so width = 28 ÷ 7 = 4 in", "35 in^{2} rectangle: width = 3 + 4 = 7 in, so height = 35 ÷ 7 = 5 in", "14 in^{2} rectangle: height = 5 + 2 = 7 in, so width = 14 ÷ 7 = 2 in"], "Missing side = 2 in"),

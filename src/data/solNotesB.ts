@@ -40,7 +40,7 @@ export const SOL_B: CTopic[] = [
         "The mass of 1 mL of water is close to 1 g at room temperature, so **10 mL of water is about 10 g** and **100 mL of water is about 100 g**. The density of water is about **1 g per cm^{3}**.",
       ] },
       { t: "h", s: "Relative density" },
-      { t: "eq", lines: ["Relative density = Density of the substance ÷ Density of water at that temperature"] },
+      { t: "eq", lines: ["Relative density = ⟦Density of the substance¦Density of water at that temperature⟧"] },
       { t: "ul", items: [
         "It is a **ratio of two densities**, so it has **no unit**.",
         "Example: an aluminium block of mass 27 g and volume 10 cm^{3} has density **2.7 g per cm^{3}**. So aluminium is **2.7 times denser than water** and its **relative density is 2.7**.",

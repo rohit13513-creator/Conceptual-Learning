@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { mt } from "./MathText";
 import { QUIZ_8TH, QUIZ_10TH, QUIZ_12TH, QUIZ_JEE } from "../quizData";
 import { QuizQuestion } from "../types";
 import { lazyView } from "../lazyView";
@@ -300,7 +301,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
 
           {/* Question Text */}
           <h4 className={`text-sm sm:text-base font-bold ${isLightMode ? 'text-slate-900' : 'text-slate-100'} leading-snug`}>
-            {activeQuestion.question}
+            {mt(activeQuestion.question)}
           </h4>
           {((activeQuestion as any).figure || (activeQuestion as any).diagram) && <QuestionFigure q={activeQuestion as any} />}
 
@@ -349,7 +350,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
                   className={`w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-between cursor-pointer ${btnClass}`}
                   id={`quiz-opt-${idx}`}
                 >
-                  <span className="font-medium">{option}</span>
+                  <span className="font-medium">{mt(option)}</span>
                   {isSubmitted && isCorrect && (
                     <CheckCircle className={`w-4 h-4 ${isLightMode ? 'text-emerald-700' : 'text-emerald-400'} flex-shrink-0 ml-2`} />
                   )}
@@ -368,7 +369,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
                 🎓 Concepts & Mathematical Breakdown
               </span>
               <p className="text-xs sm:text-sm leading-relaxed font-semibold">
-                {activeQuestion.explanation}
+                {mt(activeQuestion.explanation)}
               </p>
             </div>
           )}
@@ -509,7 +510,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
                       </span>
                     </div>
 
-                    <h4 className={`text-xs sm:text-sm font-bold ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}>{q.question}</h4>
+                    <h4 className={`text-xs sm:text-sm font-bold ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}>{mt(q.question)}</h4>
                     {((q as any).figure || (q as any).diagram) && <QuestionFigure q={q as any} />}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -536,7 +537,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
 
                         return (
                           <div key={optIndex} className={`p-2 border rounded-lg flex items-center justify-between ${borderStyle}`}>
-                            <span>{opt}</span>
+                            <span>{mt(opt)}</span>
                             {isCorrectOpt && <CheckCircle className={`w-3.5 h-3.5 ${isLightMode ? 'text-emerald-700' : 'text-emerald-400'}`} />}
                             {isSelectedOpt && !isCorrectOpt && <XCircle className={`w-3.5 h-3.5 ${isLightMode ? 'text-rose-700' : 'text-rose-450'}`} />}
                           </div>
@@ -548,7 +549,7 @@ export const Quiz: React.FC<QuizProps> = ({ initialGrade, customQuestions, isLig
                       <span className={`text-[10px] font-extrabold ${isLightMode ? 'text-blue-900' : 'text-cyan-400'} uppercase tracking-widest block font-mono`}>
                         Detailed Explanation:
                       </span>
-                      <p className="font-semibold leading-relaxed font-sans">{q.explanation}</p>
+                      <p className="font-semibold leading-relaxed font-sans">{mt(q.explanation)}</p>
                     </div>
                   </div>
                 );

@@ -61,7 +61,7 @@ export const FD_C: CTopic[] = [
     id: "k4", category: "Competition Corner", title: "Compound Interest Shortcuts", heading: "Competition Corner: Faster Interest",
     sub: "Difference of interests, half-yearly interest and the rule of 72.",
     blocks: [
-      { t: "eq", lines: ["Compound − simple interest for 2 years = p r^{2}", "Compound − simple interest for 3 years = p r^{2} (3 + r)", "Compounded half yearly: use half the rate and twice the number of terms", "Doubling time (compound) ≈ 72 ÷ rate in per cent  (rule of 72)"] },
+      { t: "eq", lines: ["Compound − simple interest for 2 years = p r^{2}", "Compound − simple interest for 3 years = p r^{2} (3 + r)", "Compounded half yearly: use half the rate and twice the number of terms", "Doubling time (compound) ≈ ⟦72¦rate in per cent⟧  (rule of 72)"] },
       ex("Find the difference between compound and simple interest on 8000 rupees at 5% p.a. for 2 and for 3 years.", ["2 years: 8000 × (0.05)^{2} = 20", "3 years: 8000 × 0.0025 × 3.05 = 61"], "20 and 61 rupees"),
       ex("10,000 rupees is invested at 10% p.a. compounded half yearly for 1 year. Find the amount.", ["Rate per half year 5%, two terms", "10000 × 1.05 × 1.05 = 11025"], "11,025 rupees (yearly compounding gives only 11,000)"),
       ex("In about how many years will money double at 8% compound interest?", ["Rule of 72: 72 ÷ 8 = 9", "Check: (1.08)^{9} ≈ 2.0"], "about 9 years"),

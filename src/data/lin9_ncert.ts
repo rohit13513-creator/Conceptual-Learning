@@ -327,7 +327,7 @@ export const LIN9_NCERT_SOLVED: NCERTSolvedQuestion[] = [
     ["x + y = 10 and y = x + 4 (that is y − x = 4).", "x + y = 10 passes through (0, 10) and (10, 0). y = x + 4 passes through (0, 4) and (6, 10).", "The lines meet at (3, 7).", "Check algebraically: x + x + 4 = 10, so x = 3 and y = 7."],
     "3 boys and 7 girls.", "A solution of a real problem must be a whole number, and (3, 7) is.", F.gBoysGirls("Boys (x) and girls (y)")),
   Q("Exercise 13.5, question 3", "Use the ratios a₁÷a₂, b₁÷b₂, c₁÷c₂ to find whether the lines intersect at a point, are parallel or coincide: (i) 5x − 4y + 8 = 0 and 7x + 6y − 9 = 0  (ii) 9x + 3y + 12 = 0 and 18x + 6y + 24 = 0  (iii) 6x − 3y + 10 = 0 and 2x − y + 9 = 0.",
-    { Rule: "compare the three ratios" }, "Different a ÷ a and b ÷ b means intersect; all three equal means coincident; first two equal and the third different means parallel.",
+    { Rule: "compare the three ratios" }, "Different a₁ ÷ a₂ and b₁ ÷ b₂ means intersect; all three equal means coincident; first two equal and the third different means parallel.",
     ["(i) a₁÷a₂ = 5÷7 and b₁÷b₂ = −4÷6 = −2÷3. They are different, so the lines intersect at a point.", "(ii) 9÷18 = 3÷6 = 12÷24 = ½. All three are equal, so the lines coincide.",
       "(iii) 6÷2 = 3, (−3)÷(−1) = 3 and 10÷9. The first two are equal and the third is different, so the lines are parallel."],
     "(i) intersecting  (ii) coincident  (iii) parallel.", "Look at a₁÷a₂ and b₁÷b₂ first. Only if they are equal do you check c₁÷c₂."),

@@ -45,7 +45,7 @@ export const RN_C: CTopic[] = [
     sub: "Four rules.",
     blocks: [
       { t: "p", s: "Four rules show how rational and irrational numbers combine:" },
-      { t: "ol", items: ["Rational + irrational = irrational, e.g. 2 + √3.","Rational − irrational = irrational, e.g. 5 − √3.","Non-zero rational × irrational = irrational, e.g. 3√2.","Non-zero rational ÷ irrational (or irrational ÷ non-zero rational) = irrational, e.g. [1|√2]."] },
+      { t: "ol", items: ["Rational + irrational = irrational, e.g. 2 + √3.","Rational − irrational = irrational, e.g. 5 − √3.","Non-zero rational × irrational = irrational, e.g. 3√2.","⟦non-zero rational¦irrational⟧ (or ⟦irrational¦non-zero rational⟧) = irrational, e.g. [1|√2]."] },
       { t: "p", s: "Two irrationals can combine to give a rational number:" },
       { t: "p", s: "E.g. √2 + (−√2) = 0 and √2 × √2 = 2." },
       { t: "h", s: "Proving irrationality: case by case" },

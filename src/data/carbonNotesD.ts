@@ -50,7 +50,7 @@ export const CARBON_D: CTopic[] = [
       { t: "dias", ids: ["m_propan1ol", "m_propan2ol", "m_methoxyethane"] },
       { t: "dias", ids: ["m_propanal", "m_propanone"] },
       { t: "qa", title: "Problem 3: Which gives the sootiest flame?", items: [
-        ["Find the percentage of carbon in CH4, C2H6, C2H4 and C2H2. Arrange the flames from cleanest to sootiest.", "%C = 12n ÷ molar mass: CH4 = 12 ÷ 16 = 75%. C2H6 = 24 ÷ 30 = 80%. C2H4 = 24 ÷ 28 = 85.7%. C2H2 = 24 ÷ 26 = 92.3%. Cleanest to sootiest: CH4 < C2H6 < C2H4 < C2H2. More carbon per molecule means that the air has too little oxygen to burn it all, so unburnt carbon glows and escapes as soot."],
+        ["Find the percentage of carbon in CH4, C2H6, C2H4 and C2H2. Arrange the flames from cleanest to sootiest.", "%C = ⟦12n¦molar mass⟧: CH4 = 12 ÷ 16 = 75%. C2H6 = 24 ÷ 30 = 80%. C2H4 = 24 ÷ 28 = 85.7%. C2H2 = 24 ÷ 26 = 92.3%. Cleanest to sootiest: CH4 < C2H6 < C2H4 < C2H2. More carbon per molecule means that the air has too little oxygen to burn it all, so unburnt carbon glows and escapes as soot."],
       ] },
       { t: "qa", title: "Problem 4: Quantities in combustion", items: [
         ["How much CO2 and water do 16 g of methane give on complete combustion? (C = 12, H = 1, O = 16)", "CH4 + 2O2 → CO2 + 2H2O. 16 g of CH4 is 1 mole. It gives 1 mole of CO2 = 44 g and 2 moles of H2O = 36 g. It needs 2 moles of O2 = 64 g."],

@@ -205,7 +205,7 @@ function mindMap(): Scene {
   sb.circle(cx, cy, 96, { fill: "#0f172a" }); sb.circle(cx, cy, 104, { stroke: "#334155", sw: 3 });
   sb.text(cx, cy - 16, "FRACTIONS", { size: 18, fill: "#ffffff" }); sb.text(cx, cy + 6, "IN DISGUISE", { size: 17, fill: "#e2e8f0" }); sb.text(cx, cy + 32, "%", { size: 22, fill: "#fbbf24" });
   const slots = [110, 300, 490, 680];
-  const pw = 232, ph = 44, lw = 272, lh = 32, gap = 9, off = 300;
+  const pw = 232, ph = 44, lw = 272, lh = 36, gap = 7, off = 300;
   const curve4 = (p0: [number, number], p1: [number, number], p2: [number, number], p3: [number, number], col: string, w: number) => {
     const pts: [number, number][] = [];
     for (let i = 0; i <= 28; i++) { const t = i / 28, m = 1 - t; pts.push([m * m * m * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t * t * t * p3[0], m * m * m * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t * t * t * p3[1]]); }

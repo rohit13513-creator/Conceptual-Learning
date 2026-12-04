@@ -123,7 +123,7 @@ export const MAG10_LONG: LongQuestion[] = [
      ["Rules", "Motor: Fleming's left-hand rule gives the direction of the force. Generator: Fleming's right-hand rule gives the direction of the induced current."]]),
   // ── numericals, Competition Zone ──
   L("(Competition Zone) A straight wire 0.4 m long carries a current of 5 A at right angles to a uniform field of 0.5 T. (a) Find the force on it. (b) What is the force if the current is doubled and the length halved? (c) Find the field at 5 cm from a long straight wire carrying 10 A. Take μ0 = 4π × 10^-7 T m per A.",
-    ["(a) F = B I L: 1.5 marks", "(b) 1.5 marks", "(c) B = μ0 I ÷ 2π r: 2 marks"],
+    ["(a) F = B I L: 1.5 marks", "(b) 1.5 marks", "(c) B = μ0 I ÷ (2π r): 2 marks"],
     [["(a)", "F = B I L = 0.5 × 5 × 0.4 = 1 N."],
      ["(b)", "The new current is 10 A and the length is 0.2 m: F = 0.5 × 10 × 0.2 = 1 N, the same as before."],
      ["(c)", "r = 0.05 m. B = μ0 I ÷ (2π r) = (4π × 10^-7 × 10) ÷ (2π × 0.05) = 2 × 10^-7 × 10 ÷ 0.05 = 4 × 10^-5 T."]], "mg_formulas"),

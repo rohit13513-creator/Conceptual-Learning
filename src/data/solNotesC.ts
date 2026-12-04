@@ -105,7 +105,7 @@ export const SOL_C: CTopic[] = [
         ["Dilute and concentrated", "Less solute and more solute (relative terms)"],
         ["Solubility", "The most solute that dissolves in a fixed quantity (100 mL) of solvent at a temperature"],
         ["Density", "Mass in a unit volume: Mass ÷ Volume"],
-        ["Relative density", "Density of a substance ÷ density of water; no unit"],
+        ["Relative density", "⟦Density of a substance¦density of water⟧; no unit"],
         ["Mass and weight", "Quantity of matter (g, kg) and the pull of the Earth (newton)"],
         ["Volume", "The space occupied by an object"],
         ["Meniscus", "The curved surface of a liquid in a measuring cylinder"],

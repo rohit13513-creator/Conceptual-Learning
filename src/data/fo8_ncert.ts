@@ -65,7 +65,7 @@ export const FO8_NCERT_SOLVED: NCERTSolvedQuestion[] = [
     ["All objects thrown up in any direction finally fall back to the ground.", "So a force must act on them, and the Earth must attract (pull) them.", "The force with which the Earth attracts objects towards itself is called the gravitational force or gravity."],
     "Yes. The Earth exerts the gravitational force on all objects and pulls them towards itself.", "Gravity acts without contact, so it is a non-contact force, and it is always attractive.", "fo_gravity"),
   Q("Activities 5.10 and 5.11", "The scale of a spring balance has the largest mark 10 N. Between the marks 0 and 1 N there are 5 small divisions. Find the range and the smallest reading of the spring balance.",
-    { "Largest mark": "10 N", "Weight between two bigger marks": "1 N", "Small divisions between them": "5" }, "Smallest reading = weight between two bigger marks ÷ number of divisions",
+    { "Largest mark": "10 N", "Weight between two bigger marks": "1 N", "Small divisions between them": "5" }, "Smallest reading = ⟦weight between two bigger marks¦number of divisions⟧",
     ["The maximum weight it can measure is 10 N, so the range is 0 to 10 N.", "Smallest reading = 1 N ÷ 5 = 0.2 N."],
     "Range 0 to 10 N; smallest reading 0.2 N.", "Always check the range and the smallest division of an instrument before using it.", "fo_balance"),
   Q("Text question (mass and weight)", "What is the difference between weight and mass?",

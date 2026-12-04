@@ -198,7 +198,7 @@ function mindMap(): Scene {
   const cx = W / 2, cy = 440;
   type Br = { n: string; t: string; col: string; tint: string; leaves: string[] };
   const brs: Br[] = [
-    { n: "1", t: "Mean", col: "#b91c1c", tint: "#fee2e2", leaves: ["Sum ÷ number of values", "Balancing point of the dots", "Sum = mean × number"] },
+    { n: "1", t: "Mean", col: "#b91c1c", tint: "#fee2e2", leaves: ["⟦Sum¦number of values⟧", "Balancing point of the dots", "Sum = mean × number"] },
     { n: "2", t: "Changing data", col: "#b45309", tint: "#fef3c7", leaves: ["Above the mean: it rises", "Add k: mean + k", "Multiply by k: mean × k"] },
     { n: "3", t: "Median", col: "#2563eb", tint: "#dbeafe", leaves: ["Middle value in order", "Even count: average of two", "Big values may not move it"] },
     { n: "4", t: "Frequencies", col: "#0f766e", tint: "#ccfbf1", leaves: ["Σ fx ÷ Σ f", "Cumulative frequency", "Locate the middle position"] },
@@ -211,7 +211,7 @@ function mindMap(): Scene {
   sb.circle(cx, cy, 96, { fill: "#0f172a" }); sb.circle(cx, cy, 104, { stroke: "#334155", sw: 3 });
   sb.text(cx, cy - 14, "DATA", { size: 30, fill: "#ffffff" }); sb.text(cx, cy + 22, "dots and lines", { size: 16, fill: "#fbbf24" });
   const slots = [110, 300, 490, 680];
-  const pw = 232, ph = 44, lw = 272, lh = 32, gap = 9, off = 300;
+  const pw = 232, ph = 44, lw = 272, lh = 36, gap = 7, off = 300;
   const curve4 = (p0: Pt, p1: Pt, p2: Pt, p3: Pt, col: string, w: number) => {
     const pts: Pt[] = [];
     for (let i = 0; i <= 28; i++) { const t = i / 28, m = 1 - t; pts.push([m * m * m * p0[0] + 3 * m * m * t * p1[0] + 3 * m * t * t * p2[0] + t * t * t * p3[0], m * m * m * p0[1] + 3 * m * m * t * p1[1] + 3 * m * t * t * p2[1] + t * t * t * p3[1]]); }

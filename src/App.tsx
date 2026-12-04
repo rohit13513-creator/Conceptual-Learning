@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import { mt } from './components/MathText';
 import { setDownloadAccess } from './utils/downloadAccess';
 import { lazyView } from './lazyView';
 import { ProfileLink } from './components/ProfileLink';
@@ -140,7 +141,7 @@ const Fraction: React.FC<{ num: React.ReactNode; den: React.ReactNode }> = ({ nu
   </span>
 );
 
-const renderTextWithFractions = (text: string): React.ReactNode => {
+const renderSlashFractions = (text: string): React.ReactNode => {
   const regex = /([a-zA-Z0-9_()+\-\.]+)\s*\/\s*([a-zA-Z0-9_()+\-\.]+)/g;
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -163,6 +164,9 @@ const renderTextWithFractions = (text: string): React.ReactNode => {
   }
   return parts.length > 0 ? <>{parts}</> : text;
 };
+
+// divide signs first (stacked fractions), then a written a/b in what is left
+const renderTextWithFractions = (text: string): React.ReactNode => mt(text, renderSlashFractions);
 
 type QuickCase = { label: string; u: number; f: number; hideObject?: boolean };
 
@@ -6705,7 +6709,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                           {q.questionNumber}
                         </span>
                         <h3 className="text-base font-bold text-slate-200 leading-snug">
-                          {q.question}
+                          {mt(q.question)}
                         </h3>
                       </div>
                       <div className={`w-8 h-8 rounded-full border border-slate-800 flex items-center justify-center shrink-0 transition-transform ${isOpen ? 'rotate-90 bg-teal-500/10 border-teal-500/25 text-teal-400 font-extrabold' : 'text-slate-400'}`}>
@@ -6737,7 +6741,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                             {Object.entries(q.given).map(([key, val]) => (
                               <div key={key} className="bg-[#121927] border border-slate-800 p-3 rounded-xl">
                                 <span className="text-xs text-slate-300 font-bold uppercase block mb-1 font-mono">{key}</span>
-                                <span className="text-sm font-black text-slate-100 font-mono">{val}</span>
+                                <span className="text-sm font-black text-slate-100 font-mono">{mt(val)}</span>
                               </div>
                             ))}
                           </div>
@@ -6769,13 +6773,13 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                           <div className="bg-emerald-950/20 border border-emerald-500/25 rounded-xl p-4.5">
                             <span className="text-xs uppercase tracking-wider text-emerald-400 font-bold block font-mono mb-1">🎯 {(preparingFor === '9th' && qbSubject !== 'physics') || (preparingFor === '10th' && qbSubject === 'chemistry') || (preparingFor === '8th' && qbSubject === 'science') ? 'FINAL ANSWER' : 'FINAL NUMERICAL CONCLUSION'}</span>
-                            <p className="text-sm text-emerald-250 leading-relaxed font-semibold">{q.finalAnswer}</p>
+                            <p className="text-sm text-emerald-250 leading-relaxed font-semibold">{mt(q.finalAnswer)}</p>
                           </div>
 
                           {q.conceptualTip && (
                             <div className="bg-cyan-950/20 border border-cyan-500/25 rounded-xl p-4.5">
                               <span className="text-xs uppercase tracking-wider text-cyan-400 font-bold block font-mono mb-1">💡 NOTE</span>
-                              <p className="text-sm text-cyan-205 leading-relaxed font-semibold">{q.conceptualTip}</p>
+                              <p className="text-sm text-cyan-205 leading-relaxed font-semibold">{mt(q.conceptualTip)}</p>
                             </div>
                           )}
                         </div>
@@ -7273,7 +7277,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
                             {/* Question text */}
                             <h4 className="text-sm font-bold text-slate-100 leading-relaxed">
-                              {q.question}
+                              {mt(q.question)}
                             </h4>
                             <QuestionFigure q={q as any} />
 
@@ -7318,7 +7322,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                     }`}>
                                       {optionLetter}
                                     </span>
-                                    <span className="leading-tight">{opt}</span>
+                                    <span className="leading-tight">{mt(opt)}</span>
                                   </button>
                                 );
                               })}
@@ -7329,10 +7333,10 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                           {isRevealed && (
                             <div className="bg-slate-950/75 p-4 rounded-xl border border-slate-850 space-y-1.5 animate-fade-in">
                               <span className="text-[9px] font-black text-cyan-400 uppercase tracking-widest font-mono block">
-                                🎓 Correct Answer: Option {String.fromCharCode(65 + q.correctAnswer)} ({q.options[q.correctAnswer]})
+                                🎓 Correct Answer: Option {String.fromCharCode(65 + q.correctAnswer)} ({mt(q.options[q.correctAnswer])})
                               </span>
                               <p className="text-xs text-slate-200 leading-relaxed font-semibold">
-                                {q.explanation}
+                                {mt(q.explanation)}
                               </p>
                             </div>
                           )}
@@ -7390,7 +7394,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                               Ex-{q.id} • Very Short Answer (2 Marks)
                             </span>
                             <h3 className="text-sm font-bold text-slate-200 leading-snug">
-                              {q.question}
+                              {mt(q.question)}
                             </h3>
                             <QuestionFigure q={q as any} />
                           </div>
@@ -7399,14 +7403,14 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                             <div className="space-y-3 bg-slate-950/70 p-4 border border-slate-850 rounded-xl">
                               <div>
                                 <span className="text-[9px] text-slate-400 font-bold uppercase font-mono block mb-1">Standard textbook answer</span>
-                                <p className="text-xs text-slate-300 leading-relaxed font-semibold">{q.answer}</p>
+                                <p className="text-xs text-slate-300 leading-relaxed font-semibold">{mt(q.answer)}</p>
                               </div>
                               <div>
                                 <span className="text-[9px] text-slate-400 font-bold uppercase font-mono block mb-1">Essential keywords to score points</span>
                                 <div className="flex flex-wrap gap-1.5 pt-0.5">
                                   {q.keyPoints.map(p => (
                                     <span key={p} className="text-[10px] text-emerald-450 font-bold font-mono bg-emerald-500/10 border border-emerald-500/15 px-2 py-0.5 rounded">
-                                      ✓ {p}
+                                      ✓ {mt(p)}
                                     </span>
                                   ))}
                                 </div>
@@ -7457,7 +7461,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                               Ex-{q.id} • Short Answer (3 Marks)
                             </span>
                             <h3 className="text-sm font-bold text-slate-200 leading-snug">
-                              {q.question}
+                              {mt(q.question)}
                             </h3>
                             <QuestionFigure q={q as any} />
                           </div>
@@ -7466,7 +7470,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                             <div className="space-y-3 bg-slate-950/70 p-4 border border-slate-850 rounded-xl">
                               <div>
                                 <span className="text-[9px] text-slate-400 font-bold uppercase font-mono block mb-1">Standard Textbook Model Answer</span>
-                                <p className="text-xs text-slate-300 leading-relaxed font-semibold">{q.answer}</p>
+                                <p className="text-xs text-slate-300 leading-relaxed font-semibold">{mt(q.answer)}</p>
                               </div>
                             </div>
                           )}
@@ -7515,7 +7519,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                 Ex-{q.id} • Structured {longMarks} Marks Essay
                               </span>
                               <h3 className="text-sm font-black text-slate-100 leading-snug">
-                                {q.question}
+                                {mt(q.question)}
                               </h3>
                               <QuestionFigure q={q as any} />
                             </div>
@@ -7540,7 +7544,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                   {q.markingScheme.map((item, idx) => (
                                     <div key={idx} className="text-xs text-slate-300 leading-relaxed font-semibold flex items-start gap-1.5">
                                       <span className="text-teal-400 shrink-0 font-extrabold">•</span>
-                                      <span>{item}</span>
+                                      <span>{mt(item)}</span>
                                     </div>
                                   ))}
                                 </div>
@@ -7552,8 +7556,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                 <div className="space-y-3">
                                   {q.answerParts.map((part, pIdx) => (
                                     <div key={pIdx} className="bg-slate-950/40 rounded-xl p-4 border border-slate-800">
-                                      <span className="text-[10px] font-bold text-sky-450 uppercase tracking-wider block mb-1 font-mono">{part.part}</span>
-                                      <p className="text-xs text-slate-200 leading-relaxed font-medium whitespace-pre-line">{part.text}</p>
+                                      <span className="text-[10px] font-bold text-sky-450 uppercase tracking-wider block mb-1 font-mono">{mt(part.part)}</span>
+                                      <p className="text-xs text-slate-200 leading-relaxed font-medium whitespace-pre-line">{mt(part.text)}</p>
                                     </div>
                                   ))}
                                 </div>
@@ -7609,7 +7613,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                   : 'bg-slate-950/55 border-slate-800/80'
                               }`}>
                                 <span className="text-[9px] text-[#f87171] font-black uppercase tracking-wider block font-mono">A: Assertion Statement</span>
-                                <p className={`text-xs font-bold leading-relaxed ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}>{q.assertion}</p>
+                                <p className={`text-xs font-bold leading-relaxed ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}>{mt(q.assertion)}</p>
                               </div>
  
                               <div className={`p-3.5 rounded-xl space-y-1 border ${
@@ -7618,7 +7622,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                   : 'bg-slate-950/55 border-slate-800/80'
                               }`}>
                                 <span className="text-[9px] text-emerald-500 font-black uppercase tracking-wider block font-mono">R: Reason Statement</span>
-                                <p className={`text-xs font-bold leading-relaxed ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}>{q.reason}</p>
+                                <p className={`text-xs font-bold leading-relaxed ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}>{mt(q.reason)}</p>
                               </div>
                             </div>
                           </div>
@@ -7636,7 +7640,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                 </span>
                               </div>
                               <p className={`text-[11px] leading-relaxed font-semibold pt-1 ${isLightMode ? 'text-slate-800' : 'text-slate-200'}`}>
-                                <b>Explanation:</b> {q.explanation}
+                                <b>Explanation:</b> {mt(q.explanation)}
                               </p>
                             </div>
                           )}
@@ -7689,10 +7693,10 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                               </span>
                             </div>
                             <h3 className="text-sm font-black text-slate-100 tracking-tight leading-snug">
-                              Topic: {q.caseTitle}
+                              Topic: {mt(q.caseTitle)}
                             </h3>
                             <p className="text-xs text-slate-300 leading-relaxed p-4 bg-slate-950/40 border border-slate-800 rounded-xl font-semibold">
-                              {q.caseDescription}
+                              {mt(q.caseDescription)}
                             </p>
                             <QuestionFigure q={q as any} />
                           </div>
@@ -7721,7 +7725,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                           {isPartDifficult ? 'Difficult / Analytical' : 'Moderate / Concept'}
                                         </span>
                                       </div>
-                                      <p className="text-xs text-slate-250 text-slate-200 font-bold leading-relaxed">{sub.question}</p>
+                                      <p className="text-xs text-slate-250 text-slate-200 font-bold leading-relaxed">{mt(sub.question)}</p>
                                       
                                       {/* Open-ended response textbox for student to formulate their own answer */}
                                       {!(preparingFor === '8th' || preparingFor === '10th') && (
@@ -7737,8 +7741,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                                     {subAnsOpened && (
                                       <div className="p-3 bg-emerald-500/5 border border-emerald-500/25 rounded-lg text-[11px] font-semibold space-y-1">
                                         <p className="text-emerald-400 font-bold mb-0.5 font-mono text-[9px] uppercase tracking-wider">Correct Model Answer:</p>
-                                        <p className="text-slate-250 text-slate-200 leading-relaxed font-semibold">{sub.answer}</p>
-                                        {sub.explanation && <p className="text-slate-400 mt-1 font-medium">{sub.explanation}</p>}
+                                        <p className="text-slate-250 text-slate-200 leading-relaxed font-semibold">{mt(sub.answer)}</p>
+                                        {sub.explanation && <p className="text-slate-400 mt-1 font-medium">{mt(sub.explanation)}</p>}
                                       </div>
                                     )}
  

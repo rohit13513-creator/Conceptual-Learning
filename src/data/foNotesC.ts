@@ -131,7 +131,7 @@ export const FO_C: CTopic[] = [
       { t: "ul", items: [
         "**Hooke's law:** within the elastic limit, the **extension of a spring is proportional to the force applied**. Spring balances work on this law. **F = k × x**, where k is the **spring constant** (N per m) and x the extension.",
         "**Buoyant force (Archimedes' principle):** F_{B} = V × ρ × g, where **V is the volume of liquid displaced** and **ρ (rho) its density**. An object **floats if its density is less than that of the liquid**.",
-        "**Relative density** = density of a substance ÷ density of water. It has **no unit**.",
+        "**Relative density** = ⟦density of a substance¦density of water⟧. It has **no unit**.",
         "**Coulomb's law:** the force between two charges is **proportional to the product of the charges** and **inversely proportional to the square of the distance** between them. **F = k q1 q2 ÷ r^{2}**, where k = 9 × 10^{9} N m^{2} per C^{2}.",
         "The **SI unit of charge** is the **coulomb (C)**. The charge of an electron is −1.6 × 10^{-19} C.",
       ] },

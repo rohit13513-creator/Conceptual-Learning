@@ -100,7 +100,7 @@ export const gQ4iv = (cap?: string) => G({ x: [-2, 5], y: [-4, 3], lines: [{ p: 
 /** Question 1: y = 3x, and the line x = 3. */
 export const gY3x = (cap?: string) => G({ x: [-1, 5], y: [-2, 10], unitY: 2, lines: [{ p: [0, 0], q: [2, 6], label: "y = 3x", at: [0.9, 3.4], color: B }, { p: [3, -2], q: [3, 10], label: "x = 3", at: [3.9, 0.6], color: O }], points: [{ at: [0, 0], label: "(0, 0)" }, { at: [2, 6], label: "(2, 6)" }, { at: [3, 9], label: "(3, 9)", color: R }] }, cap, 320, 300);
 /** Question 2: F = 9 over 5 times C + 32. */
-export const gCtoF = (cap?: string) => G({ x: [-50, 50], y: [-50, 130], unit: 10, unitY: 20, lines: [{ p: [0, 32], q: [30, 86], label: "F = (9 ÷ 5)C + 32", at: [-38, -28] }], points: [{ at: [0, 32], label: "(0, 32)" }, { at: [30, 86], label: "(30, 86)" }, { at: [-40, -40], label: "(−40, −40)", color: R }, { at: [35, 95], label: "(35, 95)" }] }, cap, 340, 300);
+export const gCtoF = (cap?: string) => G({ x: [-50, 50], y: [-50, 130], unit: 10, unitY: 20, lines: [{ p: [0, 32], q: [30, 86], label: "F = ⁹⁄₅ C + 32", at: [-38, -28] }], points: [{ at: [0, 32], label: "(0, 32)" }, { at: [30, 86], label: "(30, 86)" }, { at: [-40, -40], label: "(−40, −40)", color: R }, { at: [35, 95], label: "(35, 95)" }] }, cap, 340, 300);
 /** Question 3: 2x + y = 6 and 2x - y - 2 = 0 meet at (2, 2). */
 export const gQ3end = (cap?: string) => G({ x: [-2, 6], y: [-4, 8], lines: [{ p: [0, 6], q: [3, 0], label: "2x + y = 6", at: [-0.8, 7.2], color: B }, { p: [0, -2], q: [1, 0], label: "2x − y − 2 = 0", at: [4.6, 7.0 - 0.6], color: O }], points: [{ at: [2, 2], label: "(2, 2)", color: R }] }, cap, 340, 290);
 /** Question 11 (i): robot paths y = 4x over 3 and y = 2(x - 10), meeting at (30, 40). */
