@@ -63,12 +63,17 @@ import { RN_A } from "../data/rnNotesA";
 import { RN_B } from "../data/rnNotesB";
 import { RN_C } from "../data/rnNotesC";
 import { RN_D } from "../data/rnNotesD";
+import { ATOM_A } from "../data/atomNotesA";
+import { ATOM_B } from "../data/atomNotesB";
+import { ATOM_C } from "../data/atomNotesC";
+import { ATOM_D } from "../data/atomNotesD";
 import type { CBlock } from "../data/carbonNotesTypes";
 
 // Class X Chemistry notes: "Carbon and its Compounds" and "Acids, Bases and Salts". Simple words, point by point, with clear diagrams.
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  atom9: { topics: [...ATOM_A, ...ATOM_B, ...ATOM_C, ...ATOM_D], title: "Journey Inside the Atom", mapId: "at_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" },
   carbon: { topics: [...CARBON_A, ...CARBON_B, ...CARBON_C, ...CARBON_D], title: "Carbon and its Compounds", mapId: "ch_mindmap", pdfUrl: "/download/downloads/Class-10-Carbon-Compounds-Notes.pdf" as string | undefined, pdfName: "Class-10-Carbon-Compounds-Notes.pdf" },
   acids: { topics: [...ACID_A, ...ACID_B, ...ACID_C, ...ACID_D], title: "Acids, Bases and Salts", mapId: "abs_mindmap", pdfUrl: "/download/downloads/Class-10-Acids-Bases-Salts-Notes.pdf" as string | undefined, pdfName: "Class-10-Acids-Bases-Salts-Notes.pdf" },
   metals: { topics: [...MNM_A, ...MNM_B, ...MNM_C, ...MNM_D], title: "Metals and Non-metals", mapId: "mnm_mindmap", pdfUrl: "/download/downloads/Class-10-Metals-Non-metals-Notes.pdf" as string | undefined, pdfName: "Class-10-Metals-Non-metals-Notes.pdf" },
@@ -105,6 +110,7 @@ const ICONS: Record<string, React.ElementType> = {
   Solids: ListChecks, Nets: ListChecks, "Shortest path": ListChecks, Projections: ListChecks, Views: ListChecks, Isometric: ListChecks, Competition: Brain,
   Mean: ListChecks, "Changing data": ListChecks, Median: ListChecks, Unknown: Brain, Frequencies: ListChecks, Spreadsheets: ListChecks, Practice: ListChecks, "Line graphs": ListChecks, Infographics: ListChecks, Further: Brain, "Mind map": Network,
   Numbers: ListChecks, "Prime factorisation": ListChecks, "HCF and LCM": ListChecks, "Word problems": ListChecks, "Irrational numbers": ShieldCheck,
+  "Early models": Atom, "Gold foil experiment": Zap, "Bohr’s model": Atom, "Subatomic particles": Atom, "Symbols and numbers": ListChecks, "Electrons in shells": Network, Valency: FlaskConical, "Isotopes and isobars": Atom,
 };
 
 // formulas get subscripts automatically; **bold** makes bold text; _{..} and ^{..} give subscripts and superscripts
@@ -218,7 +224,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);

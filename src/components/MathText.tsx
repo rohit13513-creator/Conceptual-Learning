@@ -35,8 +35,35 @@ function draw(segs: Seg[], fmt: Fmt, key: string): React.ReactNode[] {
   return out;
 }
 
+// An isotope is written ⟮mass number¦atomic number⟯ just before the symbol, e.g. "⟮24¦12⟯Mg". The mass number is drawn
+// directly over the atomic number, a little above the symbol, both close against it.
+const NUCLIDE = /⟮([^¦⟯]*)¦([^⟯]*)⟯([A-Za-z]{0,3})/g;
+function withNuclides(fmt: Fmt): Fmt {
+  return (piece, key) => {
+    if (!piece.includes("⟮")) return fmt(piece, key);
+    const out: React.ReactNode[] = [];
+    let last = 0;
+    for (const m of piece.matchAll(NUCLIDE)) {
+      if (m.index > last) out.push(<React.Fragment key={key + "a" + m.index}>{fmt(piece.slice(last, m.index), key + "a" + m.index)}</React.Fragment>);
+      out.push(
+        <span key={key + "n" + m.index} className="whitespace-nowrap">
+          <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-end", verticalAlign: "middle", fontSize: "0.64em", lineHeight: 1, marginRight: "0.08em", color: "inherit" }}>
+            <span style={{ color: "inherit" }}>{m[1] || " "}</span>
+            <span style={{ color: "inherit" }}>{m[2] || " "}</span>
+          </span>
+          {m[3]}
+        </span>,
+      );
+      last = m.index + m[0].length;
+    }
+    if (last < piece.length) out.push(<React.Fragment key={key + "z"}>{fmt(piece.slice(last), key + "z")}</React.Fragment>);
+    return out;
+  };
+}
+
 export function mt(text: React.ReactNode, fmt: Fmt = plain): React.ReactNode {
   if (typeof text !== "string") return text;
-  if (!text.includes("÷") && !text.includes("⟦")) return fmt(text, "t");
-  return draw(splitFractions(text), fmt, "f");
+  const f = withNuclides(fmt);
+  if (!text.includes("÷") && !text.includes("⟦")) return f(text, "t");
+  return draw(splitFractions(text), f, "f");
 }

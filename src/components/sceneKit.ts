@@ -11,7 +11,8 @@ export type Item =
   | { k: "ellipse"; cx: number; cy: number; rx: number; ry: number; fill: string; stroke?: string; sw?: number }
   | { k: "poly"; pts: Pt[]; fill: string; stroke?: string; sw?: number; close?: boolean; dash?: string; decor?: boolean }
   | { k: "path"; d: string; pts: Pt[]; fill: string; stroke?: string; sw?: number; dash?: string; decor?: boolean }
-  | { k: "text"; x: number; y: number; t: string; size: number; fill: string; anchor: "start" | "middle" | "end"; bold: boolean; italic?: boolean };
+  | { k: "text"; x: number; y: number; t: string; size: number; fill: string; anchor: "start" | "middle" | "end"; bold: boolean; italic?: boolean }
+  | { k: "mover"; d: string; r: number; fill: string; dur: number; delay: number }; // a dot that keeps travelling along a path (screen only)
 
 export interface Scene { w: number; h: number; items: Item[]; caption?: string; }
 
@@ -48,6 +49,8 @@ function charW(c: string): number {
 }
 export function textWidth(t: string, size: number, bold = true): number {
   let w = 0;
+  // an isotope's two numbers are stacked, so together they are only as wide as the longer one, in small type
+  t = t.replace(/⟮([^¦⟯]*)¦([^⟯]*)⟯/g, (_m, a: string, z: string) => `_{${a.length >= z.length ? a : z}}`);
   for (const g of parseMarkup(t)) for (const c of g.s) w += charW(c) * size * (g.kind === "n" ? 1 : 0.7) * (bold ? 1.06 : 1);
   return w;
 }
@@ -57,7 +60,8 @@ const hasSup = (t: string) => parseMarkup(t).some((g) => g.kind === "sup");
 export function textBox(it: Extract<Item, { k: "text" }>): [number, number, number, number] {
   const w = textWidth(it.t, it.size, it.bold);
   const x0 = it.anchor === "middle" ? it.x - w / 2 : it.anchor === "end" ? it.x - w : it.x;
-  return [x0, it.y - it.size * (hasSup(it.t) ? 0.95 : 0.76), x0 + w, it.y + it.size * (hasSub(it.t) ? 0.42 : 0.24)];
+  const iso = it.t.includes("⟮"); // the stacked numbers of an isotope reach higher and lower than plain letters
+  return [x0, it.y - it.size * (hasSup(it.t) || iso ? 0.95 : 0.76), x0 + w, it.y + it.size * (hasSub(it.t) || iso ? 0.42 : 0.24)];
 }
 
 // ── scene builder ──
@@ -93,6 +97,11 @@ export class SceneBuilder {
   /** closed free-form shape drawn through the points with straight edges (used for flames, droplets) */
   blob(d: string, pts: Pt[], o: { fill?: string; stroke?: string; sw?: number } = {}) {
     this.items.push({ k: "path", d, pts, fill: o.fill ?? "none", stroke: o.stroke, sw: o.sw ?? 1.4 });
+    return this;
+  }
+  /** a dot travelling along a path again and again; `delay` is how far into its trip it already is, so none sits waiting */
+  mover(d: string, o: { r?: number; fill?: string; dur?: number; delay?: number } = {}) {
+    this.items.push({ k: "mover", d, r: o.r ?? 4, fill: o.fill ?? C.orange, dur: o.dur ?? 3, delay: o.delay ?? 0 });
     return this;
   }
   text(x: number, y: number, t: string, o: { size?: number; fill?: string; anchor?: "start" | "middle" | "end"; bold?: boolean; italic?: boolean } = {}) {

@@ -18,7 +18,7 @@ const FracTxt: React.FC<{ it: Extract<Item, { k: "text" }> }> = ({ it }) => {
 };
 
 const Txt: React.FC<{ it: Extract<Item, { k: "text" }> }> = ({ it }) => {
-  if (it.t.includes("÷") || it.t.includes("⟦")) return <FracTxt it={it} />;
+  if (it.t.includes("÷") || it.t.includes("⟦") || it.t.includes("⟮")) return <FracTxt it={it} />;
   const segs = parseMarkup(it.t);
   const kids: React.ReactNode[] = [];
   let shift = 0;
@@ -44,6 +44,7 @@ export const SceneFigure: React.FC<{ scene: Scene; max?: number }> = ({ scene, m
             : <polygon key={i} points={it.pts.map((p) => p.join(",")).join(" ")} fill={it.fill} stroke={it.stroke} strokeWidth={it.sw} strokeDasharray={it.dash} strokeLinejoin="round" />;
           case "path": return <path key={i} d={it.d} fill={it.fill} stroke={it.stroke} strokeWidth={it.sw} strokeDasharray={it.dash} strokeLinecap="round" />;
           case "text": return <Txt key={i} it={it} />;
+          case "mover": return <circle key={i} r={it.r} fill={it.fill} stroke="#ffffff" strokeWidth={1}><animateMotion dur={`${it.dur}s`} begin={`-${it.delay}s`} repeatCount="indefinite" path={it.d} /></circle>;
         }
       })}
     </svg>
