@@ -3,6 +3,7 @@ import { Star, BookOpen, FlaskConical, MessageCircle, ClipboardCheck, Trophy, Ma
 import { GOOGLE_LISTING, GOOGLE_REVIEWS, GoogleReview } from '../data/googleReviews';
 import { SCORE_CARDS } from '../data/results';
 import { AboutUs } from './AboutUs';
+import { StarAchiever } from './StarAchiever';
 import { DiwaliStrip, DiwaliBanner, DiwaliLights, DiwaliFireworks, DiwaliEmbers, useDiwali } from './DiwaliTheme';
 
 interface LandingPageProps {
@@ -195,9 +196,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
       <DiwaliStrip />
 
       <main className="relative flex-1 pb-44">
-        <section className="relative max-w-6xl mx-auto px-4 pt-14 pb-10 sm:pt-20 text-center space-y-6">
+        <section className="relative max-w-6xl mx-auto px-4 pt-6 pb-10 sm:pt-8 text-center space-y-6">
           {diwali && (<><DiwaliEmbers /><DiwaliFireworks /><DiwaliLights className="cl-diwali-lights-hero" /></>)}
           {diwali && <div className="relative z-10 max-w-3xl mx-auto"><DiwaliBanner /></div>}
+          <StarAchiever light={light} />
           <span className={`inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-black uppercase tracking-widest px-3.5 py-1.5 rounded-full border ${light ? 'text-cyan-800 bg-cyan-50 border-cyan-200' : 'text-cyan-300 bg-cyan-500/10 border-cyan-500/20'}`}>
             <Sparkles className="w-3.5 h-3.5" /> {diwali ? 'Shubh Deepavali · Happy Diwali' : <>Your learning guide &middot; Online and in class &middot; Class VIII to X</>}
           </span>
