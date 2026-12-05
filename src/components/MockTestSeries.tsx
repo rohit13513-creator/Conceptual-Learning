@@ -214,7 +214,7 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
                   {t.hasSolutions && fileRow(t, 'solutions', 'Solutions', BookOpenCheck)}
                 </div>
               ) : (
-                <p className={`text-xs font-semibold ${muted}`}>{upcoming ? 'The question paper will be available here on the day of the test.' : 'The question paper will be added here soon.'}</p>
+                <p className={`text-xs font-semibold ${muted}`}>{upcoming ? 'This test will be held offline.' : 'The question paper will be added here soon.'}</p>
               )}
 
               {t.result ? (
