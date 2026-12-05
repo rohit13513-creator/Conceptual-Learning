@@ -67,6 +67,10 @@ import { ATOM_A } from "../data/atomNotesA";
 import { ATOM_B } from "../data/atomNotesB";
 import { ATOM_C } from "../data/atomNotesC";
 import { ATOM_D } from "../data/atomNotesD";
+import { BOND_A } from "../data/bondNotesA";
+import { BOND_B } from "../data/bondNotesB";
+import { BOND_C } from "../data/bondNotesC";
+import { BOND_D } from "../data/bondNotesD";
 import type { CBlock } from "../data/carbonNotesTypes";
 
 // Class X Chemistry notes: "Carbon and its Compounds" and "Acids, Bases and Salts". Simple words, point by point, with clear diagrams.
@@ -74,6 +78,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 
 const CHAPTERS = {
   atom9: { topics: [...ATOM_A, ...ATOM_B, ...ATOM_C, ...ATOM_D], title: "Journey Inside the Atom", mapId: "at_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" },
+  bond9: { topics: [...BOND_A, ...BOND_B, ...BOND_C, ...BOND_D], title: "Atomic Foundations of Matter", mapId: "mf_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Atomic-Foundations-of-Matter-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Atomic-Foundations-of-Matter-Notes.pdf" },
   carbon: { topics: [...CARBON_A, ...CARBON_B, ...CARBON_C, ...CARBON_D], title: "Carbon and its Compounds", mapId: "ch_mindmap", pdfUrl: "/download/downloads/Class-10-Carbon-Compounds-Notes.pdf" as string | undefined, pdfName: "Class-10-Carbon-Compounds-Notes.pdf" },
   acids: { topics: [...ACID_A, ...ACID_B, ...ACID_C, ...ACID_D], title: "Acids, Bases and Salts", mapId: "abs_mindmap", pdfUrl: "/download/downloads/Class-10-Acids-Bases-Salts-Notes.pdf" as string | undefined, pdfName: "Class-10-Acids-Bases-Salts-Notes.pdf" },
   metals: { topics: [...MNM_A, ...MNM_B, ...MNM_C, ...MNM_D], title: "Metals and Non-metals", mapId: "mnm_mindmap", pdfUrl: "/download/downloads/Class-10-Metals-Non-metals-Notes.pdf" as string | undefined, pdfName: "Class-10-Metals-Non-metals-Notes.pdf" },
@@ -111,6 +116,7 @@ const ICONS: Record<string, React.ElementType> = {
   Mean: ListChecks, "Changing data": ListChecks, Median: ListChecks, Unknown: Brain, Frequencies: ListChecks, Spreadsheets: ListChecks, Practice: ListChecks, "Line graphs": ListChecks, Infographics: ListChecks, Further: Brain, "Mind map": Network,
   Numbers: ListChecks, "Prime factorisation": ListChecks, "HCF and LCM": ListChecks, "Word problems": ListChecks, "Irrational numbers": ShieldCheck,
   "Early models": Atom, "Gold foil experiment": Zap, "Bohr’s model": Atom, "Subatomic particles": Atom, "Symbols and numbers": ListChecks, "Electrons in shells": Network, Valency: FlaskConical, "Isotopes and isobars": Atom,
+  "Elements and compounds": Atom, "Laws of combination": ListChecks, "Covalent bond": Network, "Lewis structures": Atom, "Names and formulae": ListChecks, "Ionic bond": Zap, "Molecular mass": ListChecks,
 };
 
 // formulas get subscripts automatically; **bold** makes bold text; _{..} and ^{..} give subscripts and superscripts
@@ -161,7 +167,7 @@ const Dia: React.FC<{ id: string; max?: number }> = ({ id, max = 480 }) => {
 const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, light, mapId }) => {
   switch (b.t) {
     case "p": return <p className="text-sm font-semibold leading-relaxed">{rich(b.s)}</p>;
-    case "h": return <div className="flex items-center gap-2 text-[12.5px] font-black uppercase tracking-wider text-emerald-300 font-mono"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /><span>{rich(b.s)}</span></div>;
+    case "h": return <div className="flex items-center gap-2 text-[12.5px] font-black uppercase tracking-wider text-emerald-300 font-mono"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /><span>{b.s.split(/(\([A-Z][A-Za-z₀-₉]*\))/).map((part, i) => <span key={i} className={i % 2 ? "normal-case" : undefined}>{rich(part)}</span>)}</span></div>;
     case "ul": return <ul className="list-disc pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ul>;
     case "ol": return <ol className="list-decimal pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ol>;
     case "table": return <Table head={b.head} rows={b.rows} light={light} />;
@@ -224,7 +230,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);

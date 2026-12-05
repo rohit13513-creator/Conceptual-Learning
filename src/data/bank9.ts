@@ -66,10 +66,28 @@ import { ATOM9_LONG } from './atom9_long';
 import { ATOM9_COMPETENCY } from './atom9_case';
 import { ATOM9_NCERT_SOLVED } from './atom9_ncert';
 import { ATOM9_SELF_ASSESSMENT } from './atom9_self';
+import { BOND9_MCQS } from './bond9_mcq';
+import { BOND9_ASSERTIONS } from './bond9_ar';
+import { BOND9_VERY_SHORT, BOND9_SHORT } from './bond9_short';
+import { BOND9_LONG } from './bond9_long';
+import { BOND9_COMPETENCY } from './bond9_case';
+import { BOND9_NCERT_SOLVED } from './bond9_ncert';
+import { BOND9_SELF_ASSESSMENT } from './bond9_self';
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, physicsChapter9, bioChapter9, mathsChapter9 } = p;
   // Class IX Chemistry has one chapter so far: Journey Inside the Atom.
+  if (preparingFor === '9th' && qbSubject === 'chemistry' && p.chemChapter9 === 'bond') {
+    return {
+      ncert: BOND9_NCERT_SOLVED,
+      mcqs: BOND9_MCQS,
+      veryshort: BOND9_VERY_SHORT,
+      short: BOND9_SHORT,
+      long: BOND9_LONG,
+      assertion: BOND9_ASSERTIONS,
+      competency: BOND9_COMPETENCY,
+    };
+  }
   if (preparingFor === '9th' && qbSubject === 'chemistry') {
     return {
           ncert: ATOM9_NCERT_SOLVED,
@@ -216,7 +234,7 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { qbSubject, physicsChapter9, bioChapter9, mathsChapter9 } = p;
-  if (qbSubject === 'chemistry') return ATOM9_SELF_ASSESSMENT;
+  if (qbSubject === 'chemistry') return p.chemChapter9 === 'bond' ? BOND9_SELF_ASSESSMENT : ATOM9_SELF_ASSESSMENT;
   // Class IX Maths: both chapters have a self assessment (Circles: 100 questions, Propositions and Converses: 50).
   if (qbSubject === 'maths') return mathsChapter9 === 'quadrilaterals' ? QUAD9_SELF_ASSESSMENT : mathsChapter9 === 'algorithms' ? AL9_SELF_ASSESSMENT : mathsChapter9 === 'linear' ? LIN9_SELF_ASSESSMENT : mathsChapter9 === 'propositions' ? PROPS9_SELF_ASSESSMENT : CIRCLES9_SELF_ASSESSMENT;
   return (qbSubject === 'physics' ? (physicsChapter9 === 'sound' ? [...SOUND9_SELF_ASSESSMENT, ...SOUND9_SELF_MORE] : physicsChapter9 === 'energy' ? ENERGY9_SELF_ASSESSMENT : physicsChapter9 === 'forces' ? FORCES9_SELF_ASSESSMENT : PHYSICS9_SELF_ASSESSMENT) : qbSubject === 'foundations' ? FOUNDATIONS9_SELF_ASSESSMENT : bioChapter9 === 'diversity' ? DIVERSITY9_SELF_ASSESSMENT : bioChapter9 === 'tissues' ? TISSUES9_SELF_ASSESSMENT : BIOLOGY9_SELF_ASSESSMENT);

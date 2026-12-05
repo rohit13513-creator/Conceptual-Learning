@@ -7,6 +7,7 @@ export interface BankParams {
   bioChapter9: string;
   bioChapter10: string;
   chemChapter10: string;
+  chemChapter9: string;
   mathsChapter8: string;
   mathsChapter9: string;
   scienceChapter8: string;

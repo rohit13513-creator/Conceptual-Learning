@@ -1,0 +1,123 @@
+import type { QuizQuestion } from "../types-custom";
+import { mc, ar } from "./atom9Util";
+
+// Class IX Chemistry, Atomic Foundations of Matter: 100 multiple-choice questions, 75 direct ones and 25 assertion-reason.
+// No slash and no em dash (a bond line in a structure is written with a short dash).
+
+const M: QuizQuestion[] = [
+  // ── elements and compounds ──
+  mc("A pure substance made of only one kind of atom is", "an element", ["a compound", "a mixture", "a solution"], "An element cannot be broken into simpler substances by chemical means."),
+  mc("Which of these is a metalloid?", "Silicon", ["Sodium", "Sulfur", "Copper"], "Silicon shows some properties of metals and some of non-metals."),
+  mc("Which non-metal is a liquid at room temperature?", "Bromine", ["Chlorine", "Sulfur", "Nitrogen"], "Bromine is the liquid non-metal; mercury is the liquid metal."),
+  mc("Which non-metal is a good conductor of electricity?", "Graphite", ["Sulfur", "Phosphorus", "Oxygen"], "Graphite is the exception among non-metals."),
+  mc("The elements in a compound are present", "in a fixed ratio by mass", ["in any ratio by mass", "only as a loose mixture", "in equal masses always"], "A compound has a fixed composition."),
+  mc("Which statement about water is correct?", "It neither burns nor helps burning", ["It burns like hydrogen", "It supports burning like oxygen", "It keeps the properties of both its elements"], "A compound has properties different from those of its elements."),
+  mc("A compound can be broken into its elements", "only by chemical methods", ["by filtration", "by hand picking", "by any physical method"], "The elements are chemically combined."),
+  // ── conservation of mass ──
+  mc("The law of conservation of mass was proposed by", "Antoine Lavoisier", ["Joseph Proust", "John Dalton", "J. J. Thomson"], "Lavoisier proposed it in 1789."),
+  mc("In a chemical reaction, the total mass of the products is", "equal to the total mass of the reactants", ["always more than that of the reactants", "always less than that of the reactants", "unrelated to that of the reactants"], "Mass can neither be created nor destroyed."),
+  mc("Baking soda is added to vinegar in an open flask on a balance. The reading falls because", "carbon dioxide escapes into the air", ["mass is destroyed in the reaction", "the vinegar evaporates completely", "the balance stops working"], "The escaped gas is not weighed."),
+  mc("To check conservation of mass for a reaction that gives off a gas, we must use", "a closed system", ["an open beaker", "a very large flask with no lid", "a filter paper"], "Nothing must enter or leave."),
+  mc("When salt dissolves in water, the mass of the solution is", "mass of water + mass of salt", ["mass of water only", "less than the mass of water", "mass of salt only"], "Dissolving is a physical change and mass does not change."),
+  mc("The white precipitate formed on mixing sodium sulfate and barium chloride solutions is", "barium sulfate", ["sodium chloride", "barium chloride", "sodium sulfate"], "Barium sulfate is insoluble in water."),
+  mc("12 g of carbon burns in 32 g of oxygen with nothing left over. The mass of carbon dioxide formed is", "44 g", ["20 g", "32 g", "56 g"], "12 g + 32 g = 44 g."),
+  mc("10 g of calcium carbonate on heating gives 5.6 g of calcium oxide. The mass of carbon dioxide formed is", "4.4 g", ["15.6 g", "5.6 g", "10 g"], "10 g − 5.6 g = 4.4 g."),
+  mc("A magnesium ribbon weighs more after burning because", "oxygen from the air joins it", ["mass is created by heat", "the ribbon absorbs light", "water vapour is lost"], "Magnesium oxide contains both magnesium and oxygen."),
+  mc("18 g of water is decomposed completely. The total mass of hydrogen and oxygen obtained is", "18 g", ["9 g", "36 g", "2 g"], "Mass is conserved."),
+  // ── constant proportions ──
+  mc("The law of constant proportions was given by", "Joseph Proust", ["Antoine Lavoisier", "John Dalton", "Raja Ramanna"], "It is also called Proust’s law."),
+  mc("The ratio by mass of hydrogen to oxygen in water is", "1 : 8", ["2 : 1", "1 : 16", "8 : 1"], "2 u of hydrogen combine with 16 u of oxygen."),
+  mc("The mass of oxygen in 27 g of water is", "24 g", ["3 g", "8 g", "16 g"], "Oxygen is 8 parts out of 9: 27 g × 8 ÷ 9 = 24 g."),
+  mc("Carbon and oxygen combine in carbon dioxide in the mass ratio", "3 : 8", ["3 : 4", "1 : 2", "8 : 3"], "12 : 32 = 3 : 8."),
+  mc("In carbon monoxide, C : O = 3 : 4 by mass. Oxygen needed for 6 g of carbon is", "8 g", ["4 g", "4.5 g", "12 g"], "6 g × 4 ÷ 3 = 8 g."),
+  mc("Sodium and chlorine combine in the mass ratio 23 : 35.5. Chlorine needed for 4.6 g of sodium is", "7.1 g", ["35.5 g", "3.55 g", "2.3 g"], "35.5 × 4.6 ÷ 23 = 7.1 g."),
+  mc("The law of constant proportions applies to", "compounds only", ["mixtures only", "both mixtures and compounds", "elements only"], "A mixture can have any composition."),
+  mc("Which of these does not have a fixed composition?", "Sugar solution", ["Water", "Carbon dioxide", "Sodium chloride"], "A solution is a mixture."),
+  mc("Cinnabar (hingula) is a compound of", "mercury and sulfur", ["copper and oxygen", "iron and sulfur", "mercury and oxygen"], "About 86.22% mercury and 13.78% sulfur by mass."),
+  mc("Magnesium and oxygen combine in the mass ratio 3 : 2. The mass of magnesium oxide from 6 g of magnesium is", "10 g", ["4 g", "8 g", "15 g"], "Oxygen used is 4 g, so the oxide is 10 g."),
+  // ── Dalton ──
+  mc("Dalton gave his atomic theory in", "1808", ["1789", "1897", "1911"], "John Dalton presented it in 1808."),
+  mc("Which is one of Dalton’s postulates?", "Atoms are indivisible", ["Atoms contain electrons and protons", "Atoms of one element can differ in mass", "Atoms have a nucleus"], "Dalton did not know of subatomic particles."),
+  mc("The postulate that explains conservation of mass is that atoms", "are neither created nor destroyed in a reaction", ["of different elements differ in mass", "are extremely large", "have a nucleus at the centre"], "Atoms are only rearranged."),
+  mc("According to Dalton, atoms combine to form compounds in", "ratios of small whole numbers", ["any ratio at all", "equal masses only", "ratios with decimals"], "This gives a fixed composition."),
+  mc("A postulate is", "a statement accepted as true without formal proof", ["a measured value in an experiment", "a chemical formula", "a kind of chemical bond"], "Other ideas are built from postulates."),
+  mc("Which discovery showed that atoms of the same element can have different masses?", "Isotopes", ["Isobars", "Cathode rays", "Lewis structures"], "This changed one of Dalton’s postulates."),
+  // ── molecules and bonds ──
+  mc("Which element exists as single atoms?", "Helium", ["Hydrogen", "Oxygen", "Chlorine"], "A helium atom is already stable."),
+  mc("O2 stands for", "one molecule of oxygen made of two atoms", ["two separate oxygen atoms", "one atom of oxygen", "a compound of oxygen"], "The subscript shows the number of atoms in the molecule."),
+  mc("Which is a molecule of a compound?", "HCl", ["H2", "Cl2", "O2"], "It has atoms of two different elements."),
+  mc("The force that holds atoms together is called a", "chemical bond", ["gravitational force", "magnetic force", "frictional force"], "Atoms bond to become stable."),
+  mc("When atoms combine, the total energy of the system", "becomes lower", ["becomes higher", "stays exactly the same", "becomes zero"], "This makes the combination more stable."),
+  mc("A covalent bond is formed by", "sharing of electrons", ["transfer of electrons", "sharing of protons", "transfer of neutrons"], "The shared pair attracts both nuclei."),
+  // ── covalent bonds ──
+  mc("The number of shared electron pairs in a nitrogen molecule is", "3", ["1", "2", "5"], "N≡N is a triple bond."),
+  mc("An oxygen molecule has a", "double bond", ["single bond", "triple bond", "ionic bond"], "Each oxygen needs 2 electrons."),
+  mc("Which molecule has only single bonds?", "H2O", ["O2", "N2", "CO2"], "Water has two O–H single bonds."),
+  mc("The number of electrons shared in all in a molecule of methane is", "8", ["4", "2", "10"], "Four single bonds, each of 2 electrons."),
+  mc("Carbon dioxide is correctly written as", "O=C=O", ["O–C–O", "O≡C–O", "C–O–O"], "Carbon shares two pairs with each oxygen."),
+  mc("How many hydrogen atoms combine with one nitrogen atom in ammonia?", "3", ["1", "2", "4"], "Nitrogen needs 3 electrons."),
+  mc("Which molecule has a triple bond between two carbon atoms?", "C2H2", ["C2H4", "CH4", "CCl4"], "Ethyne is H–C≡C–H."),
+  mc("Neon does not form molecules because", "its outermost shell is already complete", ["it has no electrons", "it is a metal", "it has only one shell"], "Neon is 2, 8."),
+  mc("A chlorine atom needs how many electrons to complete its octet?", "1", ["2", "7", "8"], "Chlorine is 2, 8, 7."),
+  mc("In hydrogen chloride, the bond between the atoms is", "a single covalent bond", ["an ionic bond between molecules", "a double covalent bond", "a triple covalent bond"], "Each atom shares one electron."),
+  // ── Lewis structures ──
+  mc("A Lewis symbol shows", "only the valence electrons", ["all the electrons", "only the protons", "the neutrons in the nucleus"], "Only valence electrons take part in bonding."),
+  mc("The number of dots in the Lewis symbol of aluminium (Z = 13) is", "3", ["1", "5", "13"], "Aluminium is 2, 8, 3."),
+  mc("The number of lone pairs on the oxygen atom in water is", "2", ["0", "1", "4"], "Oxygen uses 2 of its 6 valence electrons in bonds."),
+  mc("Which atom is never placed at the centre of a Lewis structure?", "Hydrogen", ["Carbon", "Nitrogen", "Oxygen"], "Hydrogen can form only one bond."),
+  mc("In the molecule HCN, the number of lone pairs on nitrogen is", "1", ["0", "2", "3"], "Nitrogen shares three pairs and keeps one."),
+  // ── naming covalent compounds ──
+  mc("The name of N2O4 is", "dinitrogen tetroxide", ["nitrogen oxide", "dinitrogen pentoxide", "nitrogen tetroxide"], "Di for two nitrogen atoms and tetr for four oxygen atoms."),
+  mc("The name of SF6 is", "sulfur hexafluoride", ["sulfur pentafluoride", "hexasulfur fluoride", "sulfur fluoride"], "Hexa means six."),
+  mc("The formula of phosphorus trichloride is", "PCl3", ["P3Cl", "PCl5", "PCl"], "Tri means three chlorine atoms."),
+  mc("The correct name of H2S is", "hydrogen sulfide", ["dihydrogen sulfide", "hydrogen disulfide", "sulfur hydride"], "No prefix is used before hydrogen."),
+  // ── ions and the ionic bond ──
+  mc("A cation is formed when an atom", "loses electrons", ["gains electrons", "shares electrons", "gains protons"], "Losing electrons leaves a positive charge."),
+  mc("The number of electrons in Na^{+} (Z = 11) is", "10", ["11", "12", "1"], "11 − 1 = 10."),
+  mc("The number of electrons in Cl^{−} (Z = 17) is", "18", ["17", "16", "8"], "17 + 1 = 18."),
+  mc("The charge on the ion formed by sulfur (2, 8, 6) is", "2−", ["2+", "6+", "1−"], "Sulfur gains 2 electrons."),
+  mc("The force in an ionic bond is", "electrostatic attraction between oppositely charged ions", ["sharing of a pair of electrons", "gravity between atoms", "repulsion between like ions"], "Opposite charges attract."),
+  mc("In a sodium chloride crystal, each Na^{+} ion is surrounded by", "6 Cl^{−} ions", ["1 Cl^{−} ion", "4 Na^{+} ions", "8 Cl^{−} ions"], "Each ion has six neighbours of the other kind."),
+  mc("Which pair is most likely to form an ionic compound?", "Magnesium and oxygen", ["Carbon and hydrogen", "Nitrogen and oxygen", "Sulfur and chlorine"], "A metal and a non-metal transfer electrons."),
+  // ── ionic names and formulae ──
+  mc("The formula of aluminium sulfate is", "Al2(SO4)3", ["AlSO4", "Al3(SO4)2", "Al(SO4)3"], "Cross over 3 and 2."),
+  mc("The formula of magnesium hydroxide is", "Mg(OH)2", ["MgOH", "MgOH2", "Mg2OH"], "Brackets show two hydroxide ions."),
+  mc("The formula of ferric oxide is", "Fe2O3", ["FeO", "Fe3O2", "FeO3"], "Ferric iron is Fe^{3+}."),
+  mc("Which is a polyatomic ion?", "NH4^{+}", ["Na^{+}", "Cl^{−}", "Mg^{2+}"], "It is made of five atoms."),
+  mc("The name of Cu2O is", "cuprous oxide", ["cupric oxide", "copper peroxide", "copper hydroxide"], "Copper has valency 1 here."),
+  // ── properties and masses ──
+  mc("A solid that conducts electricity only after dissolving in water is likely to be", "an ionic compound", ["a covalent compound", "a metal", "a metalloid"], "Its ions become free in solution."),
+  mc("A sugar solution does not conduct electricity because", "it has no ions", ["sugar does not dissolve in water", "its ions are fixed", "water blocks the current"], "Sugar is a covalent compound."),
+  mc("Which compound dissolves in kerosene?", "Naphthalene", ["Sodium chloride", "Copper sulfate", "Potassium chloride"], "Most covalent compounds dissolve in kerosene and petrol."),
+  mc("The molecular mass of H2SO4 is", "98 u", ["49 u", "96 u", "100 u"], "2 + 32 + 64 = 98 u."),
+  mc("The formula unit mass of CaCO3 is", "100 u", ["68 u", "84 u", "124 u"], "40 + 12 + 48 = 100 u."),
+
+  // ── assertion and reason ──
+  ar("Water is a compound.", "Its hydrogen and oxygen are combined in a fixed ratio by mass.", 0, "A fixed ratio by mass is a mark of a compound."),
+  ar("Metalloids are used in computer chips.", "All metalloids are liquids at room temperature.", 2, "Silicon is used in chips, but metalloids such as silicon are solids."),
+  ar("Mercury is a metal.", "Mercury is a liquid at room temperature.", 1, "Both are true, but being liquid is not why it is a metal."),
+  ar("The mass seems to fall when baking soda reacts with vinegar in an open flask.", "The law of conservation of mass does not hold for reactions that give gases.", 2, "The law still holds; the gas has simply escaped."),
+  ar("Mixing sodium sulfate and barium chloride solutions can be studied in an open flask.", "No gas is formed in this reaction.", 0, "Nothing escapes, so the reading stays the same."),
+  ar("A balloon is tied over the flask while testing conservation of mass.", "The balloon traps the gas so that nothing leaves the system.", 0, "This makes a closed system."),
+  ar("A change of one in the last digit of a digital balance is ignored.", "A digital balance has an uncertainty of ±1 in its last digit.", 0, "It lies within experimental error."),
+  ar("Water from a river and from the ocean, once purified, has the same composition.", "A compound has its elements in a fixed ratio by mass.", 0, "The source does not matter."),
+  ar("Air is a compound.", "Its composition can change from place to place.", 3, "Air is a mixture, which is why its composition can change."),
+  ar("2 g of hydrogen combines with 16 g of oxygen to give 18 g of water.", "Atoms of hydrogen and oxygen are destroyed in the reaction.", 2, "Atoms are only rearranged."),
+  ar("Atoms are indivisible.", "Electrons, protons and neutrons are parts of an atom.", 3, "Later discoveries showed that atoms can be divided."),
+  ar("Helium exists as single atoms.", "Its outermost shell is already complete.", 0, "It has 2 electrons in the K shell."),
+  ar("An oxygen molecule has a double bond.", "Each oxygen atom needs two electrons to complete its octet.", 0, "Two pairs are shared."),
+  ar("A nitrogen molecule is very unreactive.", "Its two atoms are held by a triple bond.", 0, "Three shared pairs hold the atoms strongly."),
+  ar("Methane has no lone pair on carbon.", "All four valence electrons of carbon are used in bonds.", 0, "Four single bonds are formed."),
+  ar("Hydrogen is never the central atom in a Lewis structure.", "Hydrogen can share only one pair of electrons.", 0, "Its K shell holds just two electrons."),
+  ar("CO is named carbon monoxide.", "The prefix mono is never used in the name of any compound.", 2, "Mono is left out only for the first element."),
+  ar("A sodium ion has a positive charge.", "It has more protons than electrons.", 0, "11 protons and 10 electrons."),
+  ar("A chloride ion has 17 protons and 18 electrons.", "A chlorine atom gains one proton to become an ion.", 2, "It gains an electron, not a proton."),
+  ar("Ionic compounds do not exist as separate molecules.", "Their ions are arranged in a repeating three-dimensional pattern.", 0, "They form crystals."),
+  ar("The formula of magnesium oxide is MgO.", "The subscripts 2 and 2 are divided by their common factor.", 0, "The formula shows the simplest ratio."),
+  ar("Solid sodium chloride does not conduct electricity.", "Solid sodium chloride has no ions.", 2, "It has ions, but they are fixed in place."),
+  ar("Ionic compounds have high melting points.", "The attraction between their ions is strong.", 0, "Much energy is needed to separate the ions."),
+  ar("The term formula unit mass is used for sodium chloride.", "Sodium chloride is made of molecules of NaCl.", 2, "It is a crystal of ions, not molecules."),
+  ar("The molecular mass of water is 18 u.", "A water molecule has two atoms of hydrogen and one of oxygen.", 0, "2 u + 16 u = 18 u."),
+];
+
+export const BOND9_MCQS: QuizQuestion[] = M.map((q, i) => ({ ...q, id: i + 1 }));
