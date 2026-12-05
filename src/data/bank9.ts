@@ -73,6 +73,13 @@ import { BOND9_LONG } from './bond9_long';
 import { BOND9_COMPETENCY } from './bond9_case';
 import { BOND9_NCERT_SOLVED } from './bond9_ncert';
 import { BOND9_SELF_ASSESSMENT } from './bond9_self';
+import { REPRO9_MCQS } from './repro9_mcq';
+import { REPRO9_ASSERTIONS } from './repro9_ar';
+import { REPRO9_VERY_SHORT, REPRO9_SHORT } from './repro9_short';
+import { REPRO9_LONG } from './repro9_long';
+import { REPRO9_COMPETENCY } from './repro9_case';
+import { REPRO9_NCERT_SOLVED } from './repro9_ncert';
+import { REPRO9_SELF_ASSESSMENT } from './repro9_self';
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, physicsChapter9, bioChapter9, mathsChapter9 } = p;
@@ -179,6 +186,16 @@ export function getBank(p: BankParams): Bank {
           assertion: PHYSICS9_ASSERTION_REASON,
           competency: PHYSICS9_COMPETENCY,
     };
+  } else if (preparingFor === '9th' && qbSubject === 'biology' && bioChapter9 === 'reproduction') {
+    return {
+          ncert: REPRO9_NCERT_SOLVED,
+          mcqs: REPRO9_MCQS,
+          veryshort: REPRO9_VERY_SHORT,
+          short: REPRO9_SHORT,
+          long: REPRO9_LONG,
+          assertion: REPRO9_ASSERTIONS,
+          competency: REPRO9_COMPETENCY,
+    };
   } else if (preparingFor === '9th' && qbSubject === 'biology' && bioChapter9 === 'diversity') {
     return {
           ncert: DIVERSITY9_NCERT_SOLVED,
@@ -237,5 +254,5 @@ export function getSelf(p: BankParams): any[] {
   if (qbSubject === 'chemistry') return p.chemChapter9 === 'bond' ? BOND9_SELF_ASSESSMENT : ATOM9_SELF_ASSESSMENT;
   // Class IX Maths: both chapters have a self assessment (Circles: 100 questions, Propositions and Converses: 50).
   if (qbSubject === 'maths') return mathsChapter9 === 'quadrilaterals' ? QUAD9_SELF_ASSESSMENT : mathsChapter9 === 'algorithms' ? AL9_SELF_ASSESSMENT : mathsChapter9 === 'linear' ? LIN9_SELF_ASSESSMENT : mathsChapter9 === 'propositions' ? PROPS9_SELF_ASSESSMENT : CIRCLES9_SELF_ASSESSMENT;
-  return (qbSubject === 'physics' ? (physicsChapter9 === 'sound' ? [...SOUND9_SELF_ASSESSMENT, ...SOUND9_SELF_MORE] : physicsChapter9 === 'energy' ? ENERGY9_SELF_ASSESSMENT : physicsChapter9 === 'forces' ? FORCES9_SELF_ASSESSMENT : PHYSICS9_SELF_ASSESSMENT) : qbSubject === 'foundations' ? FOUNDATIONS9_SELF_ASSESSMENT : bioChapter9 === 'diversity' ? DIVERSITY9_SELF_ASSESSMENT : bioChapter9 === 'tissues' ? TISSUES9_SELF_ASSESSMENT : BIOLOGY9_SELF_ASSESSMENT);
+  return (qbSubject === 'physics' ? (physicsChapter9 === 'sound' ? [...SOUND9_SELF_ASSESSMENT, ...SOUND9_SELF_MORE] : physicsChapter9 === 'energy' ? ENERGY9_SELF_ASSESSMENT : physicsChapter9 === 'forces' ? FORCES9_SELF_ASSESSMENT : PHYSICS9_SELF_ASSESSMENT) : qbSubject === 'foundations' ? FOUNDATIONS9_SELF_ASSESSMENT : bioChapter9 === 'reproduction' ? REPRO9_SELF_ASSESSMENT : bioChapter9 === 'diversity' ? DIVERSITY9_SELF_ASSESSMENT : bioChapter9 === 'tissues' ? TISSUES9_SELF_ASSESSMENT : BIOLOGY9_SELF_ASSESSMENT);
 }

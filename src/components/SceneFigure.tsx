@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import { mt } from "./MathText";
 import { Scene, Item, parseMarkup } from "./sceneKit";
 
@@ -30,7 +31,42 @@ const Txt: React.FC<{ it: Extract<Item, { k: "text" }> }> = ({ it }) => {
   return <text x={it.x} y={it.y} fontSize={it.size} fontWeight={it.bold ? 700 : 500} fill={it.fill} textAnchor={it.anchor} fontStyle={it.italic ? "italic" : undefined} fontFamily="Inter, Arial, sans-serif">{kids}</text>;
 };
 
-export const SceneFigure: React.FC<{ scene: Scene; max?: number }> = ({ scene, max = 460 }) => (
+// A picture from the teacher's notes. Its labels are small on a phone, so a tap opens it large; there it can be
+// scrolled sideways and up and down.
+const PictureFigure: React.FC<{ it: Extract<Item, { k: "image" }>; caption?: string }> = ({ it, caption }) => {
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [open]);
+  // wide pictures may use the whole text column; tall ones are narrowed so that they are not taller than the screen
+  const width = Math.round(Math.min(760, it.w, (520 * it.w) / it.h)) + 18;
+  return (
+    <figure className="m-0 inline-block bg-white rounded-xl border border-slate-200 p-2" style={{ maxWidth: Math.max(width, 260), width: "100%" }}>
+      <button type="button" onClick={() => setOpen(true)} className="block w-full cursor-zoom-in" aria-label={`Open the picture large: ${caption || "Diagram"}`}>
+        <img src={it.href} alt={caption || "Diagram"} width={it.w} height={it.h} loading="lazy" className="block mx-auto h-auto" style={{ width: "100%", maxWidth: width - 18 }} />
+      </button>
+      {caption && <figcaption className="text-center text-[12.5px] font-bold mt-1" style={{ color: "#475569" }}>{caption}</figcaption>}
+      <p className="text-center text-[11px] font-semibold md:hidden" style={{ color: "#64748b" }}>Tap the picture to enlarge</p>
+      {open && createPortal(
+        <div className="fixed inset-0 z-[1000] bg-black/90 overflow-auto" onClick={() => setOpen(false)} role="dialog" aria-label={caption || "Diagram"}>
+          <button type="button" onClick={() => setOpen(false)} className="fixed top-3 right-3 px-4 py-2 rounded-lg bg-white text-slate-900 text-sm font-black cursor-pointer shadow-lg">Close</button>
+          <div className="min-h-full w-max min-w-full flex items-center justify-center p-3 pt-16">
+            <img src={it.href} alt={caption || "Diagram"} onClick={(e) => e.stopPropagation()} className="block h-auto bg-white rounded-lg p-2" style={{ width: `min(${Math.max(it.w, 340)}px, max(720px, 94vw))`, maxWidth: "none" }} />
+          </div>
+        </div>,
+        document.body,
+      )}
+    </figure>
+  );
+};
+
+export const SceneFigure: React.FC<{ scene: Scene; max?: number }> = ({ scene, max = 460 }) => {
+  const picture = scene.items.find((i): i is Extract<Item, { k: "image" }> => i.k === "image");
+  if (picture) return <PictureFigure it={picture} caption={scene.caption} />;
+  return (
   <figure className="m-0 inline-block bg-white rounded-xl border border-slate-200 p-2" style={{ maxWidth: Math.min(max, scene.w * 1.25 + 18), width: "100%" }}>
     <svg viewBox={`0 0 ${scene.w} ${scene.h}`} width="100%" style={{ display: "block", background: "#ffffff" }} role="img" aria-label={scene.caption || "Diagram"}>
       {scene.items.map((it, i) => {
@@ -44,10 +80,12 @@ export const SceneFigure: React.FC<{ scene: Scene; max?: number }> = ({ scene, m
             : <polygon key={i} points={it.pts.map((p) => p.join(",")).join(" ")} fill={it.fill} stroke={it.stroke} strokeWidth={it.sw} strokeDasharray={it.dash} strokeLinejoin="round" />;
           case "path": return <path key={i} d={it.d} fill={it.fill} stroke={it.stroke} strokeWidth={it.sw} strokeDasharray={it.dash} strokeLinecap="round" />;
           case "text": return <Txt key={i} it={it} />;
+          case "image": return null;
           case "mover": return <circle key={i} r={it.r} fill={it.fill} stroke="#ffffff" strokeWidth={1}><animateMotion dur={`${it.dur}s`} begin={`-${it.delay}s`} repeatCount="indefinite" path={it.d} /></circle>;
         }
       })}
     </svg>
     {scene.caption && <figcaption className="text-center text-[12.5px] font-bold mt-1" style={{ color: "#475569" }}>{mt(scene.caption)}</figcaption>}
   </figure>
-);
+  );
+};

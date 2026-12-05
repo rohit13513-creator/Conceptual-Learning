@@ -12,7 +12,8 @@ export type Item =
   | { k: "poly"; pts: Pt[]; fill: string; stroke?: string; sw?: number; close?: boolean; dash?: string; decor?: boolean }
   | { k: "path"; d: string; pts: Pt[]; fill: string; stroke?: string; sw?: number; dash?: string; decor?: boolean }
   | { k: "text"; x: number; y: number; t: string; size: number; fill: string; anchor: "start" | "middle" | "end"; bold: boolean; italic?: boolean }
-  | { k: "mover"; d: string; r: number; fill: string; dur: number; delay: number }; // a dot that keeps travelling along a path (screen only)
+  | { k: "mover"; d: string; r: number; fill: string; dur: number; delay: number } // a dot that keeps travelling along a path (screen only)
+  | { k: "image"; href: string; w: number; h: number }; // a ready-made picture (a figure from the teacher's notes), filling the scene
 
 export interface Scene { w: number; h: number; items: Item[]; caption?: string; }
 
