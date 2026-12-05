@@ -1332,6 +1332,23 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
     return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisible); };
   }, [user?.token]);
 
+  // The login saved in this browser remembers the photo's address. If that picture no longer opens (the file was
+  // moved), ask once for the current address and save it, so the student does not have to log in again.
+  const refreshOwnPhoto = async () => {
+    if (!user?.token) return;
+    try {
+      const r = await fetch(`/api/profile/view?email=${encodeURIComponent(user.email)}`, { headers: { Authorization: `Bearer ${user.token}` } });
+      const current = r.ok ? (await r.json())?.profile?.photoUrl : null;
+      if (!current || current === user.photoUrl) return;
+      const next = { ...user, photoUrl: current };
+      setUser(next);
+      if (localStorage.getItem('optics_v1_user')) localStorage.setItem('optics_v1_user', JSON.stringify(next));
+      else sessionStorage.setItem('optics_v1_user', JSON.stringify(next));
+    } catch {
+      // offline: the next visit tries again
+    }
+  };
+
   // Tapping a student's name (leaderboards, forum) asks for their profile card; this shows it.
   const [profileCardEmail, setProfileCardEmail] = useState<string | null>(null);
   useEffect(() => {
@@ -4290,7 +4307,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               </span>
             </div>
             {user.photoUrl ? (
-              <img src={user.photoUrl} alt="Profile" className="w-9 h-9 rounded-full object-cover ring-2 ring-cyan-400/50" />
+              <img src={user.photoUrl} onError={refreshOwnPhoto} alt="Profile" className="w-9 h-9 rounded-full object-cover ring-2 ring-cyan-400/50" />
             ) : (
               <div className="w-9 h-9 rounded-full p-[2px] bg-gradient-to-br from-cyan-400 to-violet-500">
                 <div className={`w-full h-full rounded-full flex items-center justify-center text-[12px] font-black ${isLightMode ? 'bg-white text-slate-800' : 'bg-[#0b1220] text-white'}`}>

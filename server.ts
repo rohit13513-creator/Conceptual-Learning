@@ -12,6 +12,7 @@ import { PDFDocument } from "pdf-lib";
 import AdmZip from "adm-zip";
 import { signToken, verifyToken, sessionCookie, clearedSessionCookie, base64url } from "./sessionToken.js";
 import { makeAccountGate } from "./accountGate.js";
+import { AVATAR_BUCKET, newAvatarPath } from "./avatarPaths.js";
 import { VERIFY_SYSTEM, VERIFY_TOOL, buildClaimText, decideVerification } from "./marksVerification.js";
 import { signMarksReviewToken, verifyMarksReviewToken } from "./marksReviewToken.js";
 import { COUNTRIES, statesOf, citiesOf } from "./places.js";
@@ -280,7 +281,6 @@ const chunkUpload = multer({
   limits: { fileSize: 4 * 1024 * 1024 }, // a little above the ~3MB chunk size actually sent
 });
 
-const AVATAR_BUCKET = "avatars";
 // Result pages / test copies uploaded to check school marks: up to 3 files, each under 4 MB (the website shrinks photos first).
 const proofUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 4 * 1024 * 1024, files: 3 } });
 
@@ -8917,8 +8917,8 @@ function buildApp(): express.Express {
     }
 
     if (req.file) {
-      const safeName = req.file.originalname.replace(/[^a-zA-Z0-9.\-_]/g, "_");
-      const filePath = `${emailNormalized}/${Date.now()}-${safeName}`;
+      // Other students see this photo's address, so the path is random: nothing from the account or the file name.
+      const filePath = newAvatarPath(req.file.mimetype);
       const { error: uploadError } = await supabase.storage.from(AVATAR_BUCKET).upload(filePath, req.file.buffer, {
         contentType: req.file.mimetype,
       });
