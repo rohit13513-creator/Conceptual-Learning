@@ -8,6 +8,7 @@ export interface MockTest {
   title: string;
   subject: string;
   date: string;
+  startTime?: string; // India time on a 24-hour clock, e.g. "17:00"; with it the card stays "Upcoming" until the test is over
   durationMinutes?: number; // left out for a test whose paper is not announced yet
   maxMarks?: number; // left out for a test whose paper is not announced yet (a result needs it)
   note?: string; // one line shown on the card, e.g. the marking rule
@@ -71,6 +72,17 @@ export const MOCK_TESTS: MockTest[] = [
     maxMarks: 40,
     paperFile: "mock-x-test-3-paper.pdf",
     solutionsFile: "mock-x-test-3-solutions.pdf",
+  },
+  {
+    id: "x-maths-2",
+    classLabel: "X",
+    number: 4,
+    title: "Maths Mock Test",
+    subject: "Mathematics (Standard)",
+    date: "2026-12-06",
+    startTime: "17:00",
+    durationMinutes: 150,
+    maxMarks: 80,
   },
 ];
 

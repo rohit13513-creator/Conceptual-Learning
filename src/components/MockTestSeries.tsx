@@ -21,7 +21,7 @@ interface MockResultInfo {
   awaited?: string[] | null;
 }
 interface MockTestInfo {
-  id: string; number: number; title: string; subject: string; date: string;
+  id: string; number: number; title: string; subject: string; date: string; startTime?: string | null;
   durationMinutes: number | null; maxMarks: number | null; note: string | null; hasPaper: boolean; hasKey: boolean; hasSolutions: boolean;
   award: { headline: string; conditions: string[] } | null;
   result: MockResultInfo | null;
@@ -34,6 +34,11 @@ interface MockTestsResponse { series: { title: string; summary: string; totalTes
 const todayIST = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 const prettyDuration = (m: number) => (m >= 60 && m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m > 60 ? `${Math.floor(m / 60)} hour${m < 120 ? '' : 's'} ${m % 60} minutes` : `${m} minutes`);
 const prettyDate =(iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const prettyTime = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+// A test with a start time is still to come until it is over (India time); without one, until its day arrives.
+const isUpcoming = (t: MockTestInfo, today: string) => (t.startTime
+  ? Date.now() < new Date(`${t.date}T${t.startTime}:00+05:30`).getTime() + (t.durationMinutes ?? 0) * 60000
+  : t.date > today);
 
 export function MockTestSeries({ token, isLightMode }: { token: string; isLightMode: boolean }) {
   const [data, setData] = useState<MockTestsResponse | null>(null);
@@ -176,7 +181,7 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
 
       <div className="mt-4 space-y-4">
         {[...data.tests].sort((a, b) => b.number - a.number).map((t) => {
-          const upcoming = t.date > today;
+          const upcoming = isUpcoming(t, today);
           return (
             <div key={t.id} className={`rounded-xl border p-4 space-y-3 ${light ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'}`}>
               <div className="flex flex-wrap items-center gap-2">
@@ -188,7 +193,7 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
                 <p className={`text-xs font-semibold mt-0.5 ${muted}`}>{t.subject}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <span className={chip}><CalendarDays className="w-3.5 h-3.5 text-cyan-400" /> {upcoming ? 'On ' : 'Held on '}{prettyDate(t.date)}</span>
+                <span className={chip}><CalendarDays className="w-3.5 h-3.5 text-cyan-400" /> {upcoming ? 'On ' : 'Held on '}{prettyDate(t.date)}{t.startTime ? ` at ${prettyTime(t.startTime)}` : ''}</span>
                 {t.durationMinutes != null && <span className={chip}><Clock className="w-3.5 h-3.5 text-cyan-400" /> {prettyDuration(t.durationMinutes)}</span>}
                 {t.maxMarks != null && <span className={chip}><FileText className="w-3.5 h-3.5 text-cyan-400" /> {t.maxMarks} marks</span>}
               </div>
@@ -209,7 +214,7 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
                   {t.hasSolutions && fileRow(t, 'solutions', 'Solutions', BookOpenCheck)}
                 </div>
               ) : (
-                <p className={`text-xs font-semibold ${muted}`}>The question paper will be available here on the day of the test.</p>
+                <p className={`text-xs font-semibold ${muted}`}>{upcoming ? 'The question paper will be available here on the day of the test.' : 'The question paper will be added here soon.'}</p>
               )}
 
               {t.result ? (
