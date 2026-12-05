@@ -75,12 +75,17 @@ import { REPRO_A } from "../data/reproNotesA";
 import { REPRO_B } from "../data/reproNotesB";
 import { REPRO_C } from "../data/reproNotesC";
 import { REPRO_D } from "../data/reproNotesD";
+import { QC_A } from "../data/qcNotesA";
+import { QC_B } from "../data/qcNotesB";
+import { QC_C } from "../data/qcNotesC";
+import { QC_D } from "../data/qcNotesD";
 import type { CBlock } from "../data/carbonNotesTypes";
 
 // Class X Chemistry notes: "Carbon and its Compounds" and "Acids, Bases and Salts". Simple words, point by point, with clear diagrams.
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  combine9: { topics: [...QC_A, ...QC_B, ...QC_C, ...QC_D], title: "How Quantities Combine: Understanding Data", mapId: "qc_mindmap", pdfUrl: "/download/downloads/Class-9-Maths-How-Quantities-Combine-Notes.pdf" as string | undefined, pdfName: "Class-9-Maths-How-Quantities-Combine-Notes.pdf" },
   atom9: { topics: [...ATOM_A, ...ATOM_B, ...ATOM_C, ...ATOM_D], title: "Journey Inside the Atom", mapId: "at_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" },
   bond9: { topics: [...BOND_A, ...BOND_B, ...BOND_C, ...BOND_D], title: "Atomic Foundations of Matter", mapId: "mf_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Atomic-Foundations-of-Matter-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Atomic-Foundations-of-Matter-Notes.pdf" },
   repro9: { topics: [...REPRO_A, ...REPRO_B, ...REPRO_C, ...REPRO_D], title: "Reproduction: How Life Continues", mapId: "rp_mindmap", pdfUrl: "/download/downloads/Class-9-Biology-Reproduction-How-Life-Continues-Notes.pdf" as string | undefined, pdfName: "Class-9-Biology-Reproduction-How-Life-Continues-Notes.pdf" },
@@ -103,6 +108,7 @@ const CHAPTERS = {
 };
 
 const ICONS: Record<string, React.ElementType> = {
+  Average: Sigma, "Combining groups": Network, "Weighted mean": ListChecks, "Stacked charts": ListChecks,
   Carbon: Atom, Bonding: Atom, Allotropes: Atom, Hydrocarbons: FlaskConical, "Series and naming": ListChecks, "Classes of compounds": Beaker,
   "Properties and reactions": Flame, "Important compounds": Droplets, Revision: Brain, "Competition Zone": Trophy,
   Indicators: Beaker, "Acids and bases": FlaskConical, "Reactions of acids": Flame, "Reactions of bases": Flame, "Acids and bases in water": Droplets, "pH scale": Atom, "pH in life": Droplets, Salts: ListChecks, "Useful salts": Beaker,
@@ -236,7 +242,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
@@ -259,7 +265,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
 
       <aside className={`hidden md:flex md:w-80 shrink-0 flex-col overflow-y-auto select-none ${isLightMode ? "bg-white border-r border-slate-200" : "bg-[#0d1424] border-r border-[#1e293b]"}`}>
         <div className={`p-4 border-b ${isLightMode ? "border-slate-200" : "border-slate-800"}`}>
-          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
+          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "combine9" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
           {CH.pdfUrl && <DownloadNotesLink href={CH.pdfUrl} fileName={CH.pdfName} isLightMode={isLightMode} />}
         </div>
         <nav className="flex-1 p-2 space-y-1">

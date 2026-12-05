@@ -1,0 +1,80 @@
+import type { CTopic } from "./carbonNotesTypes";
+import { ex } from "./qcNotesA";
+
+// Topics 7 to 10: the weighted mean (solved examples 18 to 29).
+
+export const QC_B: CTopic[] = [
+  {
+    id: "q7", category: "Weighted mean", title: "The Weighted Mean", heading: "Weighted Mean",
+    sub: "Bigger or more important values count more.",
+    blocks: [
+      { t: "ul", items: ["**Weighted mean (weighted average):** an average in which each value is multiplied by a **weight** that shows how big or how important it is."] },
+      { t: "p", s: "If the values x1, x2, … , x_{n} have the weights w1, w2, … , w_{n}, then:" },
+      { t: "eq", lines: ["Weighted mean = [w1x1 + w2x2 + … + w_{n}x_{n}|w1 + w2 + … + w_{n}]"] },
+      { t: "ul", items: ["The weights can be **counts** (sizes of groups), **quantities** (mL, kg, days) or a **chosen importance** (like a ratio 3 : 2 : 5).", "**Weighted** does not mean physical weight, though sometimes the weights are actual weights.", "If all weights are equal, the weighted mean becomes the ordinary average."] },
+      { t: "h", s: "Four steps" },
+      { t: "ol", items: ["Write each value next to its weight.", "Multiply each value by its weight.", "Add all the products.", "Divide by the **sum of the weights**."] },
+      { t: "h", s: "A little history" },
+      { t: "ul", items: ["**Brahmagupta** wrote this formula in his Brāhmasphuṭasiddhānta (c. 628 CE). He used it to find the mean depth of an irregular pit: depth x1 over length w1, depth x2 over length w2, and so on.", "**Śrīdharācārya** (c. 750 CE) used it to find the purity of gold alloys, much like today’s karat calculations.", "The idea became prominent in Europe only by the 1700s. Today it is used widely in mathematics and statistics."] },
+    ],
+  },
+  {
+    id: "q8", category: "Weighted mean", title: "Custom Weights: Marks and Ratings", heading: "Custom Weights",
+    sub: "When different parts of the data have different importance.",
+    blocks: [
+      { t: "p", s: "Weights are also used when different parts of data have different importance. A weight ratio such as 3 : 2 : 5 means the first value is counted 3 times, the second 2 times and the third 5 times." },
+      ex(18, "Rehmat scored 60% in internal tests, 64% in the project and 73% in the final exam. The annual score combines them in the ratio 3 : 2 : 5. Find the annual score.",
+        ["Without weights: [60 + 64 + 73|3] ≈ 65.67%", "With weights the data is like 60, 60, 60, 64, 64, 73, 73, 73, 73, 73.", "Multiply and add: 60 × 3 + 64 × 2 + 73 × 5 = 180 + 128 + 365 = 673", "Divide by the total weight: [673|10] = 67.3"],
+        "67.3%, higher than the plain average because the final exam (73%) has the largest weight"),
+      { t: "dia", id: "qc_balance" },
+      ex(19, "A customer rates a restaurant 5 for food, 3 for service and 4 for ambience (the look and feel of a place). The weights for food, service and ambience are 4 : 3 : 2. Find the combined rating.",
+        ["Rating = [5 × 4 + 3 × 3 + 4 × 2|4 + 3 + 2]", "= [20 + 9 + 8|9] = [37|9]"],
+        "about 4.11"),
+      { t: "note", title: "Weighted ratings in other places", s: "A furniture store that keeps improving its products may give reviews from the last 3 months **twice** the weight of older reviews." },
+      ex(20, "Savitri scored 35 out of 50 in internal tests, 44 out of 60 in the project and 80 out of 100 in the final exam, combined in the ratio 3 : 4 : 5. Which expressions give her annual percentage? (i) weights 3, 4, 5 applied to 35, 44, 80 (ii) weights applied to 0.35, 0.44, 0.80 (iii) weights applied to the fractions [35|50], [44|60], [80|100], then multiplied by 100 (iv) weights applied to the percentages [35|50] × 100, [44|60] × 100, [80|100] × 100. In each case the sum is divided by 3 + 4 + 5.",
+        ["The marks are out of different totals, so each must first become a fraction or a percentage.", "(i) and (ii) do not use the true fractions, so they are wrong.", "(iii) finds the weighted mean of the fractions and then changes it to per cent.", "(iv) changes each mark to per cent first and then finds the weighted mean.", "Value = [3 × 70 + 4 × 73.33 + 5 × 80|12] = [903.33|12] ≈ 75.28"],
+        "(iii) and (iv) are correct; the annual score is about 75.28%"),
+      ex(21, "In a fitness test, strength, flexibility and agility are combined in the ratio 4 : 5 : 6. Rashi scored 60, 65, 70 and Keerthi scored 55, 65, 75. (i) Whose total is more, without calculating? (ii) Find their final marks.",
+        ["(i) Keerthi loses 5 marks in strength (weight 4) but gains 5 marks in agility (weight 6). The gain has the bigger weight, so Keerthi’s total is more.", "(ii) Rashi = [60 × 4 + 65 × 5 + 70 × 6|15] = [985|15] ≈ 65.67", "Keerthi = [55 × 4 + 65 × 5 + 75 × 6|15] = [995|15] ≈ 66.33"],
+        "(i) Keerthi  (ii) Rashi about 65.67, Keerthi about 66.33"),
+      ex(22, "Ten customers rated a restaurant from 1 to 5. Food: 5 customers gave 5, 3 gave 4, 2 gave 3. Ambience: 4 gave 4, 5 gave 3, 1 gave 2. Service: 1 gave 5, 2 gave 4, 2 gave 3, 4 gave 2, 1 gave 1. Find the average rating if food : ambience : service = 6 : 5 : 4.",
+        ["Step 1, average of each aspect, with the number of customers as weights:", "Food = [5 × 5 + 3 × 4 + 2 × 3|10] = [43|10] = 4.3", "Ambience = [4 × 4 + 5 × 3 + 1 × 2|10] = [33|10] = 3.3", "Service = [1 × 5 + 2 × 4 + 2 × 3 + 4 × 2 + 1 × 1|10] = [28|10] = 2.8", "Step 2, combine with weights 6 : 5 : 4:", "Rating = [4.3 × 6 + 3.3 × 5 + 2.8 × 4|15] = [53.5|15]"],
+        "about 3.57"),
+    ],
+  },
+  {
+    id: "q9", category: "Weighted mean", title: "Gold, Pools and Weights", heading: "More Weighted Mean Sums",
+    sub: "Old Indian problems and daily life.",
+    blocks: [
+      ex(23, "(Śrīdharācārya, Pāṭīgaṇita, c. 750 CE) A purity of 16 varṇa meant pure gold, and k varṇa meant that the alloy was [k|16] gold. A goldsmith melts 9 units at 12 varṇa, 5 units at 10 varṇa and 17 units at 11 varṇa. Find the purity of the combined gold.",
+        ["The weights are the quantities 9, 5 and 17.", "Purity = [9 × 12 + 5 × 10 + 17 × 11|9 + 5 + 17] = [108 + 50 + 187|31] = [345|31]", "Since 16 varṇa = 24 karat, this is about 16.7 karat."],
+        "about 11.13 varṇa"),
+      ex(24, "(Pṛthūdakasvāmī, c. 864 CE) A pool 30 hastas long has 5 sections of lengths 4, 5, 6, 7 and 8 hastas, dug to depths 9, 7, 7, 3 and 2 hastas. Find the mean depth.",
+        ["The weights are the lengths of the sections.", "Mean depth = [4 × 9 + 5 × 7 + 6 × 7 + 7 × 3 + 8 × 2|4 + 5 + 6 + 7 + 8]", "= [36 + 35 + 42 + 21 + 16|30] = [150|30]"],
+        "5 hastas"),
+      ex(25, "Langurs in a facility: males average 16.5 kg, females 13.8 kg and all 60 langurs 14.925 kg. (i) With x males and y females, which is correct: (a) [16.5x + 13.8y|x + y] = 14.925 (b) [16.5x + 13.8y|60] = 14.925 (c) [16.5x + 13.8y|2] = 14.925 (d) [16.5x + 13.8y|16.5 + 13.8] = 14.925? (ii) How many males are there? (iii) A 15.2 kg female is admitted. Find the new female average. (iv) Two males of 16.9 kg and 16.1 kg are released. Find the new male average. (v) Then one male loses 1 kg. Find the male average now.",
+        ["Without calculating: 14.925 is closer to 13.8, so there are more females.", "(i) Since x + y = 60, both (a) and (b) are correct.", "(ii) 16.5x + 13.8(60 − x) = 14.925 × 60 = 895.5", "2.7x + 828 = 895.5, so 2.7x = 67.5 and x = 25 males (35 females)", "(iii) [35 × 13.8 + 15.2|36] = [498.2|36] ≈ 13.84 kg", "(iv) [25 × 16.5 − 16.9 − 16.1|23] = [379.5|23] = 16.5 kg. It is unchanged, since the two released langurs also averaged 16.5 kg.", "(v) [379.5 − 1|23] ≈ 16.46 kg"],
+        "(i) (a) and (b)  (ii) 25  (iii) about 13.84 kg  (iv) 16.5 kg  (v) about 16.46 kg"),
+      ex(26, "Suvarna bought 1 g of gold at ₹15k (₹15,000). Estimate the average price after each next purchase: (i) 1 g at ₹30k (ii) 2 g at ₹30k (iii) 1 g at ₹10k (iv) 10 g at ₹10k (v) 0.5 g at ₹30k (vi) 0.5 g at ₹15k.",
+        ["Average = [total money|total grams], in ₹ thousand per gram.", "(i) [15 + 30|2] = 22.5", "(ii) [15 + 60|3] = 25", "(iii) [15 + 10|2] = 12.5", "(iv) [15 + 100|11] ≈ 10.45, very close to 10 as most of the gold is at ₹10k", "(v) [15 + 15|1.5] = 20", "(vi) [15 + 7.5|1.5] = 15, unchanged, as the new price equals the old average"],
+        "₹22.5k, ₹25k, ₹12.5k, about ₹10.45k, ₹20k and ₹15k per gram"),
+      { t: "dia", id: "qc_gold" },
+    ],
+  },
+  {
+    id: "q10", category: "Weighted mean", title: "Properties of the Weighted Mean", heading: "Three Useful Properties",
+    sub: "What happens when the weights change.",
+    blocks: [
+      { t: "ol", items: ["It always lies **between** the smallest and the largest value.", "It moves **towards** the value with the larger weight.", "Multiplying all the weights by the same number **does not change** it."] },
+      ex(27, "How does the weighted average change if all the weights are doubled? Justify using algebra.",
+        ["New mean = [2w1x1 + 2w2x2 + … + 2w_{n}x_{n}|2w1 + 2w2 + … + 2w_{n}]", "Take 2 common from the top and the bottom:", "= [2(w1x1 + … + w_{n}x_{n})|2(w1 + … + w_{n})] = [w1x1 + … + w_{n}x_{n}|w1 + … + w_{n}]", "For example, weights 3 : 2 : 5 and 6 : 4 : 10 give the same mean."],
+        "it does not change; only the ratio of the weights matters"),
+      ex(28, "What happens to the weighted average if 1 is added to every weight? Justify using algebra.",
+        ["Let S = w1x1 + … + w_{n}x_{n} and W = w1 + … + w_{n}, so the old mean is [S|W].", "New mean = [(w1 + 1)x1 + … + (w_{n} + 1)x_{n}|(w1 + 1) + … + (w_{n} + 1)] = [S + (x1 + … + x_{n})|W + n]", "This is usually different from [S|W], because the ratio of the weights changes. Adding 1 makes the weights more equal, so the mean moves towards the simple average.", "For example, values 60, 64, 73 with weights 3, 2, 5 give 67.3; with weights 4, 3, 6 they give [870|13] ≈ 66.92, closer to 65.67."],
+        "the mean usually changes, moving towards the simple average. It stays the same only when the old weighted mean already equals the simple average (for example when all weights are equal, or all values are equal)"),
+      ex(29, "Each student gives the average age of the family and the number of family members. How can the class find the average age of all the families together?",
+        ["Average age of all family members = weighted mean with the family sizes as weights.", "Average = [a1n1 + a2n2 + …|n1 + n2 + …], where a is a family’s average age and n its size.", "For families of 4 (average 30), 5 (average 28) and 3 (average 35): [4 × 30 + 5 × 28 + 3 × 35|4 + 5 + 3] = [365|12] ≈ 30.4 years"],
+        "use the family sizes as weights; here about 30.4 years"),
+    ],
+  },
+];
