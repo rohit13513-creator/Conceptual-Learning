@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
-import NotesMenu from './components/NotesMenu';
+import ChapterMenu from './components/ChapterMenu';
 import { mt, powers } from './components/MathText';
 import { setDownloadAccess } from './utils/downloadAccess';
 import { lazyView } from './lazyView';
@@ -3905,8 +3905,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
             <span>My Profile</span>
           </button>
 
-          {/* Tab 2: Notes -- Class > Maths / Science > subject > chapter (see components/NotesMenu.tsx) */}
-          <NotesMenu
+          {/* Tab 2: Notes -- Class > Maths / Science > subject > chapter (see components/ChapterMenu.tsx) */}
+          <ChapterMenu menuId="notes" title="Notes" icon={<BookOpen className="w-3.5 h-3.5" />} mode="notes" activeViews={['learn', 'chemNotes', 'chemNotes9', 'bioNotes', 'bioNotes10', 'physicsNotes9', 'foundationsNotes9', 'mathsNotes8', 'mathsNotes9', 'mathsNotes10', 'scienceNotes8', 'canadianNotes', 'competitive']}
             isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
             openMenu={openMenu} setOpenMenu={setOpenMenu}
             actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 }}
@@ -3971,181 +3971,26 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
             )}
           </div>
 
-          {/* Tab 4: Solve NCERT (class-locked) */}
-          {(() => {
-            const ncertItems = filterNavItemsByClass([
-              { label: 'Class VIII', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('physics'); changeView('ncert'); } },
-              { label: 'Class 8 (Maths)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('maths'); changeView('ncert'); } },
-              { label: 'Class 8 (Science)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('science'); changeView('ncert'); } },
-              { label: 'Class IX (Biology)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('biology'); changeView('ncert'); } },
-              { label: 'Class IX (Physics)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('physics'); changeView('ncert'); } },
-              { label: 'Class IX (Chemistry)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('chemistry'); changeView('ncert'); } },
-              { label: 'Class IX (Foundations of Science)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('foundations'); changeView('ncert'); } },
-              { label: 'Class IX (Maths)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('maths'); changeView('ncert'); } },
-              { label: 'Class X (Maths)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('maths'); changeView('ncert'); } },
-              { label: 'Class X (Physics)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('physics'); changeView('ncert'); } },
-              { label: 'Class X (Chemistry)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('chemistry'); changeView('ncert'); } },
-              { label: 'Class X (Biology)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('biology'); changeView('ncert'); } },
-            ]);
-            const locked = ncertItems.length === 0;
-            return (
-              <div className="relative shrink-0">
-                <button
-                  onClick={() => {
-                    if (locked) { changeView('classUnavailable'); return; }
-                    if (ncertItems.length === 1) { ncertItems[0].onClick(); return; }
-                    setOpenMenu(openMenu === 'ncert' ? null : 'ncert');
-                  }}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    activeView === 'ncert'
-                      ? 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 font-black'
-                      : (isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50' : 'text-slate-400 hover:text-slate-200')
-                  }`}
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>NCERT Solved</span>
-                  {ncertItems.length > 1 && (
-                    <ChevronDown className={`w-3 h-3 transition-transform ${openMenu === 'ncert' ? 'rotate-180' : ''}`} />
-                  )}
-                </button>
-                {openMenu === 'ncert' && ncertItems.length > 1 && (
-                  <div className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl py-1 z-50 min-w-[145px] animate-in fade-in slide-in-from-top-1 duration-150 ${
-                    isLightMode ? 'bg-white border-slate-200' : 'bg-slate-905 border border-slate-800 bg-[#0c1324]'
-                  }`}>
-                    {ncertItems.map(item => (
-                      <button
-                        key={item.label}
-                        onClick={() => { item.onClick(); setOpenMenu(null); }}
-                        className={`w-full text-left px-4 py-2.5 text-xs font-bold transition-colors ${
-                          isLightMode ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
+          {/* Tab 4: Solve NCERT (class-locked) -- same tree as Notes */}
+          <ChapterMenu menuId="ncert" title="NCERT Solved" icon={<FileText className="w-3.5 h-3.5" />} mode="practice" practiceView="ncert" activeViews={['ncert']}
+            isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
+            openMenu={openMenu} setOpenMenu={setOpenMenu}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 }}
+          />
 
           {/* Tab 5: Question Bank (class-locked) */}
-          {(() => {
-            const qbankItems = filterNavItemsByClass([
-              { label: 'Class VIII', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('physics'); changeView('qbank'); } },
-              { label: 'Class 8 (Maths)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('maths'); changeView('qbank'); } },
-              { label: 'Class 8 (Science)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('science'); changeView('qbank'); } },
-              { label: 'Class IX (Biology)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('biology'); changeView('qbank'); } },
-              { label: 'Class IX (Physics)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('physics'); changeView('qbank'); } },
-              { label: 'Class IX (Chemistry)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('chemistry'); changeView('qbank'); } },
-              { label: 'Class IX (Foundations of Science)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('foundations'); changeView('qbank'); } },
-              { label: 'Class IX (Maths)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('maths'); changeView('qbank'); } },
-              { label: 'Class X (Maths)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('maths'); changeView('qbank'); } },
-              { label: 'Class X (Physics)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('physics'); changeView('qbank'); } },
-              { label: 'Class X (Chemistry)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('chemistry'); changeView('qbank'); } },
-              { label: 'Class X (Biology)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('biology'); changeView('qbank'); } },
-              { label: 'Competitions', grade: '12th', onClick: () => { setPreparingFor('12th'); changeView('qbank'); } },
-            ]);
-            const locked = qbankItems.length === 0;
-            return (
-              <div className="relative shrink-0">
-                <button
-                  onClick={() => {
-                    if (locked) { changeView('classUnavailable'); return; }
-                    if (qbankItems.length === 1) { qbankItems[0].onClick(); return; }
-                    setOpenMenu(openMenu === 'qbank' ? null : 'qbank');
-                  }}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    activeView === 'qbank'
-                      ? 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 font-black'
-                      : (isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50' : 'text-slate-400 hover:text-slate-200')
-                  }`}
-                >
-                  <HelpCircle className="w-3.5 h-3.5" />
-                  <span>Question Bank</span>
-                  {qbankItems.length > 1 && (
-                    <ChevronDown className={`w-3 h-3 transition-transform ${openMenu === 'qbank' ? 'rotate-180' : ''}`} />
-                  )}
-                </button>
-                {openMenu === 'qbank' && qbankItems.length > 1 && (
-                  <div className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl py-1 z-50 min-w-[145px] animate-in fade-in slide-in-from-top-1 duration-150 ${
-                    isLightMode ? 'bg-white border-slate-200' : 'bg-slate-905 border border-slate-800 bg-[#0c1324]'
-                  }`}>
-                    {qbankItems.map(item => (
-                      <button
-                        key={item.label}
-                        onClick={() => { item.onClick(); setOpenMenu(null); }}
-                        className={`w-full text-left px-4 py-2.5 text-xs font-bold transition-colors ${
-                          isLightMode ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
+          <ChapterMenu menuId="qbank" title="Question Bank" icon={<HelpCircle className="w-3.5 h-3.5" />} mode="practice" practiceView="qbank" activeViews={['qbank']}
+            isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
+            openMenu={openMenu} setOpenMenu={setOpenMenu}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 }}
+          />
 
           {/* Tab 6: Self assessment (class-locked) */}
-          {(() => {
-            const assessmentItems = filterNavItemsByClass([
-              { label: 'Class VIII', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('physics'); changeView('assessment'); } },
-              { label: 'Class 8 (Maths)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('maths'); changeView('assessment'); } },
-              { label: 'Class 8 (Science)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('science'); changeView('assessment'); } },
-              { label: 'Class IX (Biology)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('biology'); changeView('assessment'); } },
-              { label: 'Class IX (Physics)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('physics'); changeView('assessment'); } },
-              { label: 'Class IX (Chemistry)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('chemistry'); changeView('assessment'); } },
-              { label: 'Class IX (Maths)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('maths'); changeView('assessment'); } },
-              { label: 'Class IX (Foundations of Science)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('foundations'); changeView('assessment'); } },
-              { label: 'Class X (Maths)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('maths'); changeView('assessment'); } },
-              { label: 'Class X (Physics)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('physics'); changeView('assessment'); } },
-              { label: 'Class X (Chemistry)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('chemistry'); changeView('assessment'); } },
-              { label: 'Class X (Biology)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('biology'); changeView('assessment'); } },
-              { label: 'Competitions', grade: '12th', onClick: () => { setPreparingFor('12th'); changeView('assessment'); } },
-            ]);
-            const locked = assessmentItems.length === 0;
-            return (
-              <div className="relative shrink-0">
-                <button
-                  onClick={() => {
-                    if (locked) { changeView('classUnavailable'); return; }
-                    if (assessmentItems.length === 1) { assessmentItems[0].onClick(); return; }
-                    setOpenMenu(openMenu === 'assessment' ? null : 'assessment');
-                  }}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    activeView === 'assessment'
-                      ? 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 font-black'
-                      : (isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50' : 'text-slate-400 hover:text-slate-200')
-                  }`}
-                >
-                  <GraduationCap className="w-3.5 h-3.5 text-cyan-500" />
-                  <span>Self assessment</span>
-                  {assessmentItems.length > 1 && (
-                    <ChevronDown className={`w-3 h-3 transition-transform ${openMenu === 'assessment' ? 'rotate-180' : ''}`} />
-                  )}
-                </button>
-                {openMenu === 'assessment' && assessmentItems.length > 1 && (
-                  <div className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl py-1 z-50 min-w-[145px] animate-in fade-in slide-in-from-top-1 duration-150 ${
-                    isLightMode ? 'bg-white border-slate-200' : 'bg-slate-905 border border-slate-800 bg-[#0c1324]'
-                  }`}>
-                    {assessmentItems.map(item => (
-                      <button
-                        key={item.label}
-                        onClick={() => { item.onClick(); setOpenMenu(null); }}
-                        className={`w-full text-left px-4 py-2.5 text-xs font-bold transition-colors ${
-                          isLightMode ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
+          <ChapterMenu menuId="assessment" title="Self assessment" icon={<GraduationCap className="w-3.5 h-3.5 text-cyan-500" />} mode="practice" practiceView="assessment" activeViews={['assessment']}
+            isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
+            openMenu={openMenu} setOpenMenu={setOpenMenu}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 }}
+          />
 
           {/* Tab: Homework Upload -- not applicable to online (self-study) students */}
           {user.studentType !== 'online' && (

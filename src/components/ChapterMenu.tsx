@@ -1,9 +1,10 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { BookOpen, ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 
-// The top "Notes" menu: Class > Maths / Science > (Physics / Chemistry / Biology / Environmental Science) > chapter.
-// Registered students only ever see their own class; the teacher sees the four sections. Choosing a chapter sets the class,
-// subject and chapter and then opens that chapter's notes screen.
+// The top menus Notes, NCERT Solved, Question Bank and Self assessment all share this tree:
+// Class > Maths / Science > (Physics / Chemistry / Biology / Environmental Science) > chapter.
+// Registered students only ever see their own class. Choosing a chapter sets the class, subject and chapter and then opens that
+// chapter's notes screen (mode 'notes') or the solved / question bank / self assessment screen (mode 'practice').
 type M8 = 'quadrilaterals' | 'square-and-cube' | 'fractions' | 'baudhayana' | 'area' | 'themes' | 'tales' | 'powerplay';
 type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces';
 type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine';
@@ -30,19 +31,30 @@ export type NotesMenuActions = {
 };
 
 type Props = {
+  menuId: string;
+  title: string;
+  icon: React.ReactNode;
+  // 'notes' opens each notes screen; 'practice' opens practiceView (ncert, qbank or assessment)
+  mode: 'notes' | 'practice';
+  practiceView?: string;
   actions: NotesMenuActions;
-  isLightMode: boolean;
   activeView: string;
+  isLightMode: boolean;
+  // the screens on which this tab shows as the current one
+  activeViews: string[];
   isClassExempt: boolean;
   studentTrack: '8th' | '9th' | '10th' | '12th' | 'canadian' | 'unavailable' | null;
   openMenu: string | null;
   setOpenMenu: (v: string | null) => void;
 };
 
-export default function NotesMenu({ actions, isLightMode, activeView, isClassExempt, studentTrack, openMenu, setOpenMenu }: Props) {
+export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 'ncert', actions, isLightMode, activeView, activeViews, isClassExempt, studentTrack, openMenu, setOpenMenu }: Props) {
   const { setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 } = actions;
   // which branch is open (a path such as 'c10>science>physics')
   const [notesPath, setNotesPath] = useState('');
+  const notes = mode === 'notes';
+  // the notes screen for a chapter, or the practice screen this menu belongs to
+  const dest = (notesView: string) => (notes ? notesView : practiceView);
   // on a phone the menu can start far to the right, so slide it back until it fits on the screen
   const menuRef = useRef<HTMLDivElement | null>(null);
   // the screen width read while the menu is closed (an open menu that spills over makes a phone report a wider page)
@@ -62,15 +74,15 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
       const leaf = (key: string, label: string, onClick: () => void): NNode => ({ key, label, onClick });
       const branch = (key: string, label: string, children: NNode[]): NNode => ({ key, label, children });
       // each chapter opens its own notes screen: set the class and subject, pick the chapter, then change the view
-      const m8 = (ch: M8) => () => { setPreparingFor('8th'); setQbSubject('maths'); setMathsChapter8(ch); changeView('mathsNotes8'); };
-      const s8 = (ch: S8) => () => { setPreparingFor('8th'); setQbSubject('science'); setScienceChapter8(ch); changeView('scienceNotes8'); };
-      const m9 = (ch: M9) => () => { setPreparingFor('9th'); setQbSubject('maths'); setMathsChapter9(ch); changeView('mathsNotes9'); };
-      const p9 = (ch: P9) => () => { setPreparingFor('9th'); setQbSubject('physics'); setPhysicsChapter9(ch); changeView('physicsNotes9'); };
-      const c9 = (ch: C9) => () => { setPreparingFor('9th'); setQbSubject('chemistry'); setChemChapter9(ch); changeView('chemNotes9'); };
-      const b9 = (ch: B9) => () => { setPreparingFor('9th'); setQbSubject('biology'); setBioChapter9(ch); changeView('bioNotes'); };
-      const p10 = (ch: P10) => () => { setPreparingFor('10th'); setQbSubject('physics'); setPhysicsChapter10(ch); changeView('learn'); };
-      const c10 = (ch: C10) => () => { setPreparingFor('10th'); setChemChapter10(ch); changeView('chemNotes'); };
-      const b10 = (ch: B10) => () => { setPreparingFor('10th'); setQbSubject('biology'); setBioChapter10(ch); changeView('bioNotes10'); };
+      const m8 = (ch: M8) => () => { setPreparingFor('8th'); setQbSubject('maths'); setMathsChapter8(ch); changeView(dest('mathsNotes8')); };
+      const s8 = (ch: S8) => () => { setPreparingFor('8th'); setQbSubject('science'); setScienceChapter8(ch); changeView(dest('scienceNotes8')); };
+      const m9 = (ch: M9) => () => { setPreparingFor('9th'); setQbSubject('maths'); setMathsChapter9(ch); changeView(dest('mathsNotes9')); };
+      const p9 = (ch: P9) => () => { setPreparingFor('9th'); setQbSubject('physics'); setPhysicsChapter9(ch); changeView(dest('physicsNotes9')); };
+      const c9 = (ch: C9) => () => { setPreparingFor('9th'); setQbSubject('chemistry'); setChemChapter9(ch); changeView(dest('chemNotes9')); };
+      const b9 = (ch: B9) => () => { setPreparingFor('9th'); setQbSubject('biology'); setBioChapter9(ch); changeView(dest('bioNotes')); };
+      const p10 = (ch: P10) => () => { setPreparingFor('10th'); setQbSubject('physics'); setPhysicsChapter10(ch); changeView(dest('learn')); };
+      const c10 = (ch: C10) => () => { setPreparingFor('10th'); if (!notes) setQbSubject('chemistry'); setChemChapter10(ch); changeView(dest('chemNotes')); };
+      const b10 = (ch: B10) => () => { setPreparingFor('10th'); setQbSubject('biology'); setBioChapter10(ch); changeView(dest('bioNotes10')); };
       const classes: (NNode & { grade: '8th' | '9th' | '10th' | '12th' | 'canadian' })[] = [
         { grade: '8th', ...branch('c8', 'Class 8', [
           branch('c8>maths', 'Maths', [
@@ -85,9 +97,10 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
           ]),
           branch('c8>science', 'Science', [
             branch('c8>science>physics', 'Physics', [
-              leaf('li', 'Light', () => { setPreparingFor('8th'); setQbSubject('physics'); changeView('learn'); }),
+              leaf('li', 'Light', () => { setPreparingFor('8th'); setQbSubject('physics'); changeView(dest('learn')); }),
               leaf('fo', 'Exploring Forces', s8('forces')),
-              leaf('em', 'Electricity: Magnetic & Heating Effects', s8('emheat')),
+              // notes only so far: no solved questions, question bank or self assessment
+              ...(notes ? [leaf('em', 'Electricity: Magnetic & Heating Effects', s8('emheat'))] : []),
             ]),
             branch('c8>science>chemistry', 'Chemistry', [
               leaf('pm', 'Particulate Matter', s8('matter')),
@@ -133,13 +146,13 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
               leaf('re', 'Reproduction', b9('reproduction')),
             ]),
             branch('c9>science>general', 'General Science', [
-              leaf('fs', 'Foundations of Science', () => { setPreparingFor('9th'); setQbSubject('foundations'); changeView('foundationsNotes9'); }),
+              leaf('fs', 'Foundations of Science', () => { setPreparingFor('9th'); setQbSubject('foundations'); changeView(dest('foundationsNotes9')); }),
             ]),
           ]),
         ]) },
         { grade: '10th', ...branch('c10', 'Class 10', [
           branch('c10>maths', 'Maths', [
-            leaf('rn', 'Real Numbers', () => { setPreparingFor('10th'); setQbSubject('maths'); changeView('mathsNotes10'); }),
+            leaf('rn', 'Real Numbers', () => { setPreparingFor('10th'); setQbSubject('maths'); changeView(dest('mathsNotes10')); }),
           ]),
           branch('c10>science', 'Science', [
             branch('c10>science>physics', 'Physics', [
@@ -164,11 +177,11 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
             ]),
           ]),
         ]) },
-        { grade: 'canadian', ...leaf('cm', 'Canadian Maths', () => changeView('canadianNotes')) },
+        ...(notes ? [{ grade: 'canadian' as const, ...leaf('cm', 'Canadian Maths', () => changeView('canadianNotes')) }] : []),
       ];
-      // a student registered for the competitions track keeps a way in; nobody else sees it here
-      if (studentTrack === '12th') classes.push({ grade: '12th', ...leaf('cp', 'Competitions', () => { setPreparingFor('12th'); changeView('competitive'); }) });
-      const visible = classes.filter(c => (isClassExempt ? c.grade !== '12th' : c.grade === studentTrack));
+      // Competitions: in the notes menu only a student on the competitions track sees it; in the practice menus the teacher does too
+      if (studentTrack === '12th' || (!notes && isClassExempt)) classes.push({ grade: '12th', ...leaf('cp', 'Competitions', () => { setPreparingFor('12th'); changeView(notes ? 'competitive' : practiceView); }) });
+      const visible = classes.filter(c => (isClassExempt ? (c.grade !== '12th' || !notes) : c.grade === studentTrack));
       const locked = visible.length === 0;
       // a student with a single class goes straight to that class's subjects
       const roots: NNode[] = visible.length === 1 && visible[0].children ? visible[0].children : visible;
@@ -207,23 +220,23 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
             onClick={() => {
               if (locked) { changeView('classUnavailable'); return; }
               if (onlyLeaf) { onlyLeaf.onClick?.(); return; }
-              if (openMenu !== 'notes') screenW.current = window.innerWidth;
-              setOpenMenu(openMenu === 'notes' ? null : 'notes');
+              if (openMenu !== menuId) screenW.current = window.innerWidth;
+              setOpenMenu(openMenu === menuId ? null : menuId);
             }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-              (activeView === 'learn' || activeView === 'chemNotes' || activeView === 'chemNotes9' || activeView === 'bioNotes' || activeView === 'bioNotes10' || activeView === 'physicsNotes9' || activeView === 'foundationsNotes9' || activeView === 'mathsNotes8' || activeView === 'mathsNotes9' || activeView === 'mathsNotes10' || activeView === 'scienceNotes8' || activeView === 'canadianNotes' || activeView === 'competitive')
+              activeViews.includes(activeView)
                 ? 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 font-black'
                 : (isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50' : 'text-slate-400 hover:text-slate-200')
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Notes</span>
+            {icon}
+            <span>{title}</span>
             {!onlyLeaf && !locked && (
-              <ChevronDown className={`w-3 h-3 transition-transform ${openMenu === 'notes' ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`w-3 h-3 transition-transform ${openMenu === menuId ? 'rotate-180' : ''}`} />
             )}
           </button>
-          {openMenu === 'notes' && !onlyLeaf && !locked && (
-            <div id="notes-menu" ref={menuRef} className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl z-50 flex w-max overflow-x-auto animate-in fade-in slide-in-from-top-1 duration-150 ${
+          {openMenu === menuId && !onlyLeaf && !locked && (
+            <div id={`${menuId}-menu`} ref={menuRef} className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl z-50 flex w-max overflow-x-auto animate-in fade-in slide-in-from-top-1 duration-150 ${
               isLightMode ? 'bg-white border-slate-200' : 'bg-[#0c1324] border-slate-800'
             }`}>
               {columns.map((col, i) => (
