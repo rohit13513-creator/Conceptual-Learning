@@ -1,5 +1,5 @@
 // Checks the rules for the students' mock test answer sheets (mockAnswerSheets.ts). Run: npx tsx scripts/test-mock-answer-sheets.mts
-import { parseSheetPart, sheetPartName, sheetStatus, mockTestIsOver, sheetFolder, MAX_SHEET_PARTS } from "../mockAnswerSheets.ts";
+import { parseSheetPart, sheetPartName, sheetBaseName, sheetStatus, mockTestIsOver, sheetFolder, MAX_SHEET_PARTS } from "../mockAnswerSheets.ts";
 
 let failed = 0;
 const check = (name: string, ok: boolean) => { console.log((ok ? "ok   " : "FAIL ") + name); if (!ok) failed++; };
@@ -8,6 +8,13 @@ check("part names round trip", JSON.stringify(parseSheetPart(sheetPartName(2, 3)
 check("a part number past the total is refused", parseSheetPart("part-4-of-3.pdf") === null);
 check("more parts than allowed is refused", parseSheetPart(`part-1-of-${MAX_SHEET_PARTS + 1}.pdf`) === null);
 check("other names are refused", parseSheetPart("../../etc.pdf") === null && parseSheetPart("part-1-of-1.exe") === null);
+check("file name carries the test, subject and student", sheetBaseName({ number: 4, title: "Maths Mock Test" }, "Rohit Sharma") === "Mock-Test-4-Maths_Rohit-Sharma");
+check("a name with accents or symbols stays plain", sheetBaseName({ number: 1, title: "Biology MCQ Test" }, "Zoë O'Brien-Singh!") === "Mock-Test-1-Biology_Zoe-O-Brien-Singh");
+check("a name with no Latin letters gets a stand-in", sheetBaseName({ number: 3, title: "Chemistry Mock Test" }, "रोहित") === "Mock-Test-3-Chemistry_Student");
+const base = sheetBaseName({ number: 4, title: "Maths Mock Test" }, "Rohit Sharma");
+check("one part is simply the named PDF", sheetPartName(1, 1, base) === "Mock-Test-4-Maths_Rohit-Sharma.pdf" && JSON.stringify(parseSheetPart(sheetPartName(1, 1, base))) === JSON.stringify({ n: 1, m: 1 }));
+check("several parts keep the name and a part suffix", sheetPartName(2, 3, base) === base + "_part-2-of-3.pdf" && JSON.stringify(parseSheetPart(sheetPartName(2, 3, base))) === JSON.stringify({ n: 2, m: 3 }));
+check("a named file with a path in it is refused", parseSheetPart("../Mock-Test-4-Maths_X.pdf") === null && parseSheetPart("Mock-Test-4-Maths_X.exe") === null);
 check("folder is per test and per student reference", sheetFolder("x-maths-2", "abc") === "mock-answers/x-maths-2/abc");
 
 const f = (n: number, m: number, at: string, size = 1000) => ({ name: sheetPartName(n, m), created_at: at, metadata: { size } });

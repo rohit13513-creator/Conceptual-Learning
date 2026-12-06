@@ -18,7 +18,7 @@ import { VERIFY_SYSTEM, VERIFY_TOOL, buildClaimText, decideVerification } from "
 import { signMarksReviewToken, verifyMarksReviewToken } from "./marksReviewToken.js";
 import { COUNTRIES, statesOf, citiesOf } from "./places.js";
 import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
-import { MAX_SHEET_PART_BYTES, MAX_SHEET_PARTS, sheetFolder, sheetPartName, parseSheetPart, sheetStatus, mockTestIsOver } from "./mockAnswerSheets.js";
+import { MAX_SHEET_PART_BYTES, MAX_SHEET_PARTS, sheetFolder, sheetPartName, sheetBaseName, parseSheetPart, sheetStatus, mockTestIsOver } from "./mockAnswerSheets.js";
 import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
 import { publicName, toPublicThreads, busyPage, forumResponse, sitemapResponse, everyRow, PER_PAGE } from "./publicForum.js";
@@ -9149,7 +9149,7 @@ function buildApp(): express.Express {
     const auth = requireAuth(req, res);
     if (!auth) return;
     if (rateLimited(req, res, "mock-sheet", 60, 60 * 60_000, auth.email, false)) return;
-    const { data: me } = await supabase.from("users").select("student_class, role, status").eq("email", auth.email).maybeSingle();
+    const { data: me } = await supabase.from("users").select("student_class, role, status, name").eq("email", auth.email).maybeSingle();
     if (!me || me.role !== "student" || me.student_class !== MOCK_SERIES.classLabel) return res.status(403).json({ error: "Only Class X students upload answer sheets for the mock tests." });
     const test = MOCK_TESTS.find((t) => t.id === String(req.body.testId || ""));
     if (!test || test.classLabel !== MOCK_SERIES.classLabel) return res.status(404).json({ error: "Which test is this for?" });
@@ -9165,7 +9165,7 @@ function buildApp(): express.Express {
         const old = await listSheetFolder(folder);
         if (old.length) await sheetBucket().remove(old.map((f) => `${folder}/${f.name}`));
       }
-      const { error } = await sheetBucket().upload(`${folder}/${sheetPartName(n, m)}`, file.buffer, { contentType: "application/pdf", upsert: true });
+      const { error } = await sheetBucket().upload(`${folder}/${sheetPartName(n, m, sheetBaseName(test, String(me.name || "")))}`, file.buffer, { contentType: "application/pdf", upsert: true });
       if (error) throw new Error(error.message);
     } catch (e: any) {
       console.error("mock answer sheet save:", e?.message);
@@ -9203,12 +9203,14 @@ function buildApp(): express.Express {
       const emails = refs.map((r) => studentRefs.emailOf(r)).filter((e): e is string => !!e);
       const { data: people } = emails.length ? await supabase.from("users").select("email, name").in("email", emails) : { data: [] as any[] };
       const nameOf = new Map((people || []).map((p: any) => [String(p.email).toLowerCase(), String(p.name || "")]));
-      const uploaded: { ref: string; name: string; parts: number; complete: boolean; at: string | null; kb: number }[] = [];
+      const uploaded: { ref: string; name: string; file: string; parts: number; complete: boolean; at: string | null; kb: number }[] = [];
       for (const ref of refs) {
         const email = studentRefs.emailOf(ref);
-        const s = sheetStatus(await listSheetFolder(sheetFolder(test.id, ref)));
+        const files = await listSheetFolder(sheetFolder(test.id, ref));
+        const s = sheetStatus(files);
         if (!s.parts) continue;
-        uploaded.push({ ref, name: (email && nameOf.get(email.toLowerCase())) || "(student not found)", parts: s.parts, complete: s.uploaded, at: s.at, kb: Math.round(s.bytes / 1024) });
+        const first = files.map((f) => f.name).find((nm) => { const p = parseSheetPart(nm); return p && p.n === 1 && p.m === s.parts; }) || "";
+        uploaded.push({ ref, file: first, name: (email && nameOf.get(email.toLowerCase())) || "(student not found)", parts: s.parts, complete: s.uploaded, at: s.at, kb: Math.round(s.bytes / 1024) });
       }
       uploaded.sort((a, b) => a.name.localeCompare(b.name));
       const { data: cls } = await supabase.from("users").select("name").eq("student_class", MOCK_SERIES.classLabel).eq("role", "student").eq("status", "approved");

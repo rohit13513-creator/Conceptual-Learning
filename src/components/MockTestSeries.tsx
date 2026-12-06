@@ -225,10 +225,6 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
                 <p className={`text-xs font-semibold ${muted}`}>{upcoming ? 'This test will be held offline.' : 'The question paper will be added here soon.'}</p>
               )}
 
-              {!upcoming && (data.isAdmin
-                ? <AdminAnswerSheets testId={t.id} token={token} light={light} />
-                : <StudentAnswerSheet testId={t.id} token={token} light={light} status={sheets[t.id]} onDone={loadSheets} />)}
-
               {t.result ? (
                 <div className="space-y-3">
                   <button type="button" aria-expanded={!!openResults[t.id]} onClick={() => setOpenResults((o) => ({ ...o, [t.id]: !o[t.id] }))}
@@ -244,6 +240,11 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
                   <span>{upcoming ? 'The result will be displayed here after the test.' : 'Result will be displayed soon.'}</span>
                 </div>
               )}
+
+              {/* right under the result: the checked answer sheet comes back after the result */}
+              {!upcoming && (data.isAdmin
+                ? <AdminAnswerSheets testId={t.id} token={token} light={light} />
+                : <StudentAnswerSheet testId={t.id} token={token} light={light} status={sheets[t.id]} onDone={loadSheets} />)}
             </div>
           );
         })}

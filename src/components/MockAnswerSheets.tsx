@@ -47,8 +47,8 @@ export function StudentAnswerSheet({ testId, token, light, status, onDone }: { t
 
   return (
     <div className={`rounded-xl border p-3.5 space-y-3 ${light ? 'bg-white border-slate-200' : 'bg-slate-900/70 border-slate-800'}`}>
-      <div className="flex items-center gap-2"><UploadCloud className="w-4 h-4 text-cyan-400" /><p className={`text-sm font-black uppercase tracking-wider ${heading}`}>Your answer sheet</p></div>
-      <p className={`text-xs font-semibold ${muted}`}>Take a clear photo of every page of your written answers, or choose a PDF. Your photos are joined into one PDF for your teacher, who uses the sheets to plan revision classes for the chapters that need it.</p>
+      <div className="flex items-center gap-2"><UploadCloud className="w-4 h-4 text-cyan-400" /><p className={`text-sm font-black uppercase tracking-wider ${heading}`}>Upload your checked answer sheet</p></div>
+      <p className={`text-xs font-semibold ${muted}`}>When your answer sheet has been checked and returned, take a clear photo of every page, or choose a PDF. Photos and PDF both work. Everything is joined into one PDF, named with the test and your name, and kept for your teacher, who uses the checked sheets to see where each student makes mistakes and to plan revision classes.</p>
       {status?.uploaded && (
         <div className={`flex items-start gap-2 rounded-lg px-3 py-2.5 text-xs font-bold ${light ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25'}`}>
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-px" /><span>Uploaded on {when(status.at)}. To change it, choose your pages again and upload; the new sheet replaces this one.</span>
@@ -87,7 +87,7 @@ export function StudentAnswerSheet({ testId, token, light, status, onDone }: { t
   );
 }
 
-interface ListResponse { uploaded: { ref: string; name: string; parts: number; complete: boolean; at: string | null; kb: number }[]; missing: string[] }
+interface ListResponse { uploaded: { ref: string; name: string; file?: string; parts: number; complete: boolean; at: string | null; kb: number }[]; missing: string[] }
 
 export function AdminAnswerSheets({ testId, token, light }: { testId: string; token: string; light: boolean }) {
   const [open, setOpen] = useState(false);
@@ -135,7 +135,7 @@ export function AdminAnswerSheets({ testId, token, light }: { testId: string; to
                   <div key={u.ref} className={`flex flex-wrap items-center gap-2 rounded-lg px-3 py-2 ${light ? 'bg-slate-100' : 'bg-slate-800/70'}`}>
                     <div className="min-w-0 flex-1">
                       <p className={`text-sm font-black ${heading}`}>{u.name}</p>
-                      <p className={`text-[11px] font-semibold ${muted}`}>{when(u.at)} · {mb(u.kb * 1024)} MB{u.complete ? '' : ' · incomplete upload'}</p>
+                      <p className={`text-[11px] font-semibold ${muted}`}>{u.file ? u.file.replace(/_part-\d+-of-\d+\.pdf$/, '.pdf') + ' · ' : ''}{when(u.at)} · {mb(u.kb * 1024)} MB{u.complete ? '' : ' · incomplete upload'}</p>
                     </div>
                     {Array.from({ length: u.parts }, (_, i) => i + 1).map((p) => (
                       <button key={p} type="button" onClick={() => openPart(u.ref, p)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wide cursor-pointer bg-[#22d3ee] text-slate-950 hover:bg-cyan-300">
