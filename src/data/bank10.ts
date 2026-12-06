@@ -61,6 +61,12 @@ import { RN10_LONG } from './rn10_long';
 import { RN10_COMPETENCY } from './rn10_case';
 import { RN10_NCERT_SOLVED } from './rn10_ncert';
 import { RN10_SELF_ASSESSMENT } from './rn10_self';
+import { CHEM10_REACTIONS_MCQ_EXTRA } from './chem10_react_mcq';
+import { CHEM10_REACTIONS_VERY_SHORT_EXTRA, CHEM10_REACTIONS_SHORT_EXTRA } from './chem10_react_short';
+import { CHEM10_REACTIONS_LONG_EXTRA, CHEM10_REACTIONS_COMPETENCY_EXTRA } from './chem10_react_long';
+import { CHEM10_REACTIONS_SELF_EXTRA } from './chem10_react_self';
+import { LIGHT10_MCQ_EXTRA, LIGHT10_VERY_SHORT_EXTRA, LIGHT10_SELF_EXTRA } from './light10_extra';
+import { CC10_LONG_EXTRA, CC10_COMPETENCY_EXTRA } from './cc10_extra';
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, bioChapter10, chemChapter10, physicsChapter10 } = p;
@@ -137,12 +143,12 @@ export function getBank(p: BankParams): Bank {
   } else if (preparingFor === '10th' && qbSubject === 'chemistry') {
     return {
           ncert: CHEMISTRY10_NCERT_SOLVED,
-          mcqs: CHEMISTRY10_MCQS,
-          veryshort: CHEMISTRY10_VERY_SHORT,
-          short: CHEMISTRY10_SHORT,
-          long: CHEMISTRY10_LONG,
+          mcqs: [...CHEMISTRY10_MCQS, ...CHEM10_REACTIONS_MCQ_EXTRA],
+          veryshort: [...CHEMISTRY10_VERY_SHORT, ...CHEM10_REACTIONS_VERY_SHORT_EXTRA],
+          short: [...CHEMISTRY10_SHORT, ...CHEM10_REACTIONS_SHORT_EXTRA],
+          long: [...CHEMISTRY10_LONG, ...CHEM10_REACTIONS_LONG_EXTRA],
           assertion: CHEMISTRY10_ASSERTION_REASON,
-          competency: CHEMISTRY10_COMPETENCY,
+          competency: [...CHEMISTRY10_COMPETENCY, ...CHEM10_REACTIONS_COMPETENCY_EXTRA],
     };
   } else if (preparingFor === '10th' && qbSubject === 'biology' && bioChapter10 === 'heredity') {
     return {
@@ -170,9 +176,9 @@ export function getBank(p: BankParams): Bank {
           mcqs: CC10_MCQS,
           veryshort: CC10_VERY_SHORT,
           short: CC10_SHORT,
-          long: CC10_LONG,
+          long: [...CC10_LONG, ...CC10_LONG_EXTRA],
           assertion: CONTROL10_ASSERTION_REASON,
-          competency: CC10_COMPETENCY,
+          competency: [...CC10_COMPETENCY, ...CC10_COMPETENCY_EXTRA],
     };
   } else if (preparingFor === '10th' && qbSubject === 'biology') {
     return {
@@ -187,8 +193,8 @@ export function getBank(p: BankParams): Bank {
   } else {
     return {
           ncert: CLASSX_NCERT_SOLVED,
-          mcqs: CLASSX_MCQS,
-          veryshort: CLASSX_VERY_SHORT,
+          mcqs: [...CLASSX_MCQS, ...LIGHT10_MCQ_EXTRA],
+          veryshort: [...CLASSX_VERY_SHORT, ...LIGHT10_VERY_SHORT_EXTRA],
           short: CLASSX_SHORT,
           long: CLASSX_LONG,
           assertion: CLASSX_ASSERTION_REASON,
@@ -202,5 +208,5 @@ export function getSelf(p: BankParams): any[] {
   if (qbSubject === 'maths') return RN10_SELF_ASSESSMENT;
   if (qbSubject === 'physics' && physicsChapter10 === 'magnetic') return MAG10_SELF_ASSESSMENT;
   if (qbSubject === 'physics' && physicsChapter10 === 'electricity') return ELEC10_SELF_ASSESSMENT;
-  return (qbSubject === 'chemistry' ? (chemChapter10 === 'carbon' ? CARBON10_SELF_ASSESSMENT : chemChapter10 === 'acids' ? ACID10_SELF_ASSESSMENT : chemChapter10 === 'metals' ? MNM10_SELF_ASSESSMENT : CHEMISTRY10_SELF_ASSESSMENT) : qbSubject === 'biology' ? (bioChapter10 === 'environment' ? ENV10_SELF_ASSESSMENT : bioChapter10 === 'heredity' ? HEREDITY10_SELF_ASSESSMENT : bioChapter10 === 'reproduction' ? REPRO10_SELF_ASSESSMENT : bioChapter10 === 'control-coordination' ? CC10_SELF_ASSESSMENT : BIOLOGY10_SELF_ASSESSMENT) : CLASSX_SELF_ASSESSMENT);
+  return (qbSubject === 'chemistry' ? (chemChapter10 === 'carbon' ? CARBON10_SELF_ASSESSMENT : chemChapter10 === 'acids' ? ACID10_SELF_ASSESSMENT : chemChapter10 === 'metals' ? MNM10_SELF_ASSESSMENT : [...CHEMISTRY10_SELF_ASSESSMENT, ...CHEM10_REACTIONS_SELF_EXTRA]) : qbSubject === 'biology' ? (bioChapter10 === 'environment' ? ENV10_SELF_ASSESSMENT : bioChapter10 === 'heredity' ? HEREDITY10_SELF_ASSESSMENT : bioChapter10 === 'reproduction' ? REPRO10_SELF_ASSESSMENT : bioChapter10 === 'control-coordination' ? CC10_SELF_ASSESSMENT : BIOLOGY10_SELF_ASSESSMENT) : [...CLASSX_SELF_ASSESSMENT, ...LIGHT10_SELF_EXTRA]);
 }
