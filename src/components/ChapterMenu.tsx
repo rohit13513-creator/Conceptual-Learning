@@ -99,8 +99,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             branch('c8>science>physics', 'Physics', [
               leaf('li', 'Light', () => { setPreparingFor('8th'); setQbSubject('physics'); changeView(dest('learn')); }),
               leaf('fo', 'Exploring Forces', s8('forces')),
-              // notes only so far: no solved questions, question bank or self assessment
-              ...(notes ? [leaf('em', 'Electricity: Magnetic & Heating Effects', s8('emheat'))] : []),
+              leaf('em', 'Electricity: Magnetic & Heating Effects', s8('emheat')),
             ]),
             branch('c8>science>chemistry', 'Chemistry', [
               leaf('pm', 'Particulate Matter', s8('matter')),

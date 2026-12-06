@@ -73,6 +73,11 @@ import { HARM8_LONG } from './harm8_long';
 import { HARM8_COMPETENCY } from './harm8_case';
 import { HARM8_NCERT_SOLVED } from './harm8_ncert';
 import { HARM8_SELF_ASSESSMENT } from './harm8_self';
+import { EM8_MCQS } from './em8_mcq';
+import { EM8_VERY_SHORT, EM8_SHORT, EM8_LONG } from './em8_short';
+import { EM8_COMPETENCY, EM8_ASSERTIONS } from './em8_case';
+import { EM8_NCERT_SOLVED } from './em8_ncert';
+import { EM8_SELF_ASSESSMENT } from './em8_self';
 import { SCIENCE8EC_SOLVED_QUESTIONS, SCIENCE8EC_MCQS, SCIENCE8EC_VERY_SHORT, SCIENCE8EC_SHORT, SCIENCE8EC_LONG, SCIENCE8EC_COMPETENCY, SCIENCE8EC_SELF_ASSESSMENT } from './science8ElementsCompounds';
 
 export function getBank(p: BankParams): Bank {
@@ -166,6 +171,16 @@ export function getBank(p: BankParams): Bank {
           long: FO8_LONG,
           assertion: FO8_ASSERTIONS,
           competency: FO8_COMPETENCY,
+    };
+  } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'emheat') {
+    return {
+          ncert: EM8_NCERT_SOLVED,
+          mcqs: EM8_MCQS,
+          veryshort: EM8_VERY_SHORT,
+          short: EM8_SHORT,
+          long: EM8_LONG,
+          assertion: EM8_ASSERTIONS,
+          competency: EM8_COMPETENCY,
     };
   } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'solutions') {
     return {
@@ -261,6 +276,7 @@ export function getSelf(p: BankParams): any[] {
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'square-and-cube') return MATHS8SC_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths') return MATHS8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'forces') return FO8_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'emheat') return EM8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'solutions') return SOL8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'harmony') return HARM8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'invisible-living-world') return SCIENCE8IW_SELF_ASSESSMENT;
