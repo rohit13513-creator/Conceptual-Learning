@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { BookOpen, ChevronDown } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight } from 'lucide-react';
 
 // The top "Notes" menu: Class > Maths / Science > (Physics / Chemistry / Biology / Environmental Science) > chapter.
 // Registered students only ever see their own class; the teacher sees the four sections. Choosing a chapter sets the class,
@@ -45,13 +45,18 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
   const [notesPath, setNotesPath] = useState('');
   // on a phone the menu can start far to the right, so slide it back until it fits on the screen
   const menuRef = useRef<HTMLDivElement | null>(null);
+  // the screen width read while the menu is closed (an open menu that spills over makes a phone report a wider page)
+  const screenW = useRef(0);
   useLayoutEffect(() => {
     const el = menuRef.current;
     if (!el) return;
-    el.style.transform = '';
-    const r = el.getBoundingClientRect();
-    const over = r.right - (window.innerWidth - 8);
-    if (over > 0) el.style.transform = `translateX(-${Math.min(over, Math.max(0, r.left - 8))}px)`;
+    const vw = screenW.current || window.innerWidth;
+    el.style.maxWidth = `${vw - 16}px`;
+    el.scrollLeft = el.scrollWidth;
+    // measured from the button's own box, not from the menu, so an earlier slide cannot throw the sum off
+    const left = el.parentElement!.getBoundingClientRect().left;
+    const over = left + el.offsetWidth - (vw - 8);
+    el.style.transform = over > 0 ? `translateX(-${Math.min(over, Math.max(0, left - 8))}px)` : '';
   }, [openMenu, notesPath]);
     type NNode = { key: string; label: string; children?: NNode[]; onClick?: () => void };
       const leaf = (key: string, label: string, onClick: () => void): NNode => ({ key, label, onClick });
@@ -171,26 +176,29 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
       const open = notesPath;
       const isOpen = (key: string) => open === key || open.startsWith(key + '>');
       const parentOf = (key: string) => key.includes('>') ? key.slice(0, key.lastIndexOf('>')) : '';
-      const row = (n: NNode, depth: number): React.ReactNode => {
-        const pad = { paddingLeft: 16 + depth * 14 };
+      // columns side by side: the first lists the roots, and each open branch opens its children in the next column to the right
+      const columns: NNode[][] = [roots];
+      for (;;) {
+        const openNode = columns[columns.length - 1].find(n => n.children && isOpen(n.key));
+        if (!openNode) break;
+        columns.push(openNode.children!);
+      }
+      const item = (n: NNode) => {
         if (!n.children) {
           return (
-            <button key={n.key + depth} style={pad} onClick={() => { n.onClick?.(); setOpenMenu(null); }}
-              className={`w-full text-left pr-4 py-2 text-xs font-semibold transition-colors ${isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-400 hover:text-white hover:bg-slate-800/80'}`}>
+            <button key={n.key} onClick={() => { n.onClick?.(); setOpenMenu(null); }}
+              className={`text-left px-4 py-2 text-xs font-semibold transition-colors ${isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-400 hover:text-white hover:bg-slate-800/80'}`}>
               {n.label}
             </button>
           );
         }
         const expanded = isOpen(n.key);
         return (
-          <div key={n.key}>
-            <button style={pad} onClick={() => setNotesPath(expanded ? parentOf(n.key) : n.key)}
-              className={`w-full flex items-center justify-between gap-3 text-left pr-3 py-2.5 text-xs font-bold transition-colors ${expanded ? (isLightMode ? 'text-cyan-800 bg-cyan-50' : 'text-[#22d3ee] bg-slate-800/40') : (isLightMode ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-300 hover:text-white hover:bg-slate-800/80')}`}>
-              <span>{n.label}</span>
-              <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${expanded ? 'rotate-180' : ''}`} />
-            </button>
-            {expanded && <div>{n.children.map(c => row(c, depth + 1))}</div>}
-          </div>
+          <button key={n.key} onClick={() => setNotesPath(expanded ? parentOf(n.key) : n.key)}
+            className={`flex items-center justify-between gap-3 text-left pl-4 pr-3 py-2.5 text-xs font-bold transition-colors ${expanded ? (isLightMode ? 'text-cyan-800 bg-cyan-50' : 'text-[#22d3ee] bg-slate-800/40') : (isLightMode ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-300 hover:text-white hover:bg-slate-800/80')}`}>
+            <span>{n.label}</span>
+            <ChevronRight className="w-3 h-3 shrink-0" />
+          </button>
         );
       };
       return (
@@ -199,6 +207,7 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
             onClick={() => {
               if (locked) { changeView('classUnavailable'); return; }
               if (onlyLeaf) { onlyLeaf.onClick?.(); return; }
+              if (openMenu !== 'notes') screenW.current = window.innerWidth;
               setOpenMenu(openMenu === 'notes' ? null : 'notes');
             }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
@@ -214,10 +223,14 @@ export default function NotesMenu({ actions, isLightMode, activeView, isClassExe
             )}
           </button>
           {openMenu === 'notes' && !onlyLeaf && !locked && (
-            <div id="notes-menu" ref={menuRef} className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl py-1 z-50 min-w-[230px] max-w-[85vw] max-h-[75vh] overflow-y-auto animate-in fade-in slide-in-from-top-1 duration-150 ${
+            <div id="notes-menu" ref={menuRef} className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl z-50 flex w-max overflow-x-auto animate-in fade-in slide-in-from-top-1 duration-150 ${
               isLightMode ? 'bg-white border-slate-200' : 'bg-[#0c1324] border-slate-800'
             }`}>
-              {roots.map(n => row(n, 0))}
+              {columns.map((col, i) => (
+                <div key={i} className={`shrink-0 min-w-[190px] max-h-[75vh] overflow-y-auto py-1 flex flex-col ${i > 0 ? (isLightMode ? 'border-l border-slate-200' : 'border-l border-slate-800') : ''}`}>
+                  {col.map(item)}
+                </div>
+              ))}
             </div>
           )}
         </div>
