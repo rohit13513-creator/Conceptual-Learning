@@ -18,6 +18,7 @@ import { VERIFY_SYSTEM, VERIFY_TOOL, buildClaimText, decideVerification } from "
 import { signMarksReviewToken, verifyMarksReviewToken } from "./marksReviewToken.js";
 import { COUNTRIES, statesOf, citiesOf } from "./places.js";
 import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
+import { MAX_SHEET_PART_BYTES, MAX_SHEET_PARTS, sheetFolder, sheetPartName, parseSheetPart, sheetStatus, mockTestIsOver } from "./mockAnswerSheets.js";
 import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
 import { publicName, toPublicThreads, busyPage, forumResponse, sitemapResponse, everyRow, PER_PAGE } from "./publicForum.js";
@@ -9080,6 +9081,7 @@ function buildApp(): express.Express {
     return res.json({
       series: { title: MOCK_SERIES.title, summary: MOCK_SERIES.summary, totalTests: MOCK_SERIES.totalTests },
       canDownload: isAdmin || row.student_type !== "online",
+      isAdmin,
       tests: MOCK_TESTS.filter((t) => t.classLabel === MOCK_SERIES.classLabel).map((t) => ({
         id: t.id, number: t.number, title: t.title, subject: t.subject, date: t.date, startTime: t.startTime ?? null, durationMinutes: t.durationMinutes ?? null,
         maxMarks: t.maxMarks ?? null, note: t.note || null, hasPaper: !!t.paperFile, hasKey: !!t.keyFile, hasSolutions: !!t.solutionsFile, award: t.award || null,
@@ -9125,6 +9127,121 @@ function buildApp(): express.Express {
     const reply = await postMarks(marksStore, req.body);
     if (reply.body?.published) mockResultsCache = null;
     return res.status(reply.status).json(reply.body);
+  });
+
+  // ── STUDENTS' ANSWER SHEETS FOR THE MOCK TESTS (see mockAnswerSheets.ts) ──
+  // The student's browser makes the PDF; the server only checks it is a PDF and stores it in the private homework bucket. No
+  // outside service is called, so nothing here costs anything per sheet.
+  const answerSheetUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_SHEET_PART_BYTES, files: 1 } });
+  const sheetBucket = () => supabase.storage.from(HOMEWORK_BUCKET);
+  async function listSheetFolder(folder: string) {
+    const { data, error } = await sheetBucket().list(folder, { limit: 100 });
+    if (error) throw new Error(error.message);
+    return data || [];
+  }
+
+  app.post("/api/mock-answer-sheet", (req, res, next) => {
+    answerSheetUpload.single("file")(req, res, (err: any) => {
+      if (err) return res.status(400).json({ error: err.code === "LIMIT_FILE_SIZE" ? "That part is too large. Please try again with fewer pages at a time." : "Could not read the uploaded file. Please try again." });
+      next();
+    });
+  }, async (req, res) => {
+    const auth = requireAuth(req, res);
+    if (!auth) return;
+    if (rateLimited(req, res, "mock-sheet", 60, 60 * 60_000, auth.email, false)) return;
+    const { data: me } = await supabase.from("users").select("student_class, role, status").eq("email", auth.email).maybeSingle();
+    if (!me || me.role !== "student" || me.student_class !== MOCK_SERIES.classLabel) return res.status(403).json({ error: "Only Class X students upload answer sheets for the mock tests." });
+    const test = MOCK_TESTS.find((t) => t.id === String(req.body.testId || ""));
+    if (!test || test.classLabel !== MOCK_SERIES.classLabel) return res.status(404).json({ error: "Which test is this for?" });
+    if (!mockTestIsOver(test)) return res.status(400).json({ error: "You can upload your answer sheet once the test is over." });
+    const n = Number(req.body.part), m = Number(req.body.parts);
+    if (!Number.isInteger(n) || !Number.isInteger(m) || n < 1 || m < n || m > MAX_SHEET_PARTS) return res.status(400).json({ error: "Your answer sheet is too long to upload in one go. Please upload it in two turns." });
+    const file = (req as any).file as { buffer: Buffer } | undefined;
+    if (!file || file.buffer.subarray(0, 5).toString() !== "%PDF-") return res.status(400).json({ error: "That file could not be read as a PDF. Please choose your photos again." });
+    const folder = sheetFolder(test.id, studentRefs.refOf(auth.email));
+    try {
+      if (n === 1) {
+        // a new upload replaces the earlier one
+        const old = await listSheetFolder(folder);
+        if (old.length) await sheetBucket().remove(old.map((f) => `${folder}/${f.name}`));
+      }
+      const { error } = await sheetBucket().upload(`${folder}/${sheetPartName(n, m)}`, file.buffer, { contentType: "application/pdf", upsert: true });
+      if (error) throw new Error(error.message);
+    } catch (e: any) {
+      console.error("mock answer sheet save:", e?.message);
+      return res.status(500).json({ error: "Could not save your answer sheet. Please try again." });
+    }
+    return res.json({ success: true });
+  });
+
+  // What the student has uploaded so far, for every test that is over.
+  app.get("/api/mock-answer-sheet/mine", async (req, res) => {
+    const auth = requireAuth(req, res);
+    if (!auth) return;
+    res.setHeader("Cache-Control", "no-store");
+    const sheets: Record<string, { uploaded: boolean; partial: boolean; parts: number; at: string | null }> = {};
+    try {
+      for (const t of MOCK_TESTS.filter((x) => x.classLabel === MOCK_SERIES.classLabel && mockTestIsOver(x))) {
+        const s = sheetStatus(await listSheetFolder(sheetFolder(t.id, studentRefs.refOf(auth.email))));
+        sheets[t.id] = { uploaded: s.uploaded, partial: s.partial, parts: s.parts, at: s.at };
+      }
+    } catch (e: any) {
+      console.error("mock answer sheet status:", e?.message);
+      return res.status(500).json({ error: "Could not check your uploads just now." });
+    }
+    return res.json({ sheets });
+  });
+
+  // The teacher: who has uploaded for a test, and who has not.
+  app.get("/api/admin/mock-answer-sheets", async (req, res) => {
+    if (!checkAdminAuth(req, res)) return;
+    res.setHeader("Cache-Control", "no-store");
+    const test = MOCK_TESTS.find((t) => t.id === String(req.query.testId || ""));
+    if (!test) return res.status(404).json({ error: "Unknown test." });
+    try {
+      const refs = (await listSheetFolder(`mock-answers/${test.id}`)).map((f) => f.name).filter((n) => /^[A-Za-z0-9_-]+$/.test(n));
+      const emails = refs.map((r) => studentRefs.emailOf(r)).filter((e): e is string => !!e);
+      const { data: people } = emails.length ? await supabase.from("users").select("email, name").in("email", emails) : { data: [] as any[] };
+      const nameOf = new Map((people || []).map((p: any) => [String(p.email).toLowerCase(), String(p.name || "")]));
+      const uploaded: { ref: string; name: string; parts: number; complete: boolean; at: string | null; kb: number }[] = [];
+      for (const ref of refs) {
+        const email = studentRefs.emailOf(ref);
+        const s = sheetStatus(await listSheetFolder(sheetFolder(test.id, ref)));
+        if (!s.parts) continue;
+        uploaded.push({ ref, name: (email && nameOf.get(email.toLowerCase())) || "(student not found)", parts: s.parts, complete: s.uploaded, at: s.at, kb: Math.round(s.bytes / 1024) });
+      }
+      uploaded.sort((a, b) => a.name.localeCompare(b.name));
+      const { data: cls } = await supabase.from("users").select("name").eq("student_class", MOCK_SERIES.classLabel).eq("role", "student").eq("status", "approved");
+      const done = new Set(uploaded.filter((u) => u.complete).map((u) => u.name.toLowerCase().trim()));
+      const missing = (cls || []).map((u: any) => String(u.name || "").trim()).filter((n: string) => n && !done.has(n.toLowerCase())).sort((a: string, b: string) => a.localeCompare(b));
+      return res.json({ uploaded, missing });
+    } catch (e: any) {
+      console.error("mock answer sheets list:", e?.message);
+      return res.status(500).json({ error: "Could not list the answer sheets just now." });
+    }
+  });
+
+  // A short-lived link to one part of one student's sheet (the teacher presses Open; the link works for 10 minutes).
+  app.get("/api/admin/mock-answer-sheet-url", async (req, res) => {
+    if (!checkAdminAuth(req, res)) return;
+    res.setHeader("Cache-Control", "no-store");
+    const test = MOCK_TESTS.find((t) => t.id === String(req.query.testId || ""));
+    const ref = String(req.query.ref || "");
+    const part = Number(req.query.part);
+    if (!test || !/^[A-Za-z0-9_-]+$/.test(ref) || !Number.isInteger(part)) return res.status(400).json({ error: "Which sheet?" });
+    try {
+      const folder = sheetFolder(test.id, ref);
+      const files = await listSheetFolder(folder);
+      const m = sheetStatus(files).parts;
+      const name = files.map((f) => f.name).find((nm) => { const p = parseSheetPart(nm); return p && p.n === part && p.m === m; });
+      if (!name) return res.status(404).json({ error: "That part was not found." });
+      const { data: signed, error } = await sheetBucket().createSignedUrl(`${folder}/${name}`, 600);
+      if (error || !signed?.signedUrl) throw new Error(error?.message || "no link");
+      return res.json({ url: signed.signedUrl });
+    } catch (e: any) {
+      console.error("mock answer sheet link:", e?.message);
+      return res.status(500).json({ error: "Could not open this sheet just now." });
+    }
   });
 
   // ── COMPLAINTS, FEEDBACK & TESTIMONIALS ──

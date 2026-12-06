@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { StudentAnswerSheet, AdminAnswerSheets, type SheetStatus } from './MockAnswerSheets';
 import { ClipboardCheck, Award, BookOpenCheck, ChevronDown, Download, Eye, Clock, CalendarDays, Hourglass, FileText, KeyRound, Trophy, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 // The Class X Mock Test Series on the home page: each test with its question paper and answer key, and the result
@@ -29,7 +30,7 @@ interface MockTestInfo {
 const num = (n: number) => (Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100));
 const hasCounts = (r: MockResultInfo) => !!r.all?.some((x) => x.correct !== undefined);
 const joinNames = (names: string[]) => (names.length <= 1 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]);
-interface MockTestsResponse { series: { title: string; summary: string; totalTests: number } | null; tests: MockTestInfo[]; canDownload: boolean }
+interface MockTestsResponse { series: { title: string; summary: string; totalTests: number } | null; tests: MockTestInfo[]; canDownload: boolean; isAdmin?: boolean }
 
 const todayIST = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 const prettyDuration = (m: number) => (m >= 60 && m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m > 60 ? `${Math.floor(m / 60)} hour${m < 120 ? '' : 's'} ${m % 60} minutes` : `${m} minutes`);
@@ -43,12 +44,19 @@ const isUpcoming = (t: MockTestInfo, today: string) => (t.startTime
 export function MockTestSeries({ token, isLightMode }: { token: string; isLightMode: boolean }) {
   const [data, setData] = useState<MockTestsResponse | null>(null);
   const [openResults, setOpenResults] = useState<Record<string, boolean>>({}); // which tests have their result dropdown open
+  const [sheets, setSheets] = useState<Record<string, SheetStatus>>({}); // the student's own uploaded answer sheets, by test
+  const loadSheets = () => {
+    fetch('/api/mock-answer-sheet/mine', { headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.sheets) setSheets(d.sheets); })
+      .catch(() => { /* the upload box simply shows no earlier upload */ });
+  };
 
   useEffect(() => {
     let cancelled = false;
     fetch('/api/mock-tests', { headers: { Authorization: `Bearer ${token}` } })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (!cancelled && d) setData(d); })
+      .then((d) => { if (!cancelled && d) { setData(d); if (d.series && !d.isAdmin) loadSheets(); } })
       .catch(() => { /* the section simply stays hidden */ });
     return () => { cancelled = true; };
   }, [token]);
@@ -216,6 +224,10 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
               ) : (
                 <p className={`text-xs font-semibold ${muted}`}>{upcoming ? 'This test will be held offline.' : 'The question paper will be added here soon.'}</p>
               )}
+
+              {!upcoming && (data.isAdmin
+                ? <AdminAnswerSheets testId={t.id} token={token} light={light} />
+                : <StudentAnswerSheet testId={t.id} token={token} light={light} status={sheets[t.id]} onDone={loadSheets} />)}
 
               {t.result ? (
                 <div className="space-y-3">
