@@ -31,6 +31,13 @@ import { TD8_LONG } from './td8_long';
 import { TD8_COMPETENCY } from './td8_case';
 import { TD8_NCERT_SOLVED } from './td8_ncert';
 import { TD8_SELF_ASSESSMENT } from './td8_self';
+import { PP8_MCQS } from './pp8_mcq';
+import { PP8_ASSERTIONS } from './pp8_ar';
+import { PP8_VERY_SHORT, PP8_SHORT } from './pp8_short';
+import { PP8_LONG } from './pp8_long';
+import { PP8_COMPETENCY } from './pp8_case';
+import { PP8_NCERT_SOLVED } from './pp8_ncert';
+import { PP8_SELF_ASSESSMENT } from './pp8_self';
 import { BP8_MCQS } from './bp8_mcq';
 import { BP8_ASSERTIONS } from './bp8_ar';
 import { BP8_VERY_SHORT, BP8_SHORT } from './bp8_short';
@@ -70,7 +77,17 @@ import { SCIENCE8EC_SOLVED_QUESTIONS, SCIENCE8EC_MCQS, SCIENCE8EC_VERY_SHORT, SC
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
-  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'tales') {
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'powerplay') {
+      return {
+          ncert: PP8_NCERT_SOLVED,
+          mcqs: PP8_MCQS,
+          veryshort: PP8_VERY_SHORT,
+          short: PP8_SHORT,
+          long: PP8_LONG,
+          assertion: PP8_ASSERTIONS,
+          competency: PP8_COMPETENCY,
+      };
+  } else if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'tales') {
     return {
           ncert: TD8_NCERT_SOLVED,
           mcqs: TD8_MCQS,
@@ -235,6 +252,7 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'powerplay') return PP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'tales') return TD8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'themes') return GT8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'area') return AREA8_SELF_ASSESSMENT;

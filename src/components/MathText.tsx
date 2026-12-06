@@ -4,7 +4,11 @@ import { splitFractions, type Seg } from "../utils/fractions";
 // Draws study text with every division as a stacked fraction (see utils/fractions.ts).
 // `fmt` formats the ordinary pieces (powers, subscripts), for screens that have their own formatting.
 type Fmt = (piece: string, key: string) => React.ReactNode;
-const plain: Fmt = (piece) => piece;
+// a power written as ^{..} is raised (the Class VIII chapter "Power Play" has letters and sums as exponents)
+export const powers: Fmt = (piece, key) => (piece.includes("^{")
+  ? piece.split(/\^\{([^{}]*)\}/).map((s, i) => (i % 2 ? <sup key={key + "p" + i}>{s}</sup> : s))
+  : piece);
+const plain: Fmt = powers;
 
 // punctuation and brackets that must not be left alone at the start or end of a line
 const AFTER = /^[.,;:!?)\]%°]+/;
