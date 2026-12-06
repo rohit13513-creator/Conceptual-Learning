@@ -3534,10 +3534,12 @@ export function LearnOptics({ onLoadSimulator, preparingFor = '10th', onComplete
   // dynamically-generated print-to-PDF flow used by the other grades, so this just triggers a
   // direct file download rather than opening the "compile notes" modal.
   const handleDownloadNotes = () => {
-    if (preparingFor === '10th') {
+    // Class 8 Light: his own finished PDF, handed out unchanged
+    if (preparingFor === '10th' || preparingFor === '8th') {
+      const file = preparingFor === '8th' ? 'Class-8-Science-Light-Mirrors-and-Lenses-Notes.pdf' : 'Class-10-Optics-Notes.pdf';
       const link = document.createElement('a');
-      link.href = '/download/downloads/Class-10-Optics-Notes.pdf';
-      link.download = 'Class-10-Optics-Notes.pdf';
+      link.href = '/download/downloads/' + file;
+      link.download = file;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -3992,7 +3994,7 @@ export function LearnOptics({ onLoadSimulator, preparingFor = '10th', onComplete
             }`}
           >
             <Printer className="w-3.5 h-3.5" />
-            Download {preparingFor === '8th' || preparingFor === '9th' ? 'Class VIII' : preparingFor === '10th' ? 'Class X' : 'Class XII'} Notes (Handwritten & PDF)
+            {preparingFor === '8th' ? 'Download Notes' : <>Download {preparingFor === '9th' ? 'Class VIII' : preparingFor === '10th' ? 'Class X' : 'Class XII'} Notes (Handwritten & PDF)</>}
           </button></PdfOnly>
         </div>
         
