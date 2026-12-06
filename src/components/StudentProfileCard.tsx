@@ -4,19 +4,20 @@ import { ProfileCardBody, PublicProfile } from './ProfileCardBody';
 
 // Pop-up profile of another student, opened by tapping a name in the leaderboards or the Learners Adda forum.
 // Shows only what that student has chosen to share.
-export default function StudentProfileCard({ email, token, isLightMode, onClose }: { email: string; token: string; isLightMode: boolean; onClose: () => void }) {
+export default function StudentProfileCard({ who, token, isLightMode, onClose }: { who: string; token: string; isLightMode: boolean; onClose: () => void }) {
   const [profile, setProfile] = useState<PublicProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     setProfile(null); setError(null);
-    fetch(`/api/profile/view?email=${encodeURIComponent(email)}`, { headers: { Authorization: `Bearer ${token}` } })
+    // A reference (what students receive) or, on the teacher's screens, an e-mail address.
+    fetch(`/api/profile/view?${who.includes('@') ? 'email' : 'ref'}=${encodeURIComponent(who)}`, { headers: { Authorization: `Bearer ${token}` } })
       .then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'This profile is not available.'); return d.profile as PublicProfile; })
       .then((p) => { if (!cancelled) setProfile(p); })
       .catch((e) => { if (!cancelled) setError(e.message); });
     return () => { cancelled = true; };
-  }, [email, token]);
+  }, [who, token]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };

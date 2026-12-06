@@ -1350,9 +1350,9 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   };
 
   // Tapping a student's name (leaderboards, forum) asks for their profile card; this shows it.
-  const [profileCardEmail, setProfileCardEmail] = useState<string | null>(null);
+  const [profileCardWho, setProfileCardWho] = useState<string | null>(null);
   useEffect(() => {
-    const open = (e: Event) => setProfileCardEmail((e as CustomEvent).detail?.email || null);
+    const open = (e: Event) => setProfileCardWho((e as CustomEvent).detail?.who || null);
     window.addEventListener('open-student-profile', open);
     return () => window.removeEventListener('open-student-profile', open);
   }, []);
@@ -8864,8 +8864,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
         </div>
       )}
 
-      {profileCardEmail && user && (
-        <StudentProfileCard email={profileCardEmail} token={user.token} isLightMode={isLightMode} onClose={() => setProfileCardEmail(null)} />
+      {profileCardWho && user && (
+        <StudentProfileCard who={profileCardWho} token={user.token} isLightMode={isLightMode} onClose={() => setProfileCardWho(null)} />
       )}
 
       {activeView === 'forum' && (() => {
@@ -8893,7 +8893,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                         )}
                       </div>
                       <p className={`text-[10px] font-mono mt-1 flex items-center gap-1.5 ${isLightMode ? 'text-slate-500' : 'text-slate-500'}`}>
-                        <ProfileLink email={forumThreadDetail.authorEmail} name={forumThreadDetail.authorName} /> • {formatDateTimeIST(forumThreadDetail.createdAt)}
+                        <ProfileLink who={forumThreadDetail.authorRef} name={forumThreadDetail.authorName} /> • {formatDateTimeIST(forumThreadDetail.createdAt)}
                         {forumThreadDetail.status === 'pending' && (
                           <span className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-wider">Pending Approval</span>
                         )}
@@ -8911,7 +8911,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                       {forumReplies.map((r) => (
                         <div key={r.id} className={`border rounded-xl p-4 ${isLightMode ? 'bg-white border-slate-200' : 'bg-slate-900/60 border-slate-800'}`}>
                           <div className="flex items-start justify-between gap-2">
-                            <p className={`text-xs font-bold ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}><ProfileLink email={r.authorEmail} name={r.authorName} /></p>
+                            <p className={`text-xs font-bold ${isLightMode ? 'text-slate-900' : 'text-slate-100'}`}><ProfileLink who={r.authorRef} name={r.authorName} /></p>
                             {isAdmin && (
                               <button onClick={() => handleDeleteForumReply(r.id)} className="p-0.5 rounded hover:bg-red-500/10 text-slate-500 hover:text-red-400 cursor-pointer shrink-0" title="Delete reply">
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -9066,7 +9066,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                             )}
                           </div>
                           <p className={`text-[10px] font-mono mt-1 flex items-center gap-1.5 flex-wrap ${isLightMode ? 'text-slate-500' : 'text-slate-500'}`}>
-                            <ProfileLink email={t.authorEmail} name={t.authorName} /> • {formatDateIST(t.createdAt)} • {t.replyCount} {t.replyCount === 1 ? 'reply' : 'replies'}
+                            <ProfileLink who={t.authorRef} name={t.authorName} /> • {formatDateIST(t.createdAt)} • {t.replyCount} {t.replyCount === 1 ? 'reply' : 'replies'}
                             {t.status === 'pending' && (
                               <span className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-wider">Pending Approval</span>
                             )}

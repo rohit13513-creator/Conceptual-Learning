@@ -5,7 +5,10 @@ import { Avatar, RankBadge, type LeaderboardRow as AvatarRow } from './RevisionL
 import { LeaderboardModal } from './LeaderboardModal';
 
 export interface HomeworkLeaderboardRow {
-  email: string;
+  // Students are sent `ref` (a reference that is not their e-mail address) and `isMe`; the teacher's screens get `email`.
+  email?: string;
+  ref?: string;
+  isMe?: boolean;
   name: string;
   photoUrl: string | null;
   attempted: number;
@@ -64,11 +67,11 @@ function HomeworkRows({ rows, totalAssignments, isLightMode, currentUserEmail }:
         <tbody>
           {rows.map((row, i) => {
             const rank = i + 1;
-            const isMe = row.email === currentUserEmail;
-            const avatarRow: AvatarRow = { email: row.email, name: row.name, photoUrl: row.photoUrl, value: row.percentage };
+            const isMe = row.isMe ?? (!!row.email && row.email === currentUserEmail);
+            const avatarRow: AvatarRow = { email: row.email, ref: row.ref, name: row.name, photoUrl: row.photoUrl, value: row.percentage };
             return (
               <tr
-                key={row.email}
+                key={row.ref || row.email}
                 className={`text-xs font-semibold transition-transform hover:scale-[1.01] ${
                   isMe
                     ? isLightMode ? 'bg-cyan-50' : 'bg-cyan-500/10'
@@ -83,7 +86,7 @@ function HomeworkRows({ rows, totalAssignments, isLightMode, currentUserEmail }:
                 <td className={`px-2 py-1.5 ${isMe ? (isLightMode ? 'text-cyan-700' : 'text-cyan-300') : isLightMode ? 'text-slate-700' : 'text-slate-200'}`}>
                   <div className="flex items-center gap-2 min-w-0">
                     <Avatar row={avatarRow} isLightMode={isLightMode} />
-                    <span className="truncate"><ProfileLink email={row.email} name={row.name} />{isMe ? ' (You)' : ''}</span>
+                    <span className="truncate"><ProfileLink who={row.ref || row.email} name={row.name} />{isMe ? ' (You)' : ''}</span>
                   </div>
                 </td>
                 <td className={`px-2 py-1.5 text-center font-mono ${isLightMode ? 'text-slate-600' : 'text-slate-400'}`}>

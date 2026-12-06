@@ -6,7 +6,10 @@ import { LeaderboardModal } from './LeaderboardModal';
 const VISIBLE_ROWS_COLLAPSED = 5;
 
 export interface LeaderboardRow {
-  email: string;
+  // Students are sent `ref` (a reference that is not their e-mail address) and `isMe`; the teacher's screens get `email`.
+  email?: string;
+  ref?: string;
+  isMe?: boolean;
   name: string;
   photoUrl: string | null;
   value: number;
@@ -73,7 +76,7 @@ export function Avatar({ row, isLightMode }: { row: LeaderboardRow; isLightMode:
     );
   }
   return (
-    <span className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[10px] font-black text-white bg-gradient-to-br ${gradientFor(row.email)}`}>
+    <span className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[10px] font-black text-white bg-gradient-to-br ${gradientFor(row.ref || row.email || row.name)}`}>
       {initialsFor(row.name)}
     </span>
   );
@@ -170,11 +173,11 @@ function CategoryRows({ rows, format, isLightMode, currentUserEmail, accentText 
     <ol className="space-y-1.5">
       {rows.map((row, i) => {
         const rank = i + 1;
-        const isMe = row.email === currentUserEmail;
+        const isMe = row.isMe ?? (!!row.email && row.email === currentUserEmail);
         const rankStyle = RANK_STYLE[rank];
         return (
           <li
-            key={row.email}
+            key={row.ref || row.email}
             className={`flex items-center gap-2 text-xs font-semibold rounded-lg px-1.5 py-1 -mx-1.5 transition-transform hover:scale-[1.02] ${
               isMe
                 ? isLightMode ? 'bg-cyan-50 text-cyan-700' : 'bg-cyan-500/10 text-cyan-300'
@@ -185,7 +188,7 @@ function CategoryRows({ rows, format, isLightMode, currentUserEmail, accentText 
             <span className={`rounded-full ${rankStyle?.glow || ''}`}>
               <Avatar row={row} isLightMode={isLightMode} />
             </span>
-            <span className="truncate flex-1"><ProfileLink email={row.email} name={row.name} />{isMe ? ' (You)' : ''}</span>
+            <span className="truncate flex-1"><ProfileLink who={row.ref || row.email} name={row.name} />{isMe ? ' (You)' : ''}</span>
             <span className={`shrink-0 font-mono ${rank === 1 ? accentText : ''}`}>{format(row.value)}</span>
           </li>
         );

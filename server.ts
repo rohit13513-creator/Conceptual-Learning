@@ -13,6 +13,7 @@ import AdmZip from "adm-zip";
 import { signToken, verifyToken, sessionCookie, clearedSessionCookie, base64url } from "./sessionToken.js";
 import { makeAccountGate } from "./accountGate.js";
 import { AVATAR_BUCKET, newAvatarPath } from "./avatarPaths.js";
+import { makeStudentRefs } from "./studentRef.js";
 import { VERIFY_SYSTEM, VERIFY_TOOL, buildClaimText, decideVerification } from "./marksVerification.js";
 import { signMarksReviewToken, verifyMarksReviewToken } from "./marksReviewToken.js";
 import { COUNTRIES, statesOf, citiesOf } from "./places.js";
@@ -155,6 +156,11 @@ if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET environment variable is required and must not be empty.");
 }
 const SESSION_SECRET = process.env.SESSION_SECRET;
+// What other students are sent in place of a student's e-mail address (see studentRef.ts).
+const studentRefs = makeStudentRefs(SESSION_SECRET);
+// Leaderboard rows for a student: the e-mail address is replaced by a reference, and the row says if it is theirs.
+const withStudentRefs = <T extends { email: string }>(requester: string, rows: T[]) =>
+  rows.map(({ email, ...rest }) => ({ ...rest, ref: studentRefs.refOf(email), isMe: email === requester }));
 
 // The signing and checking itself lives in sessionToken.ts so the small function that serves protected
 // study files applies exactly the same rules.
@@ -2126,10 +2132,11 @@ function mapForumReplyRow(row: any): ForumReply {
   };
 }
 
-/** A forum post as one requester may receive it: someone who is not logged in never gets an e-mail address, and sees the public form of the name. */
-function forumPostFor<T extends { authorEmail: string; authorName: string }>(requester: string, post: T): T {
-  if (requester) return post;
-  return { ...post, authorEmail: "", authorName: publicName(post.authorName, ADMIN_EMAILS.includes(post.authorEmail)) };
+/** A forum post as one requester may receive it. Nobody is sent the author's e-mail address: a logged-in person gets a
+ *  reference that opens the author's profile card, and someone who is not logged in gets the public form of the name. */
+function forumPostFor<T extends { authorEmail: string; authorName: string }>(requester: string, post: T): T & { authorRef: string } {
+  if (requester) return { ...post, authorEmail: "", authorRef: studentRefs.refOf(post.authorEmail) };
+  return { ...post, authorEmail: "", authorRef: "", authorName: publicName(post.authorName, ADMIN_EMAILS.includes(post.authorEmail)) };
 }
 
 // ── PROFILE PRIVACY ──
@@ -8954,8 +8961,15 @@ function buildApp(): express.Express {
     const auth = requireAuth(req, res);
     if (!auth) return;
     if (rateLimited(req, res, "profile-view", 120, 10 * 60_000, auth.email, false)) return;
-    const target = String(req.query.email || "").toLowerCase().trim();
-    if (!target) return res.status(400).json({ error: "Which student?" });
+    // A student is named by the reference the leaderboards and forum send (never by e-mail address). An e-mail address is
+    // accepted only for a student's own profile and for the teacher.
+    const refParam = String(req.query.ref || "").trim();
+    const emailParam = String(req.query.email || "").toLowerCase().trim();
+    if (!refParam && !emailParam) return res.status(400).json({ error: "Which student?" });
+    const target = refParam
+      ? studentRefs.emailOf(refParam) || ""
+      : emailParam === auth.email || ADMIN_EMAILS.includes(auth.email) ? emailParam : "";
+    if (!target) return res.status(404).json({ error: "This profile is not available." });
     const ready = await profileColumnsReady();
     const { data: row } = await supabase.from("users").select(PROFILE_VIEW_FIELDS + (ready ? ",city,school,ambition,profile_visibility" : "") + ((await countryColumnReady()) ? ",country" : "") + ((await stateColumnReady()) ? ",state" : "")).eq("email", target).maybeSingle();
     if (!row || (row as any).status !== "approved") return res.status(404).json({ error: "This profile is not available." });
@@ -11072,7 +11086,8 @@ ${keptNote}` : keptNote;
     if (lookup.error) return res.status(503).json({ error: "The leaderboard is temporarily unavailable. Please refresh in a moment." });
     if (!lookup.studentClass) return res.status(400).json({ error: "We couldn't determine your class." });
     try {
-      return res.json(await computeHomeworkLeaderboard(lookup.studentClass));
+      const board = await computeHomeworkLeaderboard(lookup.studentClass);
+      return res.json({ ...board, rows: withStudentRefs(auth.email, board.rows) });
     } catch (err: any) {
       console.error("Homework leaderboard error:", err.message);
       return res.status(503).json({ error: "The leaderboard is temporarily unavailable. Please refresh in a moment." });
@@ -11235,7 +11250,7 @@ ${keptNote}` : keptNote;
     }
 
     if (insertedRow.status === "approved") await announceQuestion(await publicQuestionPath(insertedRow.id));
-    return res.json({ success: true, thread: mapForumThreadRow(insertedRow) });
+    return res.json({ success: true, thread: forumPostFor(emailNormalized, mapForumThreadRow(insertedRow)) });
   });
 
   // View one thread plus the replies visible to the requester
@@ -11398,7 +11413,7 @@ ${keptNote}` : keptNote;
     }
 
     if (insertedRow.status === "approved") await announceQuestion(await publicQuestionPath(id));
-    return res.json({ success: true, reply: mapForumReplyRow(insertedRow) });
+    return res.json({ success: true, reply: forumPostFor(emailNormalized, mapForumReplyRow(insertedRow)) });
   });
 
   // Admin views every pending thread and reply awaiting approval
@@ -13261,7 +13276,13 @@ ${REVISION_SUBSCRIPT_INSTRUCTION}`;
     if (!auth) return;
     const classLabel = await resolveClassLabelForRevision(auth);
     if (!classLabel) return res.status(400).json({ error: "We couldn't determine your class. Please pick a class in the revision setup." });
-    return res.json(await computeRevisionLeaderboard(classLabel));
+    const board = await computeRevisionLeaderboard(classLabel);
+    return res.json({
+      ...board,
+      mostAttempted: withStudentRefs(auth.email, board.mostAttempted),
+      highestPercentage: withStudentRefs(auth.email, board.highestPercentage),
+      topImprovers: withStudentRefs(auth.email, board.topImprovers),
+    });
   });
 
   // Admin view of the same leaderboard for all three classes at once (unlike the student endpoint
