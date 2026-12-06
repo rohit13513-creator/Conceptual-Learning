@@ -177,7 +177,9 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             ]),
           ]),
         ]) },
-        ...(notes ? [{ grade: 'canadian' as const, ...leaf('cm', 'Canadian Maths', () => changeView('canadianNotes')) }] : []),
+        ...(notes ? [{ grade: 'canadian' as const, ...branch('cm', 'Canadian Maths', [
+          leaf('da', 'Data Analysis: Box Plots, Scatter Plots and Trend Lines', () => changeView('canadianNotes')),
+        ]) }] : []),
       ];
       // Competitions: in the notes menu only a student on the competitions track sees it; in the practice menus the teacher does too
       if (studentTrack === '12th' || (!notes && isClassExempt)) classes.push({ grade: '12th', ...leaf('cp', 'Competitions', () => { setPreparingFor('12th'); changeView(notes ? 'competitive' : practiceView); }) });
@@ -185,7 +187,8 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
       const locked = visible.length === 0;
       // a student with a single class goes straight to that class's subjects
       const roots: NNode[] = visible.length === 1 && visible[0].children ? visible[0].children : visible;
-      const onlyLeaf = roots.length === 1 && !roots[0].children ? roots[0] : null;
+      // only a lone entry that is not a folder (Competitions) opens without a menu; a Canadian student still sees the chapter name
+      const onlyLeaf = visible.length === 1 && !visible[0].children ? visible[0] : null;
       const open = notesPath;
       const isOpen = (key: string) => open === key || open.startsWith(key + '>');
       const parentOf = (key: string) => key.includes('>') ? key.slice(0, key.lastIndexOf('>')) : '';
@@ -240,7 +243,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
               isLightMode ? 'bg-white border-slate-200' : 'bg-[#0c1324] border-slate-800'
             }`}>
               {columns.map((col, i) => (
-                <div key={i} className={`shrink-0 min-w-[190px] max-h-[75vh] overflow-y-auto py-1 flex flex-col ${i > 0 ? (isLightMode ? 'border-l border-slate-200' : 'border-l border-slate-800') : ''}`}>
+                <div key={i} className={`shrink-0 min-w-[190px] max-w-[300px] max-h-[75vh] overflow-y-auto py-1 flex flex-col ${i > 0 ? (isLightMode ? 'border-l border-slate-200' : 'border-l border-slate-800') : ''}`}>
                   {col.map(item)}
                 </div>
               ))}
