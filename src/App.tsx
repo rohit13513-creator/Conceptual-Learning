@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import NotesMenu from './components/NotesMenu';
 import { mt, powers } from './components/MathText';
 import { setDownloadAccess } from './utils/downloadAccess';
 import { lazyView } from './lazyView';
@@ -3904,65 +3905,12 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
             <span>My Profile</span>
           </button>
 
-          {/* Tab 2: Notes (class-locked: registered students only ever see their own class's items) */}
-          {(() => {
-            const notesItems = filterNavItemsByClass([
-              { label: 'Class VIII', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('physics'); changeView('learn'); } },
-              { label: 'Class 8 (Maths)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('maths'); changeView('mathsNotes8'); } },
-              { label: 'Class 8 (Science)', grade: '8th', onClick: () => { setPreparingFor('8th'); setQbSubject('science'); changeView('scienceNotes8'); } },
-              { label: 'Class IX (Biology)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('biology'); changeView('bioNotes'); } },
-              { label: 'Class IX (Physics)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('physics'); changeView('physicsNotes9'); } },
-              { label: 'Class IX (Chemistry)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('chemistry'); changeView('chemNotes9'); } },
-              { label: 'Class IX (Foundations of Science)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('foundations'); changeView('foundationsNotes9'); } },
-              { label: 'Class IX (Maths)', grade: '9th', onClick: () => { setPreparingFor('9th'); setQbSubject('maths'); changeView('mathsNotes9'); } },
-              { label: 'Class X (Maths)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('maths'); changeView('mathsNotes10'); } },
-              { label: 'Class X (Physics)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('physics'); changeView('learn'); } },
-              { label: 'Class X (Chemistry)', grade: '10th', onClick: () => { setPreparingFor('10th'); changeView('chemNotes'); } },
-              { label: 'Class X (Biology)', grade: '10th', onClick: () => { setPreparingFor('10th'); setQbSubject('biology'); changeView('bioNotes10'); } },
-              { label: 'Competitions', grade: '12th', onClick: () => { setPreparingFor('12th'); changeView('competitive'); } },
-              { label: 'Canadian Maths', grade: 'canadian', onClick: () => changeView('canadianNotes') },
-            ]);
-            const locked = notesItems.length === 0;
-            return (
-              <div className="relative shrink-0">
-                <button
-                  onClick={() => {
-                    if (locked) { changeView('classUnavailable'); return; }
-                    if (notesItems.length === 1) { notesItems[0].onClick(); return; }
-                    setOpenMenu(openMenu === 'notes' ? null : 'notes');
-                  }}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    (activeView === 'learn' || activeView === 'chemNotes' || activeView === 'chemNotes9' || activeView === 'bioNotes' || activeView === 'bioNotes10' || activeView === 'physicsNotes9' || activeView === 'foundationsNotes9' || activeView === 'mathsNotes8' || activeView === 'mathsNotes9' || activeView === 'mathsNotes10' || activeView === 'scienceNotes8' || activeView === 'canadianNotes' || activeView === 'competitive')
-                      ? 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 font-black'
-                      : (isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50' : 'text-slate-400 hover:text-slate-200')
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Notes</span>
-                  {notesItems.length > 1 && (
-                    <ChevronDown className={`w-3 h-3 transition-transform ${openMenu === 'notes' ? 'rotate-180' : ''}`} />
-                  )}
-                </button>
-                {openMenu === 'notes' && notesItems.length > 1 && (
-                  <div className={`absolute top-full left-0 mt-1.5 border rounded-xl shadow-2xl py-1 z-50 min-w-[145px] animate-in fade-in slide-in-from-top-1 duration-150 ${
-                    isLightMode ? 'bg-white border-slate-200' : 'bg-[#0c1324] border-slate-800'
-                  }`}>
-                    {notesItems.map(item => (
-                      <button
-                        key={item.label}
-                        onClick={() => { item.onClick(); setOpenMenu(null); }}
-                        className={`w-full text-left px-4 py-2.5 text-xs font-bold transition-colors ${
-                          isLightMode ? 'text-slate-700 hover:text-slate-900 hover:bg-slate-50' : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })()}
+          {/* Tab 2: Notes -- Class > Maths / Science > subject > chapter (see components/NotesMenu.tsx) */}
+          <NotesMenu
+            isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
+            openMenu={openMenu} setOpenMenu={setOpenMenu}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 }}
+          />
 
           {/* Tab 3: Simulator Dropdown */}
           <div className="relative shrink-0">
