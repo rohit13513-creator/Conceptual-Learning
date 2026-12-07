@@ -91,7 +91,7 @@ export const Anim3D: React.FC<{ id: string }> = ({ id }) => {
   if (failed) {
     return (
       <div className="rounded-2xl p-4 text-sm font-semibold" style={{ background: '#0b1424', border: '1px solid #1e293b' }}>
-        <span style={{ color: '#cbd5e1' }}>This 3D animation could not start on this device. Read the notes above and below it; everything shown in it is also written in words.</span>
+        <span style={{ color: '#cbd5e1' }}>This educational video could not start on this device. Read the notes above and below it; everything shown in it is also written in words.</span>
       </div>
     );
   }
@@ -99,15 +99,15 @@ export const Anim3D: React.FC<{ id: string }> = ({ id }) => {
   return (
     <figure ref={wrap} className="flex flex-col overflow-hidden" style={frame}>
       <div className="flex items-center justify-between gap-2 pl-3 pr-1.5 py-1.5">
-        <span className="min-w-0 text-[11px] sm:text-xs font-black uppercase tracking-wider leading-tight" style={{ color: '#94a3b8' }}>{def?.title ?? '3D animation'}</span>
+        <span className="min-w-0 text-[11px] sm:text-xs font-black uppercase tracking-wider leading-tight" style={{ color: '#94a3b8' }}>{def?.title ?? 'Educational video'}</span>
         <button type="button" className={btnClass + ' flex items-center gap-1.5'} style={btn} onClick={toggleBig} aria-label={big ? 'Leave full screen' : 'Full screen'}>
           {big ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           <span className="text-[11px] font-black uppercase tracking-wider" style={{ color: '#f1f5f9' }}>{big ? 'Close' : 'Full screen'}</span>
         </button>
       </div>
-      <div className={big ? 'relative flex-1 min-h-0 w-full' : 'relative w-full aspect-[4/3] sm:aspect-[16/9]'} role="img" aria-label={def?.title ? `3D animation: ${def.title}` : '3D animation'}>
+      <div className={big ? 'relative flex-1 min-h-0 w-full' : 'relative w-full aspect-[4/3] sm:aspect-[16/9]'} role="img" aria-label={def?.title ? `Educational video: ${def.title}` : 'Educational video'}>
         <div ref={host} className="absolute inset-0 overflow-hidden" />
-        {!loaded && <div className="absolute inset-0 flex items-center justify-center gap-2" style={{ color: '#67e8f9' }}><Move3d className="w-4 h-4 animate-pulse" /><span className="text-xs font-black uppercase tracking-wider" style={{ color: '#67e8f9' }}>Loading 3D animation...</span></div>}
+        {!loaded && <div className="absolute inset-0 flex items-center justify-center gap-2" style={{ color: '#67e8f9' }}><Move3d className="w-4 h-4 animate-pulse" /><span className="text-xs font-black uppercase tracking-wider" style={{ color: '#67e8f9' }}>Loading video...</span></div>}
       </div>
       {/* the names have their own strip under the picture: left, middle and right, matching the things they name */}
       {def && (
@@ -130,7 +130,7 @@ export const Anim3D: React.FC<{ id: string }> = ({ id }) => {
         <div className="flex items-center gap-2 px-2 py-1.5" style={{ borderTop: '1px solid #1e293b' }}>
           <button type="button" className={btnClass} style={btn} aria-label={playing ? 'Pause' : 'Play'} onClick={() => (playing ? ctl.current?.pause() : ctl.current?.play())}>{playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}</button>
           <button type="button" className={btnClass} style={btn} aria-label="Start again" onClick={() => { ctl.current?.seek(0); ctl.current?.play(); }}><RotateCcw className="w-4 h-4" /></button>
-          <input type="range" min={0} max={def.duration} step={0.05} value={t} aria-label="Move through the animation" className="flex-1 min-w-0 accent-cyan-500"
+          <input type="range" min={0} max={def.duration} step={0.05} value={t} aria-label="Move through the video" className="flex-1 min-w-0 accent-cyan-500"
             onChange={(e) => { ctl.current?.pause(); ctl.current?.seek(Number(e.target.value)); }} />
         </div>
       )}
