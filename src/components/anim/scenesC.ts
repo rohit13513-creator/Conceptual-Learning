@@ -370,12 +370,12 @@ const cycloneForm: SceneDef = {
   background: 0x0b1424,
   camera: { pos: [0, 6.0, 19.0], look: [0, 3.6, 0] },
   captions: [
-    { from: 0, to: 6, text: 'Step 1: The sun heats the ocean. The air just above the water becomes warm and full of water vapour. This light air rises, and a low pressure area forms below it.' },
-    { from: 6, to: 12, text: 'Step 2: Higher up the moist air cools, and its vapour condenses into drops: a cloud forms. Condensing vapour gives back heat, so the air gets warmer and rises faster.' },
-    { from: 12, to: 17, text: 'Step 3: More and more air rises from the centre, so the pressure there falls even lower, and the cloud grows taller.' },
-    { from: 17, to: 23, text: 'Step 4: Air from the high pressure areas around rushes in. Over the warm sea it also becomes moist and rises. This repeats again and again, and the storm grows stronger.' },
-    { from: 23, to: 29, text: 'Step 5, now seen from above: the rotation of the Earth turns the rushing air. It does not go straight to the centre; it curves and starts to spin.' },
-    { from: 29, to: 38, text: 'Step 6: A huge whirl of clouds, winds and rain turns around a calm, very low pressure centre, the eye: a CYCLONE. North of the equator it spins anticlockwise.' },
+    { from: 0, to: 6, text: 'The sun heats the ocean. The air just above the water becomes warm and full of water vapour. This light air rises, and a low pressure area forms below it.' },
+    { from: 6, to: 12, text: 'Higher up the moist air cools, and its vapour condenses into drops: a cloud forms. Condensing vapour gives back heat, so the air gets warmer and rises faster.' },
+    { from: 12, to: 17, text: 'More and more air rises from the centre, so the pressure there falls even lower, and the cloud grows taller.' },
+    { from: 17, to: 23, text: 'Air from the high pressure areas around rushes in. Over the warm sea it also becomes moist and rises. This repeats again and again, and the storm grows stronger.' },
+    { from: 23, to: 29, text: 'Now seen from above: the rotation of the Earth turns the rushing air. It does not go straight to the centre; it curves and starts to spin.' },
+    { from: 29, to: 38, text: 'A huge whirl of clouds, winds and rain turns around a calm, very low pressure centre, the eye: a CYCLONE. North of the equator it spins anticlockwise.' },
   ],
   build({ scene }) {
     studioLights(scene);

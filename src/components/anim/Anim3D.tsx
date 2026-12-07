@@ -80,7 +80,6 @@ export const Anim3D: React.FC<{ id: string }> = ({ id }) => {
 
   const def = loaded?.def;
   const cap = def?.captions.find((c) => t >= c.from && t < c.to) ?? def?.captions[0];
-  const step = def ? Math.max(0, def.captions.findIndex((c) => c === cap)) : 0;
   const screen = def ? '#' + def.background.toString(16).padStart(6, '0') : '#0b1424';
   const btn: React.CSSProperties = { background: '#1e293b', color: '#f1f5f9' };
   const btnClass = 'shrink-0 p-2 rounded-lg cursor-pointer hover:brightness-125';
@@ -124,7 +123,7 @@ export const Anim3D: React.FC<{ id: string }> = ({ id }) => {
       )}
       {def && cap && (
         <div className={'px-3 py-1.5 font-bold leading-snug text-center ' + (big ? 'text-base sm:text-lg min-h-[3.5rem] [@media(max-height:520px)]:text-xs [@media(max-height:520px)]:min-h-[2.25rem]' : 'text-[13px] min-h-[4rem]')}>
-          <span className="font-black mr-1.5" style={{ color: '#67e8f9' }}>{step + 1} of {def.captions.length}.</span><span style={{ color: '#ffffff' }}>{cap.text}</span>
+          <span style={{ color: '#ffffff' }}>{cap.text}</span>
         </div>
       )}
       {def && (
