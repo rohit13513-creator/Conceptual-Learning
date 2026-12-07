@@ -141,8 +141,8 @@ const liquidSides: SceneDef = {
     const tapes = holes.map((y) => box(scene, 0.04, 0.22, 0.22, std(GOLD), 0.82, y, 0));
     const N = 14;
     const jets = holes.map(() => swarm(scene, N, WATER, 0.055, { glow: 0.7 }));
-    const lab = label('Water presses on the walls', { color: '#bae6fd' }); lab.position.set(-1.6, 3.3, 0); scene.add(lab);
-    const lab2 = label('Deeper = more pressure', { color: '#fde68a' }); lab2.position.set(-1.8, 0.7, 0); scene.add(lab2);
+    const lab = label('Water presses on the walls', { color: '#bae6fd' }); lab.position.set(0, 3.3, 0); scene.add(lab);
+    const lab2 = label('Deeper = more pressure', { color: '#fde68a' }); lab2.position.set(0, 0.7, 0); scene.add(lab2);
     return (t) => {
       const open = smooth(t, 3.5, 4.0);
       tapes.forEach((m) => { m.visible = open < 0.5; });

@@ -1,0 +1,36 @@
+// The name of the chapter a practice screen is showing, so its heading can say so (students pick chapters from the title-bar
+// menu). The keys are the chapter values used in App.tsx; the names are the ones written in components/ChapterMenu.tsx.
+const NAMES: Record<string, Record<string, string>> = {
+  '8th maths': {
+    quadrilaterals: 'Quadrilaterals', 'square-and-cube': 'Squares & Cubes', fractions: 'Fractions in Disguise',
+    baudhayana: 'Baudhāyana-Pythagoras Theorem', area: 'Area', themes: 'Geometric Themes', tales: 'Dots and Lines', powerplay: 'Power Play',
+  },
+  '8th science': {
+    'investigative-world': 'Investigative World', 'invisible-living-world': 'Invisible Living World', health: 'Health',
+    matter: 'Particulate Matter', 'elements-compounds': 'Elements & Compounds', harmony: 'How Nature Works in Harmony',
+    solutions: 'Solutes, Solvents & Solutions', emheat: 'Electricity: Magnetic & Heating Effects', forces: 'Exploring Forces',
+    pressure: 'Pressure, Winds, Storms & Cyclones',
+  },
+  '9th maths': {
+    circles: 'Circles', propositions: 'Propositions & Converses', linear: 'Two Variables, One Line', algorithms: 'The World of Algorithms',
+    quadrilaterals: 'Quadrilaterals', combine: 'How Quantities Combine',
+  },
+  '9th physics': { motion: 'Motion', forces: 'Forces', energy: 'Work & Energy', sound: 'Sound' },
+  '9th chemistry': { atom: 'Journey Inside the Atom', bond: 'Atomic Foundations of Matter' },
+  '9th biology': { cell: 'Cell', tissues: 'Tissues', diversity: 'Diversity', reproduction: 'Reproduction' },
+  '10th physics': { light: 'Light', electricity: 'Electricity', magnetic: 'Magnetic Effects' },
+  '10th chemistry': { reactions: 'Chemical Reactions', acids: 'Acids, Bases & Salts', metals: 'Metals & Non-metals', carbon: 'Carbon & its Compounds' },
+  '10th biology': {
+    'life-processes': 'Life Processes', 'control-coordination': 'Control & Coordination', reproduction: 'How do Organisms Reproduce?',
+    heredity: 'Heredity', environment: 'Our Environment',
+  },
+};
+
+// subjects that have a single chapter, so there is no chapter value to look up
+const SINGLE: Record<string, string> = { '8th physics': 'Light', '10th maths': 'Real Numbers', '9th foundations': 'Foundations of Science' };
+
+/** picks maps 'class subject' to the chapter currently chosen for it; empty text means there is no chapter to name */
+export function chapterName(grade: string, subject: string, picks: Record<string, string>): string {
+  const key = `${grade} ${subject}`;
+  return SINGLE[key] ?? NAMES[key]?.[picks[key]] ?? '';
+}

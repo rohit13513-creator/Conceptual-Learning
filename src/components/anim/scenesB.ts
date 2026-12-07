@@ -210,7 +210,7 @@ const fastAir: SceneDef = {
     const stream = swarm(scene, 70, 0xe0f2fe, 0.07, { glow: 1.0 });
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.2, 14), std(0xfde68a, { rough: 0.3 })); pipe.position.y = 0.3; scene.add(pipe);
     const lo = label('FAST air: LOW pressure', { color: '#fecaca' }); lo.position.set(0, 4.6, 0.6);
-    const hi = label('Still air: HIGH pressure', { color: '#bfdbfe' }); hi.position.set(0, 6.0, 0);
+    const hi = label('Still air: HIGH pressure', { color: '#bfdbfe' }); hi.position.set(-6, 6.0, 0);
     const aL = arrow(scene, 0x60a5fa, 0.08), aR = arrow(scene, 0x60a5fa, 0.08);
     scene.add(lo, hi);
     return (t) => {

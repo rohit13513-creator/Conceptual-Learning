@@ -185,8 +185,8 @@ const thunder: SceneDef = {
     const up = [arrow(scene, 0xfbbf24, 0.07), arrow(scene, 0xfbbf24, 0.07)], dn = [arrow(scene, 0xfbbf24, 0.07), arrow(scene, 0xfbbf24, 0.07)];
     const bolt = boltLine(0xfff7c2), bolt2 = boltLine(0xfff7c2); scene.add(bolt.line, bolt2.line);
     const shock = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 8, 64), std(0xfde68a, { emissive: 0xfde68a, glow: 1.0, opacity: 0.8 })); shock.rotation.x = Math.PI / 2; scene.add(shock);
-    const lt = label('Positive (+) charges: top', { color: '#fecaca' }); lt.position.set(6.2, 9.4, 1.5);
-    const lb = label('Negative (-) charges: bottom', { color: '#bfdbfe' }); lb.position.set(6.4, 6.4, 1.5);
+    const lt = label('Positive (+) charges: top', { color: '#fecaca' }); lt.position.set(0, 9.4, 1.5);
+    const lb = label('Negative (-) charges: bottom', { color: '#bfdbfe' }); lb.position.set(0, 6.4, 1.5);
     const lg = label('Ground becomes positive (+)', { color: '#fecaca' }); lg.position.set(0, 0.6, 3.0);
     const ll = label('LIGHTNING', { color: '#fef08a' }), lth = label('THUNDER', { color: '#fde68a' });
     ll.position.set(-1.6, 5.2, 1.5); lth.position.set(0, 2.4, 2.5);
@@ -299,68 +299,129 @@ const conductor: SceneDef = {
 };
 
 // ── 14. How a cyclone forms ─────────────────────────────────────────────────────────────────────
+// Steps 1 to 4 are seen from the side (what rises and what rushes in); steps 5 and 6 from above (how it starts to spin).
 const cycloneForm: SceneDef = {
-  title: 'How a cyclone forms',
-  duration: 30,
+  title: 'How a cyclone forms, step by step',
+  duration: 38,
   background: 0x0b1424,
-  camera: { pos: [0, 11.5, 17.0], look: [0, 2.2, 0] },
+  camera: { pos: [0, 6.0, 19.0], look: [0, 3.6, 0] },
   captions: [
-    { from: 0, to: 6, text: 'Step 1: The sun heats the warm ocean. The air just above becomes warm and full of water vapour, so it is light and rises. A low pressure area forms over the sea.' },
-    { from: 6, to: 12, text: 'Step 2: Rising, the moist air cools and the vapour condenses into drops, forming clouds. While condensing, the vapour gives back the heat it took in evaporation. This heat makes the air rise faster and higher.' },
-    { from: 12, to: 16.5, text: 'Step 3: More and more air rises from the centre, so the pressure there falls even lower.' },
-    { from: 16.5, to: 22, text: 'Step 4: Air from the surrounding high pressure areas rushes in from all sides. It also gets warm and moist, and rises. The process repeats and the storm grows stronger.' },
-    { from: 22, to: 30, text: 'Step 5: The rotation of the Earth turns the rushing air, so it spins around the centre. A huge whirl of clouds, winds and rain around a very low pressure centre: a CYCLONE.' },
+    { from: 0, to: 6, text: 'Step 1: The sun heats the ocean. The air just above the water becomes warm and full of water vapour. This light air rises, and a low pressure area forms below it.' },
+    { from: 6, to: 12, text: 'Step 2: Higher up the moist air cools, and its vapour condenses into drops: a cloud forms. Condensing vapour gives back heat, so the air gets warmer and rises faster.' },
+    { from: 12, to: 17, text: 'Step 3: More and more air rises from the centre, so the pressure there falls even lower, and the cloud grows taller.' },
+    { from: 17, to: 23, text: 'Step 4: Air from the high pressure areas around rushes in. Over the warm sea it also becomes moist and rises. This repeats again and again, and the storm grows stronger.' },
+    { from: 23, to: 29, text: 'Step 5, now seen from above: the rotation of the Earth turns the rushing air. It does not go straight to the centre; it curves and starts to spin.' },
+    { from: 29, to: 38, text: 'Step 6: A huge whirl of clouds, winds and rain turns around a calm, very low pressure centre, the eye: a CYCLONE. North of the equator it spins anticlockwise.' },
   ],
   build({ scene }) {
     studioLights(scene);
-    const sea = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 0.6, 64), std(0x0c4a6e, { rough: 0.25 })); sea.position.y = -0.3; scene.add(sea);
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(0.8, 24, 16), std(SUN, { emissive: SUN, glow: 1.0 })); sun.position.set(-7.5, 4.5, -3); scene.add(sun);
-    const warm = swarm(scene, 120, WARM, 0.08, { glow: 1.0 }), inflow = swarm(scene, 120, COOL, 0.07, { glow: 0.9 });
-    const cl = cloud(scene, 60, [3.2, 0.8, 3.2], CLOUD, 41); cl.g.position.set(0, 5.0, 0);
-    const heat = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), std(0xfbbf24, { emissive: 0xfbbf24, glow: 1.0, opacity: 0.3 })); scene.add(heat);
-    const lowL = label('LOW pressure', { color: '#fecaca' }); lowL.position.set(0, 1.0, 2.8);
-    const lowL2 = label('Even LOWER pressure', { color: '#fecaca' }); lowL2.position.set(0, 1.0, 2.8);
-    const hiL = label('HIGH pressure', { color: '#bfdbfe' }), hiR = label('HIGH pressure', { color: '#bfdbfe' });
-    hiL.position.set(-6.2, 0.8, 1.2); hiR.position.set(6.2, 0.8, 1.2);
-    const lh = label('Heat is given back', { color: '#fde68a' }); lh.position.set(3.4, 5.0, 2.0);
-    const lc = label('CYCLONE', { color: '#fde68a' }); lc.position.set(0, 7.6, 0);
-    scene.add(lowL, lowL2, hiL, hiR, lh, lc);
+    // ---- the side view ----
+    const side = new THREE.Group(); scene.add(side);
+    box(side, 24, 1.2, 8, std(0x0c4a6e, { rough: 0.25 }), 0, -0.6, 0);
+    const hotM = std(0xf97316, { opacity: 0.55, emissive: 0xea580c, glow: 0.8 });
+    const hot = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.08, 48), hotM); hot.position.y = 0.05; side.add(hot);
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(1.0, 24, 16), std(SUN, { emissive: SUN, glow: 1.0 })); sun.position.set(-9, 8.8, -2); side.add(sun);
+    const rays = [0, 1, 2].map(() => arrow(side, SUN, 0.07));
+    const rise = [0, 1, 2].map(() => arrow(side, 0xfb923c, 0.2));
+    const warm = swarm(side, 90, WARM, 0.1, { glow: 1.0 }), vapour = swarm(side, 90, 0xbae6fd, 0.07, { glow: 0.9 });
+    const cl = cloud(side, 34, [3.6, 2.4, 2.2], CLOUD, 41); cl.g.position.set(0, 8.0, 0);
+    const rings = (color: number) => [0, 1, 2].map(() => {
+      const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.07, 8, 64), std(color, { emissive: color, glow: 1.0, opacity: 0.9 }));
+      m.rotation.x = Math.PI / 2; side.add(m); return m;
+    });
+    const heatRings = rings(0xfde047), lowRings = rings(0xf87171);
+    const inArrows = [0, 1, 2, 3].map(() => arrow(side, 0x60a5fa, 0.2));
+    const inflow = swarm(side, 100, COOL, 0.1, { glow: 0.9 });
+    // ---- the view from above: a flat disc turned to face the viewer ----
+    const top = new THREE.Group(); top.position.set(0, 3.8, 0); top.rotation.x = 1.45; scene.add(top);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(7.4, 7.4, 0.3, 80), std(0x0c4a6e, { rough: 0.35 })); disc.position.y = -0.4; top.add(disc);
+    const whirl = new THREE.Group(); top.add(whirl);
+    const armMat = std(0xe2e8f0, { rough: 0.95, emissive: 0x334155, glow: 0.3 });
+    const arms: { m: THREE.Mesh; f: number; s: number }[] = [];
+    for (let arm = 0; arm < 4; arm++) for (let k = 0; k < 24; k++) {
+      const f = k / 24, r = 1.5 + f * 5.2, a = arm * 1.571 - f * 3.6;   // the outer end trails behind
+      const m = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 9), armMat);
+      m.position.set(Math.cos(a) * r, 0.1, -Math.sin(a) * r);
+      whirl.add(m); arms.push({ m, f, s: 0.78 - f * 0.5 });
+    }
+    const wall = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.55, 16, 48), armMat); wall.rotation.x = Math.PI / 2; whirl.add(wall);
+    const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.1, 40), std(0x082f49, { rough: 0.2 })); top.add(eye);
+    const paths = swarm(top, 160, 0x7dd3fc, 0.11, { glow: 1.0 });
+    // the Earth, turning
+    const earth = new THREE.Group(); earth.position.set(11.2, 8.2, 0); scene.add(earth);
+    earth.add(new THREE.Mesh(new THREE.SphereGeometry(1.5, 28, 20), std(0x2563eb, { rough: 0.6 })));
+    for (let i = 0; i < 7; i++) {
+      const lat = (hash(i + 70) - 0.5) * 1.8, lon = i * 0.9;
+      const land = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), std(0x22c55e, { rough: 0.9 }));
+      land.position.set(1.32 * Math.cos(lat) * Math.sin(lon), 1.32 * Math.sin(lat), 1.32 * Math.cos(lat) * Math.cos(lon)); earth.add(land);
+    }
+    // ---- the names, shown below the picture ----
+    const at = (text: string, color: string, x: number, y: number, z = 0) => { const l = label(text, { color }); l.position.set(x, y, z); scene.add(l); return l; };
+    const lSun = at('Sun heats the ocean', '#fde68a', -8, 8);
+    const lRise = at('Warm, moist air rises', '#fdba74', 0, 5);
+    const lLow = at('LOW pressure at the sea', '#fecaca', 0, 1);
+    const lCloud = at('Vapour condenses: cloud', '#e2e8f0', 0, 8);
+    const lHeat = at('Heat is given back', '#fde047', 8, 7);
+    const lLower = at('Pressure falls even LOWER', '#fecaca', 0, 1);
+    const lInL = at('HIGH pressure: air rushes in', '#bfdbfe', -8, 1), lInR = at('HIGH pressure: air rushes in', '#bfdbfe', 8, 1);
+    const lAbove = at('Seen from above', '#e2e8f0', -8, 8);
+    const lEarth = at('The Earth rotates', '#86efac', 8, 8);
+    const lCurve = at('Rushing air curves and spins', '#7dd3fc', 0, 3);
+    const lEye = at('Calm eye in the middle', '#bbf7d0', 0, 4);
+    const lName = at('CYCLONE', '#fde68a', 0, 6);
     return (t) => {
-      const swirl = smooth(t, 19, 25);          // the rotation of the Earth turns the incoming air
-      const fast = 1 + smooth(t, 6, 8) * 1.2;    // heat given back: it rises faster
-      const NW = 120;
-      for (let i = 0; i < NW; i++) {
-        const f = frac(i / NW + t * 0.06 * fast);
-        const a = hash(i) * 6.28 + swirl * t * 0.15, r = Math.sqrt(hash(i + 3)) * (2.2 - smooth(t, 12, 16) * 1.2);
-        warm.set(i, Math.cos(a) * r * (0.4 + f), 0.3 + f * 5.4, Math.sin(a) * r * (0.4 + f), smooth(t, 0.8, 2) * (1 - 0.35 * f));
+      const fromAbove = t >= 23;
+      side.visible = !fromAbove; top.visible = fromAbove; earth.visible = fromAbove;
+      if (!fromAbove) {
+        // step 1: sun, warm water, rising air
+        rays.forEach((r, i) => { const f = frac(t * 0.6 + i * 0.33); const a = V(-8.2 + i * 0.9, 8.0 - i * 0.2, -1.6), b = V(-2.2 + i * 1.8, 0.3, 0); r.set(a.clone().lerp(b, f * 0.7), a.clone().lerp(b, f * 0.7 + 0.22), t < 12); });
+        hotM.opacity = 0.55 * smooth(t, 0.5, 3.5);
+        const fast = 1 + smooth(t, 7, 9) * 0.9;
+        const tall = 3.0 + smooth(t, 6, 9) * 1.4 + smooth(t, 12, 15) * 0.8;
+        rise.forEach((r, i) => { const x = (i - 1) * 1.5, bob = frac(t * 0.5 * fast + i * 0.3) * 1.1; r.set(V(x, 0.3 + bob, 1.2), V(x, 0.3 + bob + tall * 0.62, 1.2), t > 1.5); });
+        for (let i = 0; i < 90; i++) {
+          const f = frac(i / 90 + t * 0.09 * fast);
+          warm.set(i, (hash(i) - 0.5) * (3.6 - f * 1.6), 0.2 + f * 7.0, (hash(i + 3) - 0.5) * 2.4, smooth(t, 1, 2.5));
+          const f2 = frac(i / 90 + t * 0.13);
+          vapour.set(i, (hash(i + 21) - 0.5) * 6.0 * (1 - f2 * 0.5), 0.1 + f2 * 4.5, (hash(i + 22) - 0.5) * 3.0, smooth(t, 2, 3.5) * (1 - f2));
+        }
+        warm.commit(); vapour.commit();
+        // step 2: the cloud grows and gives out heat
+        const grow = smooth(t, 6, 10) * 0.75 + smooth(t, 12, 16) * 0.25 + smooth(t, 18, 22) * 0.2;
+        cl.puffs.forEach((m, k) => m.scale.setScalar(m.userData.s * (0.02 + grow) * (1 + Math.sin(t * 1.4 + k) * 0.03)));
+        cl.mat.color.setRGB(lerp(0.95, 0.6, smooth(t, 14, 22)), lerp(0.96, 0.65, smooth(t, 14, 22)), lerp(0.98, 0.72, smooth(t, 14, 22)));
+        heatRings.forEach((m, i) => { const f = frac(t * 0.55 + i / 3); m.visible = t > 7 && t < 12; m.position.set(0, 7.2, 0); m.scale.setScalar(2.2 + f * 4.5); (m.material as THREE.MeshStandardMaterial).opacity = 0.85 * (1 - f); });
+        // step 3: the low pressure deepens (rings closing in on the centre)
+        lowRings.forEach((m, i) => { const f = frac(t * 0.7 + i / 3); m.visible = t > 12; m.position.set(0, 0.15, 0); m.scale.setScalar(4.2 - f * 3.4); (m.material as THREE.MeshStandardMaterial).opacity = 0.35 + 0.6 * f; });
+        // step 4: air rushes in from all round
+        const on = t > 17, push = frac(t * 0.7) * 1.2;
+        const from = [V(-10.5, 0.55, 0), V(10.5, 0.55, 0), V(-7.5, 0.55, 3.6), V(7.5, 0.55, 3.6)];
+        inArrows.forEach((r, i) => { const a = from[i].clone().multiply(V(1 - push * 0.09, 1, 1 - push * 0.09)); const b = a.clone().multiply(V(0.45, 1, 0.45)); r.set(a, b, on); });
+        for (let i = 0; i < 100; i++) {
+          const f = frac(i / 100 + t * 0.16), a = hash(i + 9) * 6.28, r = lerp(10.5, 0.8, f);
+          inflow.set(i, Math.cos(a) * r, 0.3 + (f > 0.82 ? (f - 0.82) * 24 : 0), Math.sin(a) * Math.min(r, 3.8), smooth(t, 17, 18.5));
+        }
+        inflow.commit();
+      } else {
+        // step 5: straight paths that bend into a spiral; step 6: the clouds gather along them
+        const bend = smooth(t, 24, 28.5);
+        for (let i = 0; i < 160; i++) {
+          const arm = i % 8, f = frac(Math.floor(i / 8) / 20 + t * 0.17);
+          const r = lerp(7.0, 1.5, f);
+          const a = arm * 0.785 + bend * 3.3 * f + bend * (t - 24) * 0.12;
+          paths.set(i, Math.cos(a) * r, 0.35, -Math.sin(a) * r, 1 - smooth(t, 31, 35) * 0.55);
+        }
+        paths.commit();
+        const made = smooth(t, 27.5, 32);
+        arms.forEach(({ m, f, s }) => { const k = clamp((made - f * 0.6) / 0.4); m.visible = k > 0.01; m.scale.set(s * k, s * k * 0.55, s * k); });
+        wall.visible = made > 0.05; wall.scale.set(made, made, made * 0.8);
+        eye.visible = t > 28;
+        whirl.rotation.y = (t - 23) * 0.45;   // anticlockwise, seen from above
+        earth.rotation.y = t * 0.9;           // west to east
       }
-      warm.commit();
-      for (let i = 0; i < NW; i++) {
-        const on = smooth(t, 16.5, 18);
-        const f = frac(i / NW + t * 0.09);
-        const r = lerp(8.2, 0.7, f);
-        const a0 = hash(i + 9) * 6.28;
-        const a = a0 + swirl * 2.4 * f * f + swirl * t * 0.0;
-        const y = 0.3 + (f > 0.8 ? (f - 0.8) * 20 : 0.2 * f);
-        inflow.set(i, Math.cos(a) * r, y, Math.sin(a) * r, on);
-      }
-      inflow.commit();
-      const grow = smooth(t, 6, 11);
-      const spin = t * (0.05 + swirl * 0.5);
-      cl.g.rotation.y = spin;
-      cl.g.position.y = lerp(5.0, 2.6, swirl);
-      // as the spin starts the cloud spreads into three spiral arms around a clear eye
-      cl.puffs.forEach((m, k) => {
-        const a = hash(41 + k) * 6.28, rr = Math.sqrt(hash(41 + k + 50)) * 3.2;
-        const arm = k % 3, f = Math.floor(k / 3) / 20;
-        const ra = 1.1 + f * 6.0, aa = arm * 2.09 + f * 4.2;
-        const x = lerp(Math.cos(a) * rr, Math.cos(aa) * ra, swirl), z = lerp(Math.sin(a) * rr, Math.sin(aa) * ra, swirl);
-        m.position.set(x, lerp((hash(41 + k + 90) - 0.3) * 0.8, 0.2 + (1 - f) * 0.7, swirl), z);
-        m.scale.setScalar(m.userData.s * (0.04 + 0.96 * grow) * lerp(1, 0.62, swirl));
-      });
-      cl.mat.color.setRGB(lerp(0.95, 0.7, swirl), lerp(0.96, 0.74, swirl), lerp(0.98, 0.8, swirl));
-      heat.visible = t > 6.5 && t < 12; heat.scale.setScalar(0.6 + Math.sin(t * 5) * 0.08 + smooth(t, 6.5, 8) * 0.5); heat.position.set(1.0, 3.4, 0.8);
-      lowL.visible = t < 12; lowL2.visible = t >= 12 && t < 22; hiL.visible = hiR.visible = t >= 16.5 && t < 22; lh.visible = t >= 7 && t < 12; lc.visible = t > 25.5;
+      lSun.visible = t < 6; lRise.visible = t > 1.5 && t < 17; lLow.visible = t > 2.5 && t < 12; lCloud.visible = t > 7 && t < 17;
+      lHeat.visible = t > 8 && t < 12; lLower.visible = t >= 12 && t < 23; lInL.visible = lInR.visible = t >= 17.5 && t < 23;
+      lAbove.visible = fromAbove; lEarth.visible = fromAbove; lCurve.visible = t > 24.5 && t < 31; lEye.visible = t > 30.5; lName.visible = t > 32;
     };
   },
 };
@@ -370,7 +431,7 @@ const cycloneStructure: SceneDef = {
   title: 'Parts of a cyclone: eye, eye wall and rain bands',
   duration: 18,
   background: 0x0b1424,
-  camera: { pos: [0, 11.5, 14.0], look: [0, 1.5, 0] },
+  camera: { pos: [0, 14.0, 15.5], look: [0, 0.2, 0.8] },
   captions: [
     { from: 0, to: 6, text: 'A cyclone is a spinning system of clouds, winds and rain over warm ocean water, with an area of very low pressure at its centre.' },
     { from: 6, to: 12, text: 'EYE: the centre, with the lowest pressure. The wind is calm here and the sky may be clear. EYE WALL: the ring of tall clouds around the eye, with the strongest winds and heaviest rain.' },
@@ -402,7 +463,7 @@ const cycloneStructure: SceneDef = {
     }
     // a calm eye: a clear dark disc and a faint column
     const eye = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.05, 40), std(0x082f49, { rough: 0.2 })); eye.position.y = 0.02; scene.add(eye);
-    const eyeCol = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 3.8, 40, 1, true), std(0xfde68a, { opacity: 0.18, double: true, emissive: 0xfde68a, glow: 0.5 })); eyeCol.position.y = 1.9; scene.add(eyeCol);
+    const eyeCol = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 3.8, 40, 1, true), std(0x4ade80, { opacity: 0.6, double: true, emissive: 0x22c55e, glow: 0.9 })); eyeCol.position.y = 1.9; scene.add(eyeCol);
     const wind = swarm(scene, 90, 0xe0f2fe, 0.05, { glow: 0.9 });
     const le = label('EYE: calm, lowest pressure', { color: '#bbf7d0' }); le.position.set(-3.6, 3.4, 1.0);
     const lw = label('EYE WALL: strongest winds,\nheaviest rain', { color: '#fecaca' }); lw.position.set(3.6, 4.7, 0.5);
@@ -410,7 +471,7 @@ const cycloneStructure: SceneDef = {
     const le2 = label('Spinning', { color: '#fde68a' }); le2.position.set(0, 5.8, 0);
     scene.add(le, lw, lr, le2);
     return (t) => {
-      spin.rotation.y = -t * 0.35;
+      spin.rotation.y = t * 0.35;   // anticlockwise seen from above, as north of the equator
       for (let i = 0; i < 90; i++) {
         const f = frac(i / 90 + t * 0.05);
         const r = lerp(8.5, 1.7, f), a = hash(i) * 6.28 - f * 4.5 - t * 0.0;
@@ -419,7 +480,12 @@ const cycloneStructure: SceneDef = {
       }
       wind.commit();
       wallPuffs.forEach((m, i) => m.scale.setScalar((0.85 + hash(i + 2) * 0.25) * (1 + Math.sin(t * 2 + i) * 0.04)));
-      le.visible = t > 6 && t < 12; lw.visible = t > 8 && t < 14; lr.visible = t > 12; le2.visible = t < 6;
+      le.visible = t > 6 && t < 12; lw.visible = t > 9 && t < 14; lr.visible = t > 12; le2.visible = t < 6;
+      wallMat.color.setHex(t > 9 && t < 12 ? 0xfca5a5 : 0xe2e8f0);
+      // first the wall turns clear so that the calm eye inside it can be seen
+      const seeThrough = t > 6 && t < 9;
+      wallMat.transparent = true; wallMat.opacity = seeThrough ? 0.14 : 1; wallMat.depthWrite = !seeThrough;
+      bandMat.color.setHex(t > 12 ? 0x93c5fd : 0xcbd5e1);
       eyeCol.visible = t > 5;
     };
   },
@@ -463,7 +529,7 @@ const cycloneLand: SceneDef = {
       const x = lerp(-6.2, 4.8, move);
       const onLand = smooth(t, 11, 14);
       cy.position.set(x, 3.6 - onLand * 0.8, 0);
-      cy.rotation.y = -t * (1.0 - onLand * 0.7);
+      cy.rotation.y = t * (1.0 - onLand * 0.7);
       const s = 1 + smooth(t, 0, 6) * 0.25 - onLand * 0.65;
       cy.scale.setScalar(Math.max(s, 0.25));
       mat.opacity = 1; mat.color.setRGB(lerp(0.89, 0.55, onLand), lerp(0.91, 0.6, onLand), lerp(0.94, 0.66, onLand));

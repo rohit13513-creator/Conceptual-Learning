@@ -4,6 +4,8 @@ import { THREE, dispose, V } from './kit3d';
 // off screen, lets the learner drag to look around, and tells the page the time so the caption can follow. No sound, no files.
 
 export interface Caption { from: number; to: number; text: string }
+/** one name shown below the picture; col 0 left, 1 middle, 2 right */
+export interface Tag { text: string; color: string; col: 0 | 1 | 2 }
 export interface Kit3 { scene: THREE.Group; camera: THREE.PerspectiveCamera; THREE: typeof THREE }
 export interface SceneDef {
   title: string;
@@ -19,7 +21,7 @@ export interface Controller { dispose(): void; play(): void; pause(): void; seek
 // the horizontal view stays the same when the box is narrower (a phone), so nothing is cut off
 const H_FOV = 2 * Math.atan(Math.tan((50 * Math.PI) / 360) * (16 / 9));
 
-export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number, playing: boolean) => void, startPaused = false): Controller {
+export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number, playing: boolean, tags: Tag[]) => void, startPaused = false): Controller {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setClearColor(def.background);
   renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;border-radius:inherit';
@@ -64,15 +66,26 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = (2 * Math.atan(Math.tan(H_FOV / 2) / camera.aspect) * 180) / Math.PI;
-    // on a wide screen the caption lies over the bottom of the picture, so the scene is lifted a little to stay clear of it
-    if (w / h > 1.5) camera.setViewOffset(w, h, 0, Math.round(h * 0.1), w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
-    // labels: letters of 11 to 15 pixels, whatever the distance
-    const letter = Math.min(15, Math.max(10.5, w / 58)), unit = (2 * Math.tan((camera.fov * Math.PI) / 360)) / h;
-    root.traverse((o) => { const em = o.userData.em; if (em) o.scale.set(em.w * letter * unit, em.h * letter * unit, 1); });
     draw();
   };
   function draw() { pose(t); place(t); renderer.render(scene, camera); }
+  // the names that are on at this moment. Their side is judged from the starting view, so a slow sway or a drag does not move them about.
+  const ref = new THREE.PerspectiveCamera(), at = new THREE.Vector3();
+  const tags = (): Tag[] => {
+    ref.fov = camera.fov; ref.aspect = camera.aspect; ref.near = camera.near; ref.far = camera.far;
+    ref.position.set(...def.camera.pos); ref.lookAt(look); ref.updateProjectionMatrix(); ref.updateMatrixWorld();
+    root.updateMatrixWorld();
+    const out: (Tag & { y: number })[] = [];
+    root.traverseVisible((o) => {
+      const l = o.userData.label;
+      if (!l) return;
+      at.setFromMatrixPosition(o.matrixWorld).project(ref);
+      out.push({ text: l.text, color: l.color, col: at.x < -0.2 ? 0 : at.x > 0.2 ? 2 : 1, y: at.y });
+    });
+    return out.sort((p, q) => q.y - p.y).map(({ text, color, col }) => ({ text, color, col }));
+  };
+  const report = () => onTime(t, isPlaying, tags());
   const loop = (now: number) => {
     raf = 0;
     if (!visible || !isPlaying) return;
@@ -80,7 +93,7 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
     last = now;
     t = (t + dt) % def.duration;
     draw();
-    if (now - lastReport > 90) { lastReport = now; onTime(t, isPlaying); }
+    if (now - lastReport > 90) { lastReport = now; report(); }
     raf = requestAnimationFrame(loop);
   };
   const kick = () => { if (!raf && visible && isPlaying) { last = performance.now(); raf = requestAnimationFrame(loop); } };
@@ -90,7 +103,7 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
   const io = new IntersectionObserver((es) => { visible = es[0]?.isIntersecting ?? true; if (visible) { draw(); kick(); } }, { threshold: 0.05 });
   io.observe(host);
   resize();
-  onTime(t, isPlaying);
+  report();
   kick();
 
   return {
@@ -106,9 +119,9 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
       renderer.forceContextLoss();
       renderer.domElement.remove();
     },
-    play() { isPlaying = true; onTime(t, true); kick(); },
-    pause() { isPlaying = false; onTime(t, false); },
-    seek(x: number) { t = Math.max(0, Math.min(def.duration - 0.001, x)); draw(); onTime(t, isPlaying); },
+    play() { isPlaying = true; report(); kick(); },
+    pause() { isPlaying = false; report(); },
+    seek(x: number) { t = Math.max(0, Math.min(def.duration - 0.001, x)); draw(); report(); },
     playing: () => isPlaying,
   };
 }

@@ -21,31 +21,12 @@ export const std = (color: number, o: MatOpts = {}) =>
     side: o.double ? THREE.DoubleSide : THREE.FrontSide, depthWrite: !(o.opacity !== undefined && o.opacity < 0.9),
   });
 
-/** a text label that always faces the viewer; a line break in the text starts a second line. Its size on screen does not depend on how far it is:
- *  the engine sizes every label from the width of the picture, so the words stay readable on a laptop and on a phone. */
-export function label(text: string, o: { color?: string; bg?: string } = {}): THREE.Sprite {
-  const lines = text.split(String.fromCharCode(10));
-  const font = 48, line = 58, padX = 26, padY = 18;
-  const face = `800 ${font}px system-ui, "Segoe UI", Arial, sans-serif`;
-  const c = document.createElement("canvas");
-  let g = c.getContext("2d")!;
-  g.font = face;
-  const W = Math.ceil(Math.max(...lines.map((l) => g.measureText(l).width))) + padX * 2;
-  const H = lines.length * line + padY * 2;
-  c.width = W; c.height = H;
-  g = c.getContext("2d")!;
-  g.fillStyle = o.bg ?? "rgba(8,15,30,0.82)";
-  const r = 22;
-  g.beginPath(); g.moveTo(r, 2); g.arcTo(W - 2, 2, W - 2, H - 2, r); g.arcTo(W - 2, H - 2, 2, H - 2, r); g.arcTo(2, H - 2, 2, 2, r); g.arcTo(2, 2, W - 2, 2, r); g.closePath(); g.fill();
-  g.font = face;
-  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = o.color ?? "#f8fafc";
-  lines.forEach((ln, i) => g.fillText(ln, W / 2, padY + line * (i + 0.5)));
-  const tex = new THREE.CanvasTexture(c);
-  tex.anisotropy = 4; tex.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, sizeAttenuation: false }));
-  sp.userData.em = { w: W / font, h: H / font }; // size of the box measured in letters heights
-  sp.renderOrder = 20;
-  return sp;
+/** names a thing in the scene. Nothing is drawn inside the 3D picture, so words can never cover what is happening: the player
+ *  shows the text in a strip below the picture, on the left, middle or right to match where this point is. */
+export function label(text: string, o: { color?: string } = {}): THREE.Object3D {
+  const point = new THREE.Object3D();
+  point.userData.label = { text: text.split(String.fromCharCode(10)).join(" "), color: o.color ?? "#f8fafc" };
+  return point;
 }
 
 /** many small glowing balls (air, water, charges) drawn as one object; set() moves ball i, commit() uploads */

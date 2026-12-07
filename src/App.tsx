@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import ChapterMenu from './components/ChapterMenu';
+import { chapterName } from './data/chapterNames';
 import { mt, powers } from './components/MathText';
 import { setDownloadAccess } from './utils/downloadAccess';
 import { lazyView } from './lazyView';
@@ -5673,24 +5674,6 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
       {/* ── 1B. LEARN OPTICS STUDY MODULE ── */}
       {activeView === 'learn' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          {preparingFor === '10th' && (
-            <div className={`shrink-0 flex items-center gap-2 px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-              <span className="text-[11px] font-black uppercase tracking-widest font-mono mr-1 text-slate-500">Chapter:</span>
-              {(['light', 'electricity', 'magnetic'] as const).map((ch) => (
-                <button
-                  key={ch}
-                  onClick={() => setPhysicsChapter10(ch)}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                    physicsChapter10 === ch
-                      ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                      : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                  }`}
-                >
-                  {ch === 'light' ? 'Light' : ch === 'electricity' ? 'Electricity' : 'Magnetic Effects'}
-                </button>
-              ))}
-            </div>
-          )}
           {preparingFor === '10th' && physicsChapter10 === 'magnetic' ? (
             <LearnCarbon10 key="magnetic" chapter="magnetic" isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('10th'); setQbSubject('physics'); changeView('ncert'); }} onBack={() => changeView('hub')} />
           ) : preparingFor === '10th' && physicsChapter10 === 'electricity' ? (
@@ -5720,22 +5703,6 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
       {/* ── 1C. LEARN CHEMISTRY STUDY MODULE ── */}
       {activeView === 'chemNotes' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center gap-2 px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className="text-[11px] font-black uppercase tracking-widest font-mono mr-1 text-slate-500">Chapter:</span>
-            {(['reactions', 'acids', 'metals', 'carbon'] as const).map((ch) => (
-              <button
-                key={ch}
-                onClick={() => setChemChapter10(ch)}
-                className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                  chemChapter10 === ch
-                    ? isLightMode ? 'bg-emerald-600 text-white' : 'bg-emerald-500 text-slate-950'
-                    : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                {ch === 'reactions' ? 'Chemical Reactions' : ch === 'carbon' ? 'Carbon & its Compounds' : ch === 'acids' ? 'Acids, Bases & Salts' : 'Metals & Non-metals'}
-              </button>
-            ))}
-          </div>
           {chemChapter10 === 'carbon' || chemChapter10 === 'acids' || chemChapter10 === 'metals' ? (
             <LearnCarbon10 key={chemChapter10} chapter={chemChapter10} isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('10th'); setQbSubject('chemistry'); changeView('ncert'); }} onBack={() => changeView('hub')} />
           ) : (
@@ -5751,22 +5718,6 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
       {/* ── 1D. LEARN BIOLOGY (CLASS IX) STUDY MODULE ── */}
       {activeView === 'bioNotes' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex flex-wrap items-center gap-2 px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className="text-[11px] font-black uppercase tracking-widest font-mono mr-1 text-slate-500">Chapter:</span>
-            {(['cell', 'tissues', 'diversity', 'reproduction'] as const).map((ch) => (
-              <button
-                key={ch}
-                onClick={() => setBioChapter9(ch)}
-                className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                  bioChapter9 === ch
-                    ? isLightMode ? 'bg-green-600 text-white' : 'bg-green-500 text-slate-950'
-                    : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                {ch === 'cell' ? 'Cell' : ch === 'tissues' ? 'Tissues' : ch === 'diversity' ? 'Diversity' : 'Reproduction'}
-              </button>
-            ))}
-          </div>
           {bioChapter9 === 'reproduction' ? (
             <LearnCarbon10 key="repro9" chapter="repro9" isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('9th'); setQbSubject('biology'); changeView('ncert'); }} onBack={() => changeView('hub')} />
           ) : bioChapter9 === 'diversity' ? (
@@ -5793,59 +5744,6 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
       {activeView === 'bioNotes10' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center flex-wrap gap-2 px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className={`text-[11px] font-black uppercase tracking-widest font-mono mr-1 ${isLightMode ? 'text-slate-500' : 'text-slate-500'}`}>Chapter:</span>
-            <button
-              onClick={() => setBioChapter10('life-processes')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                bioChapter10 === 'life-processes'
-                  ? isLightMode ? 'bg-green-600 text-white' : 'bg-green-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Life Processes
-            </button>
-            <button
-              onClick={() => setBioChapter10('control-coordination')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                bioChapter10 === 'control-coordination'
-                  ? isLightMode ? 'bg-green-600 text-white' : 'bg-green-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Control & Coordination
-            </button>
-            <button
-              onClick={() => setBioChapter10('reproduction')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                bioChapter10 === 'reproduction'
-                  ? isLightMode ? 'bg-green-600 text-white' : 'bg-green-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              How do Organisms Reproduce?
-            </button>
-            <button
-              onClick={() => setBioChapter10('heredity')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                bioChapter10 === 'heredity'
-                  ? isLightMode ? 'bg-green-600 text-white' : 'bg-green-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Heredity
-            </button>
-            <button
-              onClick={() => setBioChapter10('environment')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                bioChapter10 === 'environment'
-                  ? isLightMode ? 'bg-green-600 text-white' : 'bg-green-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Our Environment
-            </button>
-          </div>
           {bioChapter10 === 'environment' ? (
             <LearnCarbon10 key="environment" chapter="environment" isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('10th'); setQbSubject('biology'); changeView('ncert'); }} onBack={() => changeView('hub')} />
           ) : bioChapter10 === 'heredity' ? (
@@ -5878,22 +5776,6 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
       {activeView === 'physicsNotes9' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center gap-2 px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className="text-[11px] font-black uppercase tracking-widest font-mono mr-1 text-slate-500">Chapter:</span>
-            {(['motion', 'forces', 'energy', 'sound'] as const).map((ch) => (
-              <button
-                key={ch}
-                onClick={() => setPhysicsChapter9(ch)}
-                className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                  physicsChapter9 === ch
-                    ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                    : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                {ch === 'motion' ? 'Motion' : ch === 'forces' ? 'Forces' : ch === 'energy' ? 'Work & Energy' : 'Sound'}
-              </button>
-            ))}
-          </div>
           {physicsChapter9 === 'sound' ? (
             <LearnSound9
               isLightMode={isLightMode}
@@ -5932,54 +5814,18 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
       {activeView === 'chemNotes9' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center gap-2 flex-wrap px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className="text-[11px] font-black uppercase tracking-widest font-mono mr-1 text-slate-500">Chapter:</span>
-            {([['atom', 'Journey Inside the Atom'], ['bond', 'Atomic Foundations of Matter']] as const).map(([ch, name]) => (
-              <button
-                key={ch}
-                onClick={() => setChemChapter9(ch)}
-                className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                  chemChapter9 === ch
-                    ? isLightMode ? 'bg-emerald-600 text-white' : 'bg-emerald-500 text-slate-950'
-                    : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
           <LearnCarbon10 key={chemChapter9} chapter={chemChapter9 === 'bond' ? 'bond9' : 'atom9'} isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('9th'); setQbSubject('chemistry'); changeView('ncert'); }} onBack={() => changeView('hub')} />
         </div>
       )}
 
       {activeView === 'mathsNotes10' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center gap-2 flex-wrap px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className="text-[11px] font-black uppercase tracking-widest font-mono mr-1 text-slate-500">Chapter:</span>
-            <button className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider cursor-pointer ${isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'}`}>Real Numbers</button>
-          </div>
           <LearnCarbon10 key="realNumbers" chapter="realNumbers" isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('10th'); setQbSubject('maths'); changeView('ncert'); }} onBack={() => changeView('hub')} />
         </div>
       )}
 
       {activeView === 'mathsNotes9' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center gap-2 flex-wrap px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className="text-[11px] font-black uppercase tracking-widest font-mono mr-1 text-slate-500">Chapter:</span>
-            {([['circles', 'Circles'], ['propositions', 'Propositions & Converses'], ['linear', 'Two Variables, One Line'], ['algorithms', 'The World of Algorithms'], ['quadrilaterals', 'Quadrilaterals'], ['combine', 'How Quantities Combine']] as const).map(([ch, label]) => (
-              <button
-                key={ch}
-                onClick={() => setMathsChapter9(ch)}
-                className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                  mathsChapter9 === ch
-                    ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                    : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
           {mathsChapter9 === 'combine' ? (
             <LearnCarbon10
               key="combine9"
@@ -6002,89 +5848,6 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
       {activeView === 'mathsNotes8' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center gap-2 px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className={`text-[11px] font-black uppercase tracking-widest font-mono mr-1 ${isLightMode ? 'text-slate-500' : 'text-slate-500'}`}>Chapter:</span>
-            <button
-              onClick={() => setMathsChapter8('quadrilaterals')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'quadrilaterals'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Quadrilaterals
-            </button>
-            <button
-              onClick={() => setMathsChapter8('square-and-cube')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'square-and-cube'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Squares & Cubes
-            </button>
-            <button
-              onClick={() => setMathsChapter8('fractions')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'fractions'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Fractions in Disguise
-            </button>
-            <button
-              onClick={() => setMathsChapter8('baudhayana')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'baudhayana'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Baudhāyana-Pythagoras Theorem
-            </button>
-            <button
-              onClick={() => setMathsChapter8('area')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'area'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Area
-            </button>
-            <button
-              onClick={() => setMathsChapter8('themes')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'themes'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Geometric Themes
-            </button>
-            <button
-              onClick={() => setMathsChapter8('tales')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'tales'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Dots and Lines
-            </button>
-            <button
-              onClick={() => setMathsChapter8('powerplay')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                mathsChapter8 === 'powerplay'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Power Play
-            </button>
-          </div>
           {mathsChapter8 === 'powerplay' ? (
             <LearnCarbon10 key="powerplay8" chapter="powerplay8" isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('8th'); setQbSubject('maths'); changeView('ncert'); }} onBack={() => changeView('hub')} />
           ) : mathsChapter8 === 'tales' ? (
@@ -6115,109 +5878,6 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
       {activeView === 'scienceNotes8' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <div className={`shrink-0 flex items-center gap-2 px-4 py-2 border-b transition-colors duration-300 ${isLightMode ? 'bg-white border-slate-200' : 'bg-[#0d1424] border-slate-800'}`}>
-            <span className={`text-[11px] font-black uppercase tracking-widest font-mono mr-1 ${isLightMode ? 'text-slate-500' : 'text-slate-500'}`}>Chapter:</span>
-            <button
-              onClick={() => setScienceChapter8('investigative-world')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'investigative-world'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Investigative World
-            </button>
-            <button
-              onClick={() => setScienceChapter8('invisible-living-world')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'invisible-living-world'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Invisible Living World
-            </button>
-            <button
-              onClick={() => setScienceChapter8('health')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'health'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Health
-            </button>
-            <button
-              onClick={() => setScienceChapter8('matter')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'matter'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Particulate Matter
-            </button>
-            <button
-              onClick={() => setScienceChapter8('elements-compounds')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'elements-compounds'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Elements & Compounds
-            </button>
-            <button
-              onClick={() => setScienceChapter8('harmony')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'harmony'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              How Nature Works in Harmony
-            </button>
-            <button
-              onClick={() => setScienceChapter8('solutions')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'solutions'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Solutes, Solvents & Solutions
-            </button>
-            <button
-              onClick={() => setScienceChapter8('emheat')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'emheat'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Electricity: Magnetic & Heating Effects
-            </button>
-            <button
-              onClick={() => setScienceChapter8('forces')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'forces'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Exploring Forces
-            </button>
-            <button
-              onClick={() => setScienceChapter8('pressure')}
-              className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${
-                scienceChapter8 === 'pressure'
-                  ? isLightMode ? 'bg-cyan-600 text-white' : 'bg-cyan-500 text-slate-950'
-                  : isLightMode ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              Pressure, Winds, Storms & Cyclones
-            </button>
-          </div>
           {scienceChapter8 === 'pressure' ? (
             <LearnCarbon10 key="pressure8" chapter="pressure8" isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('8th'); setQbSubject('science'); changeView('ncert'); }} onBack={() => changeView('hub')} />
           ) : scienceChapter8 === 'forces' ? (
@@ -6365,227 +6025,15 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               />
             </div>
 
-            {preparingFor === '10th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-cyan-500 text-slate-950">Real Numbers</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'chemistry' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setChemChapter10('reactions')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'reactions' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Chemical Reactions</button>
-                <button onClick={() => setChemChapter10('acids')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'acids' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Acids, Bases & Salts</button>
-                <button onClick={() => setChemChapter10('metals')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'metals' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Metals & Non-metals</button>
-                <button onClick={() => setChemChapter10('carbon')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'carbon' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Carbon & its Compounds</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'physics' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setPhysicsChapter10('light')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'light' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Light</button>
-                <button onClick={() => setPhysicsChapter10('electricity')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'electricity' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Electricity</button>
-                <button onClick={() => setPhysicsChapter10('magnetic')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'magnetic' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Magnetic Effects</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'chemistry' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setChemChapter9('atom')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter9 === 'atom' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Journey Inside the Atom</button>
-                <button onClick={() => setChemChapter9('bond')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter9 === 'bond' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Atomic Foundations of Matter</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'biology' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setBioChapter9('cell')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'cell' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Cell</button>
-                <button onClick={() => setBioChapter9('tissues')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'tissues' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Tissues in Action</button>
-                <button onClick={() => setBioChapter9('diversity')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'diversity' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Diversity & Classification</button>
-                <button onClick={() => setBioChapter9('reproduction')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'reproduction' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Reproduction</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'physics' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setPhysicsChapter9('motion')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'motion' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Motion</button>
-                <button onClick={() => setPhysicsChapter9('forces')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'forces' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Forces</button>
-                <button onClick={() => setPhysicsChapter9('energy')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'energy' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Work & Energy</button>
-                <button onClick={() => setPhysicsChapter9('sound')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'sound' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Sound</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'biology' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setBioChapter10('life-processes')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'life-processes' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Life Processes
-                </button>
-                <button
-                  onClick={() => setBioChapter10('control-coordination')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'control-coordination' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Control & Coordination
-                </button>
-                <button
-                  onClick={() => setBioChapter10('reproduction')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'reproduction' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  How do Organisms Reproduce?
-                </button>
-                <button
-                  onClick={() => setBioChapter10('heredity')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'heredity' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Heredity
-                </button>
-                <button
-                  onClick={() => setBioChapter10('environment')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'environment' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Our Environment
-                </button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setMathsChapter9('circles')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'circles' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Circles</button>
-                <button onClick={() => setMathsChapter9('propositions')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'propositions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Propositions & Converses</button>
-                <button onClick={() => setMathsChapter9('linear')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'linear' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Two Variables, One Line</button>
-                <button onClick={() => setMathsChapter9('algorithms')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'algorithms' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>The World of Algorithms</button>
-                <button onClick={() => setMathsChapter9('quadrilaterals')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'quadrilaterals' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Quadrilaterals</button>
-                <button onClick={() => setMathsChapter9('combine')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'combine' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>How Quantities Combine</button>
-              </div>
-            )}
 
-            {preparingFor === '8th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setMathsChapter8('quadrilaterals')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'quadrilaterals' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Quadrilaterals
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('square-and-cube')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'square-and-cube' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Squares & Cubes
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('fractions')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'fractions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Fractions in Disguise
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('baudhayana')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'baudhayana' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Baudhāyana-Pythagoras Theorem
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('area')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'area' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Area
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('themes')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'themes' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Geometric Themes
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('tales')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'tales' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Dots and Lines
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('powerplay')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'powerplay' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Power Play
-                </button>
-              </div>
-            )}
 
-            {preparingFor === '8th' && qbSubject === 'science' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setScienceChapter8('investigative-world')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'investigative-world' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Investigative World
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('invisible-living-world')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'invisible-living-world' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Invisible Living World
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('health')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'health' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Health
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('matter')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'matter' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Particulate Matter
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('elements-compounds')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'elements-compounds' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Elements & Compounds
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('harmony')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'harmony' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  How Nature Works in Harmony
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('solutions')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'solutions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Solutes, Solvents & Solutions
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('forces')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'forces' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Exploring Forces
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('emheat')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'emheat' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Electricity: Magnetic & Heating
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('pressure')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'pressure' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Pressure, Winds & Cyclones
-                </button>
-              </div>
-            )}
 
             {/* Accordion Questions List */}
             <div className="space-y-4">
@@ -6864,6 +6312,14 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                   <HelpCircle className="w-5 h-5 text-amber-500 inline-block animate-pulse shrink-0" />
                   Board Exam Question Bank
                 </h2>
+                {(() => {
+                  const name = chapterName(preparingFor, qbSubject, {
+                    '8th maths': mathsChapter8, '8th science': scienceChapter8, '9th maths': mathsChapter9, '9th physics': physicsChapter9,
+                    '9th chemistry': chemChapter9, '9th biology': bioChapter9, '10th physics': physicsChapter10,
+                    '10th chemistry': chemChapter10, '10th biology': bioChapter10,
+                  });
+                  return name ? <p className="text-sm font-black text-amber-500">{name}</p> : null;
+                })()}
                 <p className="text-xs font-semibold text-slate-400">
                   Select key evaluative formats to examine your formulas, diagram rules, and definitions.
                 </p>
@@ -6899,227 +6355,15 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               </div>
             </div>
 
-            {preparingFor === '10th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-cyan-500 text-slate-950">Real Numbers</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'chemistry' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setChemChapter10('reactions')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'reactions' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Chemical Reactions</button>
-                <button onClick={() => setChemChapter10('acids')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'acids' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Acids, Bases & Salts</button>
-                <button onClick={() => setChemChapter10('metals')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'metals' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Metals & Non-metals</button>
-                <button onClick={() => setChemChapter10('carbon')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'carbon' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Carbon & its Compounds</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'physics' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setPhysicsChapter10('light')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'light' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Light</button>
-                <button onClick={() => setPhysicsChapter10('electricity')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'electricity' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Electricity</button>
-                <button onClick={() => setPhysicsChapter10('magnetic')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'magnetic' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Magnetic Effects</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'chemistry' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setChemChapter9('atom')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter9 === 'atom' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Journey Inside the Atom</button>
-                <button onClick={() => setChemChapter9('bond')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter9 === 'bond' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Atomic Foundations of Matter</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'biology' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setBioChapter9('cell')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'cell' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Cell</button>
-                <button onClick={() => setBioChapter9('tissues')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'tissues' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Tissues in Action</button>
-                <button onClick={() => setBioChapter9('diversity')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'diversity' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Diversity & Classification</button>
-                <button onClick={() => setBioChapter9('reproduction')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'reproduction' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Reproduction</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'physics' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setPhysicsChapter9('motion')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'motion' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Motion</button>
-                <button onClick={() => setPhysicsChapter9('forces')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'forces' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Forces</button>
-                <button onClick={() => setPhysicsChapter9('energy')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'energy' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Work & Energy</button>
-                <button onClick={() => setPhysicsChapter9('sound')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'sound' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Sound</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'biology' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setBioChapter10('life-processes')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'life-processes' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Life Processes
-                </button>
-                <button
-                  onClick={() => setBioChapter10('control-coordination')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'control-coordination' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Control & Coordination
-                </button>
-                <button
-                  onClick={() => setBioChapter10('reproduction')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'reproduction' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  How do Organisms Reproduce?
-                </button>
-                <button
-                  onClick={() => setBioChapter10('heredity')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'heredity' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Heredity
-                </button>
-                <button
-                  onClick={() => setBioChapter10('environment')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'environment' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Our Environment
-                </button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setMathsChapter9('circles')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'circles' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Circles</button>
-                <button onClick={() => setMathsChapter9('propositions')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'propositions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Propositions & Converses</button>
-                <button onClick={() => setMathsChapter9('linear')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'linear' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Two Variables, One Line</button>
-                <button onClick={() => setMathsChapter9('algorithms')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'algorithms' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>The World of Algorithms</button>
-                <button onClick={() => setMathsChapter9('quadrilaterals')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'quadrilaterals' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Quadrilaterals</button>
-                <button onClick={() => setMathsChapter9('combine')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'combine' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>How Quantities Combine</button>
-              </div>
-            )}
 
-            {preparingFor === '8th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setMathsChapter8('quadrilaterals')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'quadrilaterals' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Quadrilaterals
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('square-and-cube')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'square-and-cube' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Squares & Cubes
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('fractions')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'fractions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Fractions in Disguise
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('baudhayana')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'baudhayana' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Baudhāyana-Pythagoras Theorem
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('area')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'area' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Area
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('themes')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'themes' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Geometric Themes
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('tales')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'tales' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Dots and Lines
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('powerplay')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'powerplay' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Power Play
-                </button>
-              </div>
-            )}
 
-            {preparingFor === '8th' && qbSubject === 'science' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setScienceChapter8('investigative-world')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'investigative-world' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Investigative World
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('invisible-living-world')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'invisible-living-world' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Invisible Living World
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('health')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'health' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Health
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('matter')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'matter' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Particulate Matter
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('elements-compounds')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'elements-compounds' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Elements & Compounds
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('harmony')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'harmony' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  How Nature Works in Harmony
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('solutions')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'solutions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Solutes, Solvents & Solutions
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('forces')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'forces' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Exploring Forces
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('emheat')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'emheat' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Electricity: Magnetic & Heating
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('pressure')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'pressure' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Pressure, Winds & Cyclones
-                </button>
-              </div>
-            )}
 
             {/* MCQ Quiz Segment (Represented flat on a single page with answer checks and key) */}
             {qbankCategory === 'quiz' && (
@@ -7812,227 +7056,15 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               </span>
             </div>
 
-            {preparingFor === '10th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button className="px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-cyan-500 text-slate-950">Real Numbers</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'chemistry' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setChemChapter10('reactions')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'reactions' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Chemical Reactions</button>
-                <button onClick={() => setChemChapter10('acids')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'acids' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Acids, Bases & Salts</button>
-                <button onClick={() => setChemChapter10('metals')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'metals' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Metals & Non-metals</button>
-                <button onClick={() => setChemChapter10('carbon')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter10 === 'carbon' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Carbon & its Compounds</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'physics' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setPhysicsChapter10('light')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'light' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Light</button>
-                <button onClick={() => setPhysicsChapter10('electricity')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'electricity' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Electricity</button>
-                <button onClick={() => setPhysicsChapter10('magnetic')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter10 === 'magnetic' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Magnetic Effects</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'chemistry' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setChemChapter9('atom')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter9 === 'atom' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Journey Inside the Atom</button>
-                <button onClick={() => setChemChapter9('bond')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${chemChapter9 === 'bond' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Atomic Foundations of Matter</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'biology' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setBioChapter9('cell')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'cell' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Cell</button>
-                <button onClick={() => setBioChapter9('tissues')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'tissues' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Tissues in Action</button>
-                <button onClick={() => setBioChapter9('diversity')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'diversity' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Diversity & Classification</button>
-                <button onClick={() => setBioChapter9('reproduction')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter9 === 'reproduction' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Reproduction</button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'physics' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setPhysicsChapter9('motion')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'motion' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Motion</button>
-                <button onClick={() => setPhysicsChapter9('forces')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'forces' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Forces</button>
-                <button onClick={() => setPhysicsChapter9('energy')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'energy' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Work & Energy</button>
-                <button onClick={() => setPhysicsChapter9('sound')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${physicsChapter9 === 'sound' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Sound</button>
-              </div>
-            )}
 
-            {preparingFor === '10th' && qbSubject === 'biology' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setBioChapter10('life-processes')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'life-processes' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Life Processes
-                </button>
-                <button
-                  onClick={() => setBioChapter10('control-coordination')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'control-coordination' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Control & Coordination
-                </button>
-                <button
-                  onClick={() => setBioChapter10('reproduction')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'reproduction' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  How do Organisms Reproduce?
-                </button>
-                <button
-                  onClick={() => setBioChapter10('heredity')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'heredity' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Heredity
-                </button>
-                <button
-                  onClick={() => setBioChapter10('environment')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${bioChapter10 === 'environment' ? 'bg-green-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Our Environment
-                </button>
-              </div>
-            )}
 
-            {preparingFor === '9th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button onClick={() => setMathsChapter9('circles')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'circles' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Circles</button>
-                <button onClick={() => setMathsChapter9('propositions')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'propositions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Propositions & Converses</button>
-                <button onClick={() => setMathsChapter9('linear')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'linear' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Two Variables, One Line</button>
-                <button onClick={() => setMathsChapter9('algorithms')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'algorithms' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>The World of Algorithms</button>
-                <button onClick={() => setMathsChapter9('quadrilaterals')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'quadrilaterals' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>Quadrilaterals</button>
-                <button onClick={() => setMathsChapter9('combine')} className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter9 === 'combine' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>How Quantities Combine</button>
-              </div>
-            )}
 
-            {preparingFor === '8th' && qbSubject === 'maths' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setMathsChapter8('quadrilaterals')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'quadrilaterals' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Quadrilaterals
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('square-and-cube')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'square-and-cube' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Squares & Cubes
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('fractions')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'fractions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Fractions in Disguise
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('baudhayana')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'baudhayana' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Baudhāyana-Pythagoras Theorem
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('area')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'area' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Area
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('themes')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'themes' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Geometric Themes
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('tales')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'tales' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Dots and Lines
-                </button>
-                <button
-                  onClick={() => setMathsChapter8('powerplay')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${mathsChapter8 === 'powerplay' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Power Play
-                </button>
-              </div>
-            )}
 
-            {preparingFor === '8th' && qbSubject === 'science' && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-black uppercase tracking-widest font-mono text-slate-500">Chapter:</span>
-                <button
-                  onClick={() => setScienceChapter8('investigative-world')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'investigative-world' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Investigative World
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('invisible-living-world')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'invisible-living-world' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Invisible Living World
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('health')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'health' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Health
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('matter')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'matter' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Particulate Matter
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('elements-compounds')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'elements-compounds' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Elements & Compounds
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('harmony')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'harmony' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  How Nature Works in Harmony
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('solutions')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'solutions' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Solutes, Solvents & Solutions
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('forces')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'forces' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Exploring Forces
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('emheat')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'emheat' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Electricity: Magnetic & Heating
-                </button>
-                <button
-                  onClick={() => setScienceChapter8('pressure')}
-                  className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider transition cursor-pointer ${scienceChapter8 === 'pressure' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-                >
-                  Pressure, Winds & Cyclones
-                </button>
-              </div>
-            )}
 
             {/* Dynamic Quiz Frame */}
             <div className="max-w-2xl mx-auto">
