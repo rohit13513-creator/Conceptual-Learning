@@ -128,3 +128,19 @@ export function dispose(root: THREE.Object3D) {
     if (Array.isArray(m)) m.forEach((x) => { x.map?.dispose?.(); x.dispose?.(); }); else if (m) { m.map?.dispose?.(); m.dispose?.(); }
   });
 }
+
+/** many plus or minus signs (electric charges), so that the sign itself is seen and not only a colour */
+export function signs(parent: THREE.Object3D, count: number, color: number, plus: boolean, size = 0.34) {
+  const mat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.9, roughness: 0.4 });
+  const mk = (w: number, h: number) => {
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(w, h, size * 0.3), mat, count);
+    m.frustumCulled = false; parent.add(m); return m;
+  };
+  const bars = plus ? [mk(size, size * 0.3), mk(size * 0.3, size)] : [mk(size, size * 0.3)];
+  const d = new THREE.Object3D();
+  const set = (i: number, x: number, y: number, z: number, s = 1) => {
+    d.position.set(x, y, z); d.scale.setScalar(Math.max(s, 0.0001)); d.updateMatrix(); bars.forEach((b) => b.setMatrixAt(i, d.matrix));
+  };
+  for (let i = 0; i < count; i++) set(i, 0, -999, 0, 0);
+  return { set, commit() { bars.forEach((b) => { b.instanceMatrix.needsUpdate = true; }); } };
+}

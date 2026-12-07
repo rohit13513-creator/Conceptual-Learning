@@ -1,4 +1,4 @@
-import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, hash, clamp, boltPoints, boltLine } from './kit3d';
+import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, hash, clamp, boltPoints, boltLine, signs } from './kit3d';
 import type { SceneDef } from './engine';
 
 // Winds and weather: sea and land breeze, how a storm forms, thunder and lightning, the lightning conductor,
@@ -42,12 +42,14 @@ const breeze: SceneDef = {
   build({ scene }) {
     studioLights(scene, { sun: 1.1 });
     const bg = sky(scene);
-    const sea = box(scene, 6.4, 1.4, 4, std(SEA, { rough: 0.2, opacity: 0.9 }), -3.6, -0.7, 0);
-    const land = box(scene, 6.4, 1.4, 4, std(LAND, { rough: 0.95 }), 3.6, -0.7, 0);
+    const sea = box(scene, 7.2, 1.4, 4, std(SEA, { rough: 0.2, opacity: 0.9 }), -3.6, -0.7, 0);
+    const land = box(scene, 7.2, 1.4, 4, std(LAND, { rough: 0.95 }), 3.6, -0.7, 0);
     const seaM = sea.material as THREE.MeshStandardMaterial, landM = land.material as THREE.MeshStandardMaterial;
     const sun = new THREE.Mesh(new THREE.SphereGeometry(0.7, 24, 16), std(SUN, { emissive: SUN, glow: 1.0 })); scene.add(sun);
     const moon = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 16), std(0xe2e8f0, { emissive: 0xcbd5e1, glow: 0.8 })); scene.add(moon);
-    const cool = swarm(scene, 70, COOL, 0.06, { glow: 0.9 }), warm = swarm(scene, 70, WARM, 0.07, { glow: 1.0 });
+    const cool = swarm(scene, 70, COOL, 0.09, { glow: 0.9 }), warm = swarm(scene, 70, WARM, 0.1, { glow: 1.0 });
+    // the four sides of the loop; the thick golden one along the ground is the breeze that people feel
+    const aWind = arrow(scene, 0xf59e0b, 0.2), aUp = arrow(scene, 0xea580c, 0.14), aBack = arrow(scene, 0x2563eb, 0.1), aDown = arrow(scene, 0x2563eb, 0.1);
     const lblSea = label('SEA'), lblLand = label('LAND');
     lblSea.position.set(-3.6, -0.6, 2.1); lblLand.position.set(3.6, -0.6, 2.1);
     const lowL = label('LOW pressure', { color: '#fecaca' }), highL = label('HIGH pressure', { color: '#bfdbfe' });
@@ -87,6 +89,12 @@ const breeze: SceneDef = {
         if (hot) { warm.set(i, x, y, z, sc); cool.hide(i); } else { cool.set(i, x, y, z, sc); warm.hide(i); }
       }
       cool.commit(); warm.commit();
+      const d = day ? 1 : -1, since = day ? t : t - 12, change = Math.abs(t - 12) < 0.8;
+      const slide = frac(t * 0.5) * 0.5;
+      aWind.set(V(d * (-2.6 + slide), 1.25, 1.7), V(d * (2.0 + slide), 1.25, 1.7), !change && since > 6);
+      aUp.set(V(d * 4.7, 1.3 + slide, 1.7), V(d * 4.7, 3.6 + slide, 1.7), !change && since > 1);
+      aBack.set(V(d * (2.4 - slide), 4.9, 1.7), V(d * (-2.0 - slide), 4.9, 1.7), !change && since > 8);
+      aDown.set(V(d * -4.7, 3.8 - slide, 1.7), V(d * -4.7, 1.5 - slide, 1.7), !change && since > 8);
       lowL.position.set(day ? 4.0 : -4.0, 4.9, 0); highL.position.set(day ? -4.0 : 4.0, 4.9, 0);
       bb.visible = t >= 6 && t < 12; lb.visible = t >= 18;
     };
@@ -98,7 +106,7 @@ const storm: SceneDef = {
   title: 'How a storm forms',
   duration: 26,
   background: 0x0b1424,
-  camera: { pos: [0, 4.2, 12.5], look: [0, 3.2, 0] },
+  camera: { pos: [0, 4.2, 12.5], look: [0, 3.4, 0] },
   captions: [
     { from: 0, to: 5, text: 'The sun heats the land. Warm, moist air becomes light and rises. A low pressure area forms below it.' },
     { from: 5, to: 10, text: 'Cooler air from nearby high pressure areas rushes in. It also gets heated and rises: this goes on as a cycle.' },
@@ -109,46 +117,68 @@ const storm: SceneDef = {
   build({ scene }) {
     studioLights(scene);
     const bg = sky(scene, 90, 45, -9);
-    void bg;
+    const bgM = bg.material as THREE.MeshBasicMaterial;
     box(scene, 18, 0.5, 7, std(0x4d7c0f, { rough: 0.95 }), 0, -0.25, 0);
     const sun = new THREE.Mesh(new THREE.SphereGeometry(0.8, 24, 16), std(SUN, { emissive: SUN, glow: 1.0 })); sun.position.set(-6.5, 8, -4); scene.add(sun);
-    const warm = swarm(scene, 70, WARM, 0.08, { glow: 1.0 }), cool = swarm(scene, 70, COOL, 0.07, { glow: 0.9 });
-    const cl = cloud(scene, 18, [3.0, 1.2, 1.6], CLOUD, 11); cl.g.position.set(0, 7.2, 0);
-    const rain = swarm(scene, 220, 0x93c5fd, 0.06, { glow: 0.9 });
-    const low = label('LOW pressure', { color: '#fecaca' }); low.position.set(0, 0.35, 2.2);
-    const hiL = label('HIGH pressure', { color: '#bfdbfe' }), hiR = label('HIGH pressure', { color: '#bfdbfe' });
-    hiL.position.set(-6.2, 0.9, 1.6); hiR.position.set(6.2, 0.9, 1.6);
-    const lw = label('Warm, moist air rises', { color: '#fed7aa' }); lw.position.set(0, 4.4, 2.0);
-    const lc = label('Vapour condenses: cloud', { color: '#e2e8f0' }); lc.position.set(4.2, 6.6, 1.6);
-    const ls = label('STORM: strong winds and rain', { color: '#fde68a' }); ls.position.set(0, 9.2, 1.0);
-    scene.add(low, hiL, hiR, lw, lc, ls);
+    const trees = [-6.2, -4.6, 4.8, 6.4].map((x) => {
+      const g = new THREE.Group(); g.position.set(x, 0, 1.2); scene.add(g);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 1.4, 10), std(0x78350f)); trunk.position.y = 0.7; g.add(trunk);
+      const crown = new THREE.Mesh(new THREE.SphereGeometry(0.7, 18, 14), std(0x166534)); crown.position.y = 1.8; g.add(crown);
+      return g;
+    });
+    const warm = swarm(scene, 70, WARM, 0.1, { glow: 1.0 }), cool = swarm(scene, 70, 0x2563eb, 0.09, { glow: 0.9 });
+    const rise = [-1.1, 0, 1.1].map(() => arrow(scene, 0xea580c, 0.14));
+    const inL = arrow(scene, 0x2563eb, 0.17), inR = arrow(scene, 0x2563eb, 0.17);
+    const cl = cloud(scene, 22, [3.2, 1.2, 1.6], CLOUD, 11); cl.g.position.set(0, 7.0, 0);
+    const droplets = swarm(scene, 60, 0x38bdf8, 0.09, { glow: 1.0 });
+    const rain = swarm(scene, 260, 0x1d4ed8, 0.07, { glow: 0.9 });
+    const gusts: THREE.Mesh[] = [];
+    for (let i = 0; i < 14; i++) gusts.push(box(scene, 1.5, 0.07, 0.07, std(0xffffff, { emissive: 0xffffff, glow: 0.7 }), 0, 1 + hash(i) * 3.6, 1.4 + hash(i + 3)));
+    const at = (text: string, color: string, x: number, y: number, z = 0) => { const l = label(text, { color }); l.position.set(x, y, z); scene.add(l); return l; };
+    const low = at('LOW pressure', '#fecaca', 0, 0.35, 2.2);
+    const hiL = at('HIGH pressure', '#bfdbfe', -6.2, 0.9, 1.6), hiR = at('HIGH pressure', '#bfdbfe', 6.2, 0.9, 1.6);
+    const lw = at('Warm, moist air rises', '#fed7aa', 0, 4.4, 2);
+    const lc = at('Vapour condenses: cloud', '#e2e8f0', 4.2, 6.6, 1.6);
+    const ld = at('Drops grow heavy and fall', '#bae6fd', 0, 5, 1.6);
+    const ls = at('STORM: strong winds and rain', '#fde68a', 0, 9.2, 1);
     return (t) => {
-      const rise = smooth(t, 0.8, 2);
+      const rising = smooth(t, 0.8, 2);
+      const wind = smooth(t, 20.5, 22);
+      const gloom = smooth(t, 13, 21);
+      bgM.color.setRGB(lerp(0.49, 0.22, gloom), lerp(0.83, 0.34, gloom), lerp(0.99, 0.47, gloom));
       for (let i = 0; i < 70; i++) {
         const f = frac(i / 70 + t * 0.07);
-        const x = (hash(i) - 0.5) * 1.8 * (0.6 + f * 1.4);
-        warm.set(i, x, 0.3 + f * 6.2, (hash(i + 5) - 0.5) * 2.0, rise * (1 - f * 0.4));
+        warm.set(i, (hash(i) - 0.5) * 1.8 * (0.6 + f * 1.4), 0.3 + f * 6.0, (hash(i + 5) - 0.5) * 2.0, rising * (1 - f * 0.4) * (1 - wind));
+        const side = i % 2 ? 1 : -1, g = frac(i / 70 * 2 + t * 0.12);
+        cool.set(i, side * (7.6 - g * 6.6), 0.3 + hash(i + 8) * 0.8 * (1 - g * 0.4) + g * g * 1.2, 1.2 + (hash(i + 2) - 0.5) * 1.6, smooth(t, 5, 6.5) * (1 - wind));
       }
-      warm.commit();
-      for (let i = 0; i < 70; i++) {
-        const side = i % 2 ? 1 : -1;
-        const f = frac(i / 70 * 2 + t * 0.12);
-        const show = smooth(t, 5, 6.5);
-        const x = side * (7 - f * 6.2);
-        cool.set(i, x, 0.3 + (hash(i + 8) * 0.8) * (1 - f * 0.4) + f * f * 1.2, (hash(i + 2) - 0.5) * 2.0, show);
-      }
-      cool.commit();
-      const grow = smooth(t, 10, 15);
-      cl.puffs.forEach((m, k) => m.scale.setScalar(m.userData.s * (0.05 + 0.95 * grow) * (1 + Math.sin(t * 0.7 + k) * 0.03)));
+      warm.commit(); cool.commit();
+      rise.forEach((r, k) => { const x = (k - 1) * 1.1, up = frac(t * 0.45 + k * 0.3) * 1.4; r.set(V(x, 0.6 + up, 2), V(x, 2.6 + up, 2), t > 1 && t < 15.5); });
+      const slide = frac(t * 0.8) * 0.7;
+      inL.set(V(-5.8 + slide, 0.75, 2.4), V(-2.4 + slide, 0.75, 2.4), t > 5 && t < 15.5);
+      inR.set(V(5.8 - slide, 0.75, 2.4), V(2.4 - slide, 0.75, 2.4), t > 5 && t < 15.5);
+      const grow = smooth(t, 9.5, 14);
+      cl.g.visible = grow > 0.02;
+      cl.puffs.forEach((m, k) => m.scale.setScalar(m.userData.s * (0.03 + 0.97 * grow) * (1 + Math.sin(t * 0.7 + k) * 0.03)));
       const dark = smooth(t, 15, 18);
       cl.mat.color.setRGB(lerp(0.95, 0.42, dark), lerp(0.96, 0.46, dark), lerp(0.98, 0.54, dark));
-      for (let i = 0; i < 220; i++) {
-        const on = smooth(t, 15.5, 17);
-        const f = frac(t * 0.55 + hash(i) * 3);
-        rain.set(i, (hash(i + 1) - 0.5) * 6.0 + Math.sin(t * 0.8) * 0.4 * f, 6.6 - f * 6.4, (hash(i + 9) - 0.5) * 2.6, on * 1.2 * (f < 0.97 ? 1 : 0));
+      // droplets in front of the cloud: first tiny, then fewer-looking and big, just before they fall
+      for (let i = 0; i < 60; i++) {
+        const big = smooth(t, 14.5, 17.5);
+        const size = smooth(t, 10.5, 12) * (i % 4 === 0 ? 0.6 + big * 1.4 : 0.6 * (1 - big));
+        droplets.set(i, (hash(i + 50) - 0.5) * 5.4, 6.1 + hash(i + 51) * 1.4 - (i % 4 === 0 ? smooth(t, 16, 18) * 0.6 : 0), 2.2, t < 19 ? size : 0);
+      }
+      droplets.commit();
+      const raining = smooth(t, 16, 17.5);
+      for (let i = 0; i < 260; i++) {
+        const f = frac(t * (0.55 + wind * 0.35) + hash(i) * 3);
+        rain.set(i, (hash(i + 1) - 0.5) * 9 - 1.2 * wind + f * wind * 3.2, 6.2 - f * 6.0, (hash(i + 9) - 0.5) * 3, raining * 1.2);
       }
       rain.commit();
-      low.visible = t < 15; hiL.visible = hiR.visible = t > 5 && t < 15; lw.visible = t > 1 && t < 10; lc.visible = t > 11 && t < 15.5; ls.visible = t > 21;
+      trees.forEach((g, i) => { g.rotation.z = -wind * (0.42 + Math.sin(t * 5 + i) * 0.1); });
+      gusts.forEach((m, i) => { m.visible = wind > 0.3; m.position.x = -9 + frac(t * 0.55 + hash(i + 7)) * 18; });
+      low.visible = t < 15; hiL.visible = hiR.visible = t > 5 && t < 15; lw.visible = t > 1 && t < 10; lc.visible = t > 11 && t < 15.5;
+      ld.visible = t >= 15.5 && t < 21; ls.visible = t > 21;
     };
   },
 };
@@ -180,8 +210,8 @@ const thunder: SceneDef = {
     const cl = cloud(scene, 26, [4.4, 1.8, 2.0], 0x64748b, 21); cl.g.position.set(0, 8.2, 0);
     const NI = 36, NW = 36;
     const ice = swarm(scene, NI, 0xf8fafc, 0.1, { glow: 0.7 }), drop = swarm(scene, NW, WATER, 0.11, { glow: 0.7 });
-    const plus = swarm(scene, 26, 0xf87171, 0.09, { glow: 1.0 }), minus = swarm(scene, 26, 0x60a5fa, 0.09, { glow: 1.0 });
-    const gplus = swarm(scene, 22, 0xf87171, 0.09, { glow: 1.0 });
+    const plus = signs(scene, 26, 0xf87171, true, 0.42), minus = signs(scene, 26, 0x60a5fa, false, 0.42);
+    const gplus = signs(scene, 22, 0xf87171, true, 0.42);
     const up = [arrow(scene, 0xfbbf24, 0.07), arrow(scene, 0xfbbf24, 0.07)], dn = [arrow(scene, 0xfbbf24, 0.07), arrow(scene, 0xfbbf24, 0.07)];
     const bolt = boltLine(0xfff7c2), bolt2 = boltLine(0xfff7c2); scene.add(bolt.line, bolt2.line);
     const shock = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 8, 64), std(0xfde68a, { emissive: 0xfde68a, glow: 1.0, opacity: 0.8 })); shock.rotation.x = Math.PI / 2; scene.add(shock);
@@ -209,14 +239,15 @@ const thunder: SceneDef = {
       }
       drop.commit();
       for (let i = 0; i < 26; i++) {
-        plus.set(i, (hash(i + 11) - 0.5) * 7.4, 10.5 + hash(i + 12) * 0.5, (hash(i + 13) - 0.5) * 2.0, smooth(t, 6.5, 8) * (t < 15 || t > 17 ? 1 : 0.5));
-        minus.set(i, (hash(i + 14) - 0.5) * 7.4, 6.2 + hash(i + 15) * 0.4, (hash(i + 16) - 0.5) * 2.0, smooth(t, 6.5, 8));
+        const gone = i % 3 ? smooth(t, 15.2 + hash(i) * 2.2, 15.9 + hash(i) * 2.2) : 0;   // two out of three jump across
+        plus.set(i, (i / 26 - 0.5) * 7.8, 10.6 + (i % 2) * 0.55, 2.2, smooth(t, 6.5, 8));
+        minus.set(i, (i / 26 - 0.5) * 7.8, 6.1 - (i % 2) * 0.4, 2.2, smooth(t, 6.5, 8) * (1 - gone));
       }
       plus.commit(); minus.commit();
       for (let i = 0; i < 22; i++) {
         const x = i < 8 ? -5 + (hash(i) - 0.5) * 1.2 : i < 16 ? 5 + (hash(i) - 0.5) * 1.8 : -9 + hash(i + 3) * 18;
         const y = i < 8 ? 3.3 + hash(i + 2) * 0.5 : i < 16 ? 3.0 + hash(i + 2) * 0.4 : 0.15;
-        gplus.set(i, x, y, 1 + (hash(i + 8) - 0.5) * 1.4, smooth(t, 10, 12) * (t < 19 ? 1 : 0.5));
+        gplus.set(i, x, y, 2.3, smooth(t, 10, 12) * (1 - (i % 3 ? smooth(t, 15.2 + hash(i) * 2.2, 15.9 + hash(i) * 2.2) : 0)));
       }
       gplus.commit();
       const shown = rub > 0.01;
@@ -246,54 +277,87 @@ const thunder: SceneDef = {
 // ── 13. The lightning conductor ─────────────────────────────────────────────────────────────────
 const conductor: SceneDef = {
   title: 'How a lightning conductor protects a building',
-  duration: 16,
+  duration: 18,
   background: 0x070d1c,
-  camera: { pos: [0, 4.4, 16.5], look: [0, 4.0, 0] },
+  camera: { pos: [0, 4.0, 16.0], look: [0, 3.3, 0] },
   captions: [
-    { from: 0, to: 5, text: 'Two buildings stand under a thundercloud. The building on the right has a lightning conductor: a metal rod fixed along its wall.' },
-    { from: 5, to: 10, text: 'Lightning strikes. On the left the charges pass through the building and damage it.' },
-    { from: 10, to: 16, text: 'On the right the pointed top of the rod, higher than the building, takes the charges. They flow down the rod into the ground, and the building is safe.' },
+    { from: 0, to: 5, text: 'Two buildings stand under a thundercloud. The one on the right has a lightning conductor: a metal rod from above its roof down to a plate buried in the ground.' },
+    { from: 5, to: 10, text: 'Lightning strikes the building without a conductor. The charges rush through the building itself and damage it.' },
+    { from: 10, to: 18, text: 'Lightning strikes the right side. The pointed tip, higher than the building, takes the charges. They flow down the rod into the ground, and the building is safe.' },
   ],
   build({ scene }) {
-    scene.add(new THREE.HemisphereLight(0x9fb4ff, 0x1a2036, 0.8));
-    const d = new THREE.DirectionalLight(0xffffff, 1.0); d.position.set(4, 9, 6); scene.add(d);
+    scene.add(new THREE.HemisphereLight(0x9fb4ff, 0x1a2036, 1.0));
+    const d = new THREE.DirectionalLight(0xffffff, 1.2); d.position.set(4, 9, 6); scene.add(d);
     const flashL = new THREE.PointLight(0xfff3a8, 0, 60); flashL.position.set(0, 6, 3); scene.add(flashL);
-    box(scene, 20, 0.2, 7, std(0x365314, { rough: 0.95 }), 0, -0.1, 0);
-    const soil = box(scene, 20, 2.0, 7, std(0x78350f, { rough: 1, opacity: 0.55 }), 0, -1.2, 0); void soil;
-    const bld = (x: number) => { const g = new THREE.Group(); g.position.x = x; scene.add(g);
+    // the ground is drawn cut open: a thin layer of grass and see-through soil below it
+    box(scene, 20, 0.18, 3.0, std(0x4d7c0f, { rough: 0.95 }), 0, -0.09, 0);
+    box(scene, 20, 2.4, 3.0, std(0xa16207, { rough: 1, opacity: 0.35 }), 0, -1.38, 0);
+    const bld = (x: number) => {
+      const g = new THREE.Group(); g.position.x = x; scene.add(g);
       const body = box(g, 3.0, 4.2, 2.4, std(0xe2e8f0, { rough: 0.8 }), 0, 2.1, 0);
       for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) box(g, 0.6, 0.6, 0.05, std(0x38bdf8, { rough: 0.2 }), -0.6 + c * 1.2, 1.0 + r * 1.2, 1.22);
-      return { g, body }; };
-    const A = bld(-4.5), B = bld(4.5);
-    // the conductor: a rod up the wall, above the roof, and a plate buried in the ground
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 6.6, 10), std(0xfacc15, { metal: 0.6, rough: 0.3, emissive: 0xca8a04, glow: 0.6 })); rod.position.set(6.2, 2.6, 0.4); scene.add(rod);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.6, 10), std(0xfacc15, { metal: 0.6, emissive: 0xca8a04, glow: 0.6 })); tip.position.set(6.2, 6.2, 0.4); scene.add(tip);
-    const plate = box(scene, 1.2, 0.08, 1.2, std(0xe5b25d, { metal: 0.8 }), 6.2, -1.8, 0.4); void plate;
-    const cl = cloud(scene, 26, [6.5, 1.4, 2.0], 0x64748b, 31); cl.g.position.set(0, 9.6, 0);
+      return { g, body: body.material as THREE.MeshStandardMaterial };
+    };
+    const A = bld(-4.5); bld(4.0);
+    // cracks and fallen pieces on the building that is struck
+    const cracks = new THREE.Group(); scene.add(cracks);
+    const path = [[-4.5, 4.2], [-4.9, 3.4], [-4.3, 2.7], [-5.0, 1.9], [-4.4, 1.1], [-4.8, 0.2]];
+    const dark = std(0x111827);
+    for (let i = 0; i < path.length - 1; i++) {
+      const [x1, y1] = path[i], [x2, y2] = path[i + 1];
+      const m = box(cracks, 0.14, Math.hypot(x2 - x1, y2 - y1), 0.1, dark, (x1 + x2) / 2, (y1 + y2) / 2, 1.28);
+      m.rotation.z = Math.atan2(x1 - x2, y2 - y1);
+    }
+    const bits = [0, 1, 2, 3, 4, 5].map((i) => box(scene, 0.35, 0.28, 0.35, std(0xcbd5e1), -4.5, 4.3, 1.4 + (i % 2) * 0.3));
+    // the conductor: one unbroken rod from the pointed tip down to the buried plate
+    const gold = std(0xfacc15, { metal: 0.5, rough: 0.3, emissive: 0xca8a04, glow: 0.7 });
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 7.8, 10), gold); rod.position.set(5.8, 2.1, 1.3); scene.add(rod);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.7, 10), gold); tip.position.set(5.8, 6.35, 1.3); scene.add(tip);
+    box(scene, 1.4, 0.14, 1.2, gold, 5.8, -1.85, 1.0);
+    const cl = cloud(scene, 26, [6.5, 1.4, 2.0], 0x64748b, 31); cl.g.position.set(0, 9.2, 0);
     const bolt1 = boltLine(0xfff7c2), bolt2 = boltLine(0xfff7c2); scene.add(bolt1.line, bolt2.line);
-    const flow = swarm(scene, 30, 0xfde047, 0.1, { glow: 1.2 });
-    const lA = label('No conductor: damage', { color: '#fecaca' }); lA.position.set(-4.5, 6.4, 1.5);
-    const lB = label('Lightning conductor: safe', { color: '#bbf7d0' }); lB.position.set(4.6, 7.4, 1.5);
-    const lg = label('Charges flow into the ground', { color: '#fde68a' }); lg.position.set(6.2, -1.0, 2.2);
-    scene.add(lA, lB, lg);
+    const through = swarm(scene, 40, 0xfde047, 0.13, { glow: 1.2 });
+    const flow = swarm(scene, 30, 0xfde047, 0.17, { glow: 1.2 });
+    const spread = swarm(scene, 40, 0xfde047, 0.1, { glow: 1.2 });
+    const at = (text: string, color: string, x: number, y: number, z = 0) => { const l = label(text, { color }); l.position.set(x, y, z); scene.add(l); return l; };
+    const n1 = at('No conductor', '#f8fafc', -4.5, 6, 1.5), n2 = at('With a conductor', '#f8fafc', 4.6, 7, 1.5);
+    const lA = at('Charges go through the building: damage', '#fecaca', -4.5, 5, 1.5);
+    const lg = at('Charges go safely into the ground', '#fde68a', 5.8, -1, 2);
+    const safe = at('Building is safe', '#bbf7d0', 4.6, 5, 1.5);
     return (t) => {
-      const strike = (t > 5 && t < 5.8 && Math.sin(t * 50) > -0.3) || (t > 6.4 && t < 6.8) || (t > 10 && t < 10.7 && Math.sin(t * 50) > -0.3);
+      const s1 = (t > 5 && t < 5.8 && Math.sin(t * 50) > -0.3) || (t > 6.4 && t < 6.9);
+      const s2 = (t > 10 && t < 10.9 && Math.sin(t * 50) > -0.3) || (t > 12 && t < 12.4);
       const k = Math.floor(t * 20) % 3;
-      bolt1.line.visible = strike && t < 9.5; bolt2.line.visible = strike;
-      if (bolt1.line.visible) bolt1.set(boltPoints(V(-4.2, 8.9, 0.8), V(-4.5, 4.3, 0.8), 3 + k * 4, 0.7, 14));
-      if (bolt2.line.visible) bolt2.set(boltPoints(V(6.0, 8.9, 0.8), V(6.2, 6.4, 0.4), 9 + k * 4, 0.6, 10));
-      flashL.intensity = strike ? 12 : 0;
-      const hurt = smooth(t, 5, 5.4) * (1 - smooth(t, 9.5, 10));
-      (A.body.material as THREE.MeshStandardMaterial).emissive.setRGB(0.9 * hurt, 0.1 * hurt, 0.05 * hurt);
-      A.g.position.x = -4.5 + Math.sin(t * 60) * 0.05 * hurt;
-      // charges running down the rod
+      bolt1.line.visible = s1; bolt2.line.visible = s2;
+      if (s1) bolt1.set(boltPoints(V(-4.2, 8.6, 0.8), V(-4.5, 4.3, 1.2), 3 + k * 4, 0.7, 14));
+      if (s2) bolt2.set(boltPoints(V(5.4, 8.6, 0.8), V(5.8, 6.7, 1.3), 9 + k * 4, 0.5, 8));
+      flashL.intensity = s1 || s2 ? 12 : 0;
+      const hurt = smooth(t, 5, 5.3) * (1 - smooth(t, 8.5, 9.5));
+      A.body.emissive.setRGB(0.8 * hurt, 0.12 * hurt, 0.05 * hurt); A.body.emissiveIntensity = 1;
+      A.g.position.x = -4.5 + Math.sin(t * 60) * 0.06 * hurt;
+      cracks.visible = t > 5.4;
+      bits.forEach((b, i) => {
+        const f = smooth(t, 5.5 + i * 0.15, 7 + i * 0.15);
+        b.visible = t > 5.5;
+        b.position.set(-4.5 + (i - 2.5) * (0.35 + f * 0.55), 4.3 - f * f * 4.1, 1.4 + (i % 2) * 0.3);
+        b.rotation.z = f * (i - 2.5);
+      });
+      for (let i = 0; i < 40; i++) {
+        const f = frac(t * 0.8 + i / 40);
+        through.set(i, -4.5 + (hash(i) - 0.5) * 2.2 * f, 4.2 - f * 4.3, 1.32, t > 5.2 && t < 9.3 ? 1 : 0);
+      }
+      through.commit();
       for (let i = 0; i < 30; i++) {
-        const f = frac(t * 0.9 + i / 30);
-        const on = smooth(t, 10, 10.6);
-        flow.set(i, 6.2 + (hash(i) - 0.5) * 0.08, 6.3 - f * 8.1, 0.4 + (hash(i + 1) - 0.5) * 0.08, on);
+        const f = frac(t * 0.8 + i / 30);
+        flow.set(i, 5.8, 6.4 - f * 8.2, 1.3, smooth(t, 10, 10.5));
       }
       flow.commit();
-      lA.visible = t > 5.5 && t < 11; lB.visible = t > 10; lg.visible = t > 11;
+      for (let i = 0; i < 40; i++) {
+        const f = frac(t * 0.6 + i / 40), a = (i / 40) * 6.28;
+        spread.set(i, 5.8 + Math.cos(a) * f * 2.4, -1.85 - Math.abs(Math.sin(a)) * f * 0.6, 1.3, smooth(t, 11, 11.6) * (1 - f));
+      }
+      spread.commit();
+      n1.visible = n2.visible = t < 5; lA.visible = t > 5.4 && t < 11; lg.visible = t > 11; safe.visible = t > 12;
     };
   },
 };
@@ -388,6 +452,7 @@ const cycloneForm: SceneDef = {
         warm.commit(); vapour.commit();
         // step 2: the cloud grows and gives out heat
         const grow = smooth(t, 6, 10) * 0.75 + smooth(t, 12, 16) * 0.25 + smooth(t, 18, 22) * 0.2;
+        cl.g.visible = grow > 0.01;
         cl.puffs.forEach((m, k) => m.scale.setScalar(m.userData.s * (0.02 + grow) * (1 + Math.sin(t * 1.4 + k) * 0.03)));
         cl.mat.color.setRGB(lerp(0.95, 0.6, smooth(t, 14, 22)), lerp(0.96, 0.65, smooth(t, 14, 22)), lerp(0.98, 0.72, smooth(t, 14, 22)));
         heatRings.forEach((m, i) => { const f = frac(t * 0.55 + i / 3); m.visible = t > 7 && t < 12; m.position.set(0, 7.2, 0); m.scale.setScalar(2.2 + f * 4.5); (m.material as THREE.MeshStandardMaterial).opacity = 0.85 * (1 - f); });
@@ -496,57 +561,79 @@ const cycloneLand: SceneDef = {
   title: 'A cyclone reaches the land: storm surge and weakening',
   duration: 22,
   background: 0x0b1424,
-  camera: { pos: [0, 6.4, 15.5], look: [0, 1.8, 0] },
+  camera: { pos: [0, 6.2, 14.8], look: [0, 1.8, 0] },
   captions: [
     { from: 0, to: 6, text: 'Over the warm ocean the cyclone keeps getting its fuel: warm, moist air. As long as it stays over warm sea water it grows stronger.' },
-    { from: 6, to: 12, text: 'Near the coast the strong winds push the sea water towards the shore as a wall of water 3 to 12 metres high: the STORM SURGE.' },
-    { from: 12, to: 22, text: 'Once the cyclone reaches land, its supply of warm, moist air is cut off. It slowly loses strength and dies out, but the damage it leaves can take months or years to repair.' },
+    { from: 6, to: 12, text: 'Near the coast the strong winds push the sea water onto the land as a wall of water 3 to 12 metres high: the STORM SURGE. It floods the coast.' },
+    { from: 12, to: 22, text: 'On land the supply of warm, moist air is cut off, so the cyclone weakens and dies out. The damage it leaves can take months or years to repair.' },
   ],
   build({ scene }) {
     studioLights(scene);
-    const seaMat = std(0x0c4a6e, { rough: 0.25, opacity: 0.92 });
-    box(scene, 9, 0.6, 7, seaMat, -4.5, -0.3, 0);
+    box(scene, 9, 0.6, 7, std(0x0c4a6e, { rough: 0.25 }), -4.5, -0.3, 0);
     box(scene, 9, 0.9, 7, std(0x4d7c0f, { rough: 0.95 }), 4.5, -0.45, 0);
-    // houses and trees on the coast
-    for (let i = 0; i < 4; i++) { box(scene, 0.9, 0.8, 0.9, std(0xfde68a), 1.6 + i * 1.4, 0.4, -1 + (i % 2) * 1.6); box(scene, 0.15, 0.6, 0.15, std(0x78350f), 2.1 + i * 1.3, 0.3, 2.0); }
-    const surge = box(scene, 2.2, 1, 7, std(WATER, { opacity: 0.75, rough: 0.15 }), 0, 0.5, 0);
+    const houses = [0, 1, 2, 3].map((i) => {
+      const g = new THREE.Group(); g.position.set(1.4 + i * 1.6, 0, -0.8 + (i % 2) * 2.0); scene.add(g);
+      box(g, 1.0, 0.9, 1.0, std(0xfde68a), 0, 0.45, 0);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.85, 0.6, 4), std(0xb91c1c)); roof.position.y = 1.2; roof.rotation.y = Math.PI / 4; g.add(roof);
+      return { g, roof };
+    });
+    const trees = [0, 1, 2, 3].map((i) => {
+      const g = new THREE.Group(); g.position.set(2.1 + i * 1.5, 0, i % 2 ? -1.6 : 2.4); scene.add(g);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 1.1, 8), std(0x78350f)); trunk.position.y = 0.55; g.add(trunk);
+      const crown = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), std(0x166534)); crown.position.y = 1.35; g.add(crown);
+      return g;
+    });
+    // the surge: a wedge of water with a curling front, one unit long and one unit high, stretched as it comes in
+    const sh = new THREE.Shape();
+    sh.moveTo(0, 0); sh.lineTo(1, 0); sh.quadraticCurveTo(1.02, 0.85, 0.8, 1); sh.quadraticCurveTo(0.55, 0.62, 0, 0.5); sh.closePath();
+    const surge = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 7, bevelEnabled: false }), std(WATER, { opacity: 0.62, rough: 0.15, double: true }));
+    scene.add(surge);
+    const push = [0, 1, 2].map(() => arrow(scene, 0xe2e8f0, 0.12));
     const cy = new THREE.Group(); scene.add(cy);
     const mat = std(0xe2e8f0, { rough: 0.95, emissive: 0x334155, glow: 0.25 });
-    const pf: THREE.Mesh[] = [];
     for (let arm = 0; arm < 3; arm++) for (let k = 0; k < 18; k++) {
       const f = k / 18, ang = arm * 2.09 + f * 3.6, r = 0.7 + f * 2.2;
       const m = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 9), mat);
-      m.position.set(Math.cos(ang) * r, hash(arm * 30 + k) * 0.4, Math.sin(ang) * r); m.scale.y = 0.6; cy.add(m); pf.push(m);
+      m.position.set(Math.cos(ang) * r, hash(arm * 30 + k) * 0.4, Math.sin(ang) * r); m.scale.y = 0.6; cy.add(m);
     }
-    const fuel = swarm(scene, 60, WARM, 0.08, { glow: 1.0 });
-    const arrowF = arrow(scene, 0xfb923c, 0.09);
-    const lf = label('Fuel: warm, moist air\nfrom the ocean', { color: '#fed7aa' }); lf.position.set(-4.6, 5.8, 0);
-    const ls = label('STORM SURGE:\nwall of water', { color: '#bae6fd' }); ls.position.set(-0.6, 3.0, 2.5);
-    const lo = label('Fuel cut off:\nit weakens', { color: '#fecaca' }); lo.position.set(4.2, 5.6, 0);
-    scene.add(lf, ls, lo);
+    const fuel = swarm(scene, 60, WARM, 0.1, { glow: 1.0 });
+    const arrowF = arrow(scene, 0xfb923c, 0.14);
+    const at = (text: string, color: string, x: number, y: number, z = 0) => { const l = label(text, { color }); l.position.set(x, y, z); scene.add(l); return l; };
+    const lf = at('Fuel: warm, moist air from the ocean', '#fed7aa', -4.6, 5.8);
+    const ls = at('STORM SURGE floods the coast', '#bae6fd', -0.6, 3, 2.5);
+    const lo = at('Fuel cut off: it weakens', '#fecaca', 4.2, 5.6);
+    const ld = at('Damage left behind', '#fde68a', 4.2, 1, 2.5);
     return (t) => {
-      const move = smooth(t, 0, 13);
-      const x = lerp(-6.2, 4.8, move);
-      const onLand = smooth(t, 11, 14);
-      cy.position.set(x, 3.6 - onLand * 0.8, 0);
-      cy.rotation.y = t * (1.0 - onLand * 0.7);
-      const s = 1 + smooth(t, 0, 6) * 0.25 - onLand * 0.65;
-      cy.scale.setScalar(Math.max(s, 0.25));
-      mat.opacity = 1; mat.color.setRGB(lerp(0.89, 0.55, onLand), lerp(0.91, 0.6, onLand), lerp(0.94, 0.66, onLand));
-      // fuel streams up from the sea under the cyclone while it is over the water
-      const over = 1 - smooth(t, 9, 12);
+      const x = t < 6 ? lerp(-6.2, -2.8, smooth(t, 0, 6)) : t < 10.8 ? lerp(-2.8, -0.9, (t - 6) / 4.8) : lerp(-0.9, 4.8, smooth(t, 10.8, 14.8));
+      const onLand = smooth(t, 11.5, 14.5);
+      cy.position.set(x, 4.2 - onLand * 0.8, 0);
+      // the angle is built up from the speed (which falls from 1 to 0.3 between 11 s and 14 s), so it never turns backwards
+      const u = clamp((t - 11) / 3);
+      const slowed = 3 * (u * u * u - (u * u * u * u) / 2) + Math.max(0, t - 14);
+      cy.rotation.y = t - 0.7 * slowed;
+      cy.scale.setScalar(Math.max(1 + smooth(t, 0, 6) * 0.25 - onLand * 0.65, 0.25));
+      mat.color.setRGB(lerp(0.89, 0.55, onLand), lerp(0.91, 0.6, onLand), lerp(0.94, 0.66, onLand));
+      const over = 1 - smooth(x, -0.6, 0.6);      // fuel only while the centre is over the sea
       for (let i = 0; i < 60; i++) {
         const f = frac(i / 60 + t * 0.12);
-        fuel.set(i, x + (hash(i) - 0.5) * 3.2, 0.2 + f * 2.8, (hash(i + 4) - 0.5) * 3.2, over * (1 - f * 0.3));
+        fuel.set(i, x + (hash(i) - 0.5) * 3.2, 0.2 + f * 3.4, (hash(i + 4) - 0.5) * 3.2, over * (1 - f * 0.3));
       }
       fuel.commit();
-      arrowF.set(V(x, 0.3, 2.6), V(x, 2.4, 2.6), over > 0.2);
-      // the storm surge: a wall of water that rushes up the coast between 6 and 12 s
-      const sg = smooth(t, 6, 11) * (1 - smooth(t, 16, 20));
-      surge.visible = sg > 0.01;
-      surge.scale.set(1, 0.3 + sg * 2.0, 1);
-      surge.position.set(lerp(-1.2, 2.4, smooth(t, 6, 12)), 0.15 + sg * 1.0, 0);
-      lf.visible = t < 12; ls.visible = t >= 6 && t < 14; lo.visible = t >= 13;
+      arrowF.set(V(x, 0.3, 2.9), V(x, 2.9, 2.9), over > 0.2);
+      const come = smooth(t, 6, 11), leave = smooth(t, 14, 18);
+      const reach = 1.2 + come * 6.3 * (1 - leave), height = (0.35 + come * 1.15) * (1 - leave);
+      surge.visible = t > 6 && height > 0.03;
+      surge.position.set(-1.2, 0, -3.5);
+      surge.scale.set(reach, Math.max(height, 0.03), 1);
+      const slide = frac(t * 0.9) * 0.8;
+      push.forEach((a, i) => a.set(V(-6.4 + slide, 1.0 + i * 0.55, 2.6 - i), V(-3.4 + slide, 1.0 + i * 0.55, 2.6 - i), t > 6 && t < 11.5));
+      houses.forEach(({ g, roof }, i) => {
+        const hit = smooth(t, 8.6 + i * 0.8, 9.8 + i * 0.8);
+        g.rotation.z = -hit * (0.22 + (i % 2) * 0.16);
+        roof.position.set(hit * 0.55, 1.2 - hit * 0.25, 0); roof.rotation.z = -hit * 0.7;
+      });
+      trees.forEach((g, i) => { g.rotation.z = -smooth(t, 8.2 + i * 0.7, 9.4 + i * 0.7) * (i % 2 ? 1.45 : 1.15); });
+      lf.visible = t < 11; ls.visible = t >= 6.5 && t < 14; lo.visible = t >= 13; ld.visible = t >= 17;
     };
   },
 };

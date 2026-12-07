@@ -10,74 +10,87 @@ const sucker: SceneDef = {
   title: 'Why a rubber sucker sticks',
   duration: 18,
   background: 0x0b1424,
-  camera: { pos: [0, 3.6, 10.0], look: [0, 2.2, 0] },
+  camera: { pos: [0, 3.2, 8.4], look: [0, 1.8, 0] },
   captions: [
-    { from: 0, to: 3.5, text: 'Two identical suckers: one above a smooth surface, one above a rough surface. Air presses on everything.' },
-    { from: 3.5, to: 8, text: 'Press them down. On the smooth surface the air inside is pushed out, so the pressure inside falls.' },
-    { from: 8, to: 13, text: 'The outside air pressure is now much higher than inside, and it holds the sucker firmly. On the rough surface air leaks in through the gaps.' },
-    { from: 13, to: 18, text: 'Pulling needs a big force on the smooth surface. The sucker on the rough surface comes off easily.' },
+    { from: 0, to: 3.5, text: 'Two identical rubber suckers, one over a smooth surface and one over a rough surface. They are shown see-through, so the air inside can be seen.' },
+    { from: 3.5, to: 8, text: 'Press them down: the air is squeezed out. The smooth surface seals the rim. On the rough surface air leaks back in through the gaps.' },
+    { from: 8, to: 13, text: 'Smooth: little air is left inside, so the higher air pressure outside (blue) holds the sucker down. Rough: the pushes inside (red) and outside are equal again.' },
+    { from: 13, to: 18, text: 'The sucker on the smooth surface holds even against a big pull. The one on the rough surface comes off with a small pull.' },
   ],
   build({ scene }) {
     studioLights(scene);
     box(scene, 12, 0.3, 4, std(0x334155, { rough: 0.9 }), 0, -0.15, 0);
-    const smoothP = box(scene, 4, 0.5, 2.6, std(0xe2e8f0, { rough: 0.08, metal: 0.2 }), -3, 0.25, 0);
-    const roughP = box(scene, 4, 0.5, 2.6, std(0x78716c, { rough: 1 }), 3, 0.25, 0);
-    void smoothP;
-    for (let i = 0; i < 40; i++) {
-      const b = box(scene, 0.22, 0.12 + hash(i) * 0.12, 0.22, std(0x57534e, { rough: 1 }), 3 + (hash(i + 7) - 0.5) * 3.6, 0.55, (hash(i + 3) - 0.5) * 2.2);
-      void b;
-    }
-    void roughP;
+    box(scene, 4, 0.5, 2.8, std(0xe2e8f0, { rough: 0.08, metal: 0.2 }), -3, 0.25, 0);
+    box(scene, 4, 0.5, 2.8, std(0x78716c, { rough: 1 }), 3, 0.25, 0);
+    for (let i = 0; i < 46; i++) box(scene, 0.24, 0.14 + hash(i) * 0.16, 0.24, std(0x57534e, { rough: 1 }), 3 + (hash(i + 7) - 0.5) * 3.7, 0.55, (hash(i + 3) - 0.5) * 2.5);
     const mkCup = (x: number) => {
       const g = new THREE.Group(); g.position.x = x; scene.add(g);
-      const cup = new THREE.Mesh(new THREE.SphereGeometry(1.0, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), std(RED, { rough: 0.3, double: true }));
+      const cup = new THREE.Mesh(new THREE.SphereGeometry(1.25, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), std(RED, { rough: 0.3, double: true, opacity: 0.42 }));
       g.add(cup);
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.0, 16), std(0x1f2937));
-      stem.position.y = 1.25; g.add(stem);
-      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), std(0x1f2937)); knob.position.y = 1.85; g.add(knob);
-      return g;
+      const lip = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.07, 10, 48), std(RED, { rough: 0.3 })); lip.rotation.x = Math.PI / 2; g.add(lip);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.8, 16), std(0x64748b)); g.add(stem);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), std(0x64748b)); g.add(knob);
+      /** tall = 1 is the resting shape, smaller is squashed */
+      const shape = (y: number, tall: number) => {
+        g.position.y = y; cup.scale.y = tall;
+        stem.position.y = 1.25 * tall + 0.4; knob.position.y = 1.25 * tall + 0.85;
+      };
+      return { shape };
     };
     const L = mkCup(-3), R = mkCup(3);
-    const air = swarm(scene, 90, SKY, 0.045, { glow: 0.8 });   // the air around, drifting
-    const inL = swarm(scene, 14, SKY, 0.05, { glow: 0.9 });    // the air inside the left cup, pushed out
-    const inR = swarm(scene, 14, SKY, 0.05, { glow: 0.9 });
-    const aL = [arrow(scene, 0x60a5fa, 0.07), arrow(scene, 0x60a5fa, 0.07), arrow(scene, 0x60a5fa, 0.07)];
-    const aPull = arrow(scene, GOLD, 0.08), aPullR = arrow(scene, GOLD, 0.08);
-    const l1 = label('Smooth surface'); l1.position.set(-3, 5.4, 0);
-    const l2 = label('Rough surface'); l2.position.set(3, 5.4, 0);
-    const lo = label('LOW pressure inside', { color: '#fecaca' }); lo.position.set(-3, 0.95, 1.4);
-    const hi = label('HIGH outside pressure holds it', { color: '#bfdbfe' }); hi.position.set(-3, 4.7, 0);
-    const lk = label('Air leaks in', { color: '#fde68a' }); lk.position.set(3, 0.95, 1.4);
-    scene.add(l1, l2, lo, hi, lk);
+    const air = swarm(scene, 80, SKY, 0.045, { glow: 0.8 });
+    const N = 22;
+    const inL = swarm(scene, N, 0xe0f2fe, 0.075, { glow: 1.0 }), inR = swarm(scene, N, 0xe0f2fe, 0.075, { glow: 1.0 });
+    const outL = [-0.65, 0, 0.65].map(() => arrow(scene, 0x60a5fa, 0.08)), outR = [-0.65, 0, 0.65].map(() => arrow(scene, 0x60a5fa, 0.08));
+    const pushL = arrow(scene, RED, 0.04), pushR = [-0.55, 0, 0.55].map(() => arrow(scene, RED, 0.08));
+    const pullL = arrow(scene, GOLD, 0.14), pullR = arrow(scene, GOLD, 0.06);
+    const at = (text: string, color: string, x: number, y: number, z = 0) => { const l = label(text, { color }); l.position.set(x, y, z); scene.add(l); return l; };
+    at('Smooth surface', '#f8fafc', -3, 5.2); at('Rough surface', '#f8fafc', 3, 5.2);
+    const lo = at('Little air inside: LOW pressure', '#fecaca', -3, 1.0, 1.5);
+    const eq = at('Air is back inside: equal pushes', '#fde68a', 3, 1.0, 1.5);
+    const big = at('Big pull, still stuck', '#fde68a', -3, 4.8), small = at('Small pull, comes off', '#fde68a', 3, 4.8);
     return (t) => {
-      const press = smooth(t, 3.2, 5.0);
-      const pull = smooth(t, 13.0, 16.0);
-      const yTop = 1.5;
-      L.position.y = lerp(yTop, 0.5, press) + pull * 0.35;    // the smooth one stays down (it only stretches a little)
-      R.position.y = lerp(yTop, 0.55, press) + pull * 3.2;    // the rough one comes right off
-      // outside air drifting everywhere
-      for (let i = 0; i < 90; i++) {
-        const x = -6 + 12 * hash(i) + Math.sin(t * 0.8 + i) * 0.3;
-        const y = 0.9 + 4.5 * hash(i + 11) + Math.cos(t * 0.9 + i * 1.3) * 0.3;
-        const z = -1.2 + 2.4 * hash(i + 23);
-        air.set(i, x, y, z);
+      const down = smooth(t, 2.4, 3.6), squash = smooth(t, 3.6, 4.8);
+      const backL = smooth(t, 4.8, 5.8), backR = smooth(t, 5.2, 8.0);
+      const pull = smooth(t, 13.4, 15.6);
+      const yL = lerp(1.3, 0.55, down), tallL = 1 - 0.62 * squash + 0.14 * backL + 0.28 * pull;
+      const yR = lerp(1.3, 0.66, down) + pull * 2.0, tallR = 1 - 0.62 * squash + 0.62 * backR;
+      L.shape(yL, tallL); R.shape(yR, tallR);
+      for (let i = 0; i < 80; i++) {
+        const side = i % 2 ? 1 : -1;
+        const x = side * (4.5 + hash(i) * 1.9) + Math.sin(t * 0.8 + i) * 0.25 - (i % 5 === 0 ? side * 3.4 : 0);
+        const y = (i % 5 === 0 ? 3.2 : 0.9) + 2.0 * hash(i + 11) + Math.cos(t * 0.9 + i * 1.3) * 0.25;
+        air.set(i, x, y, -1.2 + 2.4 * hash(i + 23));
       }
       air.commit();
-      // air inside the left cup leaves between 3.2 and 6.5; the right keeps leaking in
-      for (let i = 0; i < 14; i++) {
-        const a = hash(i + 40) * Math.PI * 2, r = 0.7 * Math.sqrt(hash(i + 50));
-        const gone = smooth(t, 3.5 + hash(i) * 2.0, 5.0 + hash(i) * 2.2);
-        const cx = -3 + Math.cos(a) * r, cz = Math.sin(a) * r;
-        if (gone >= 1) inL.hide(i); else inL.set(i, cx + Math.cos(a) * gone * 2.5, L.position.y * 0.5 + 0.3 + gone * 0.2, cz + Math.sin(a) * gone * 2.5);
-        const flow = frac(t * 0.6 + i / 14);
-        if (t > 4.5 && t < 16) inR.set(i, 3 + Math.cos(a) * (1.9 - flow * 1.5), 0.45 + flow * 0.2, Math.sin(a) * (1.9 - flow * 1.5)); else inR.set(i, 3 + Math.cos(a) * r, R.position.y * 0.5 + 0.3, Math.sin(a) * r);
+      for (let i = 0; i < N; i++) {
+        const a = hash(i + 40) * Math.PI * 2, r = 0.95 * Math.sqrt(hash(i + 50)), h = 0.15 + hash(i + 60) * 0.75 * Math.sqrt(1 - Math.min(r / 1.2, 1) ** 2);
+        const jit = Math.sin(t * 3 + i) * 0.04;
+        // squeezed out under the rim, sideways
+        const leave = smooth(t, 3.6 + hash(i) * 0.7, 4.4 + hash(i) * 0.7);
+        const flyX = Math.cos(a) * (r + leave * 1.5), flyZ = Math.sin(a) * (r + leave * 1.5);
+        if (i < 3) inL.set(i, -3 + Math.cos(a) * r + jit, yL + h * 1.25 * tallL, Math.sin(a) * r);
+        else if (leave < 1) inL.set(i, -3 + flyX, yL + h * 1.25 * tallL * (1 - leave) + 0.08, flyZ);
+        else inL.hide(i);
+        // the rough one: the same air goes out, then comes back in through the gaps
+        const comeBack = smooth(t, 5.0 + hash(i + 5) * 2.2, 6.0 + hash(i + 5) * 2.2);
+        const out = leave * (1 - comeBack);
+        inR.set(i, 3 + Math.cos(a) * (r + out * 1.5) + jit, yR + h * 1.25 * tallR * (1 - out) + 0.06, Math.sin(a) * (r + out * 1.5));
       }
       inL.commit(); inR.commit();
-      const showArrows = t > 8 && t < 17;
-      [-0.6, 0, 0.6].forEach((dx, k) => aL[k].set(V(-3 + dx, 4.0, 0), V(-3 + dx, 2.9 + L.position.y * 0.1, 0), showArrows));
-      aPull.set(V(-3, 2.9 + pull * 0.4, 0), V(-3, 4.3 + pull * 0.4, 0), t > 13.5);
-      aPullR.set(V(3, 2.9 + pull * 3.2, 0), V(3, 4.3 + pull * 3.2, 0), t > 13.5);
-      lo.visible = t > 5 && t < 13; hi.visible = t > 8 && t < 13; lk.visible = t > 5.5 && t < 13;
+      const showForces = t > 8 && t < 18;
+      [-0.65, 0, 0.65].forEach((dx, k) => {
+        const topL = yL + 1.25 * tallL * Math.sqrt(1 - (dx / 1.25) ** 2) + 0.1;
+        outL[k].set(V(-3 + dx * 1.35, topL + 1.25, 0.9), V(-3 + dx * 1.35, topL, 0.9), showForces);
+        const topR = yR + 1.25 * tallR + 0.1;
+        outR[k].set(V(3 + dx * 1.35, topR + 0.75, 0.9), V(3 + dx * 1.35, topR, 0.9), showForces && t < 13);
+      });
+      pushL.set(V(-3, yL + 0.1, 0.9), V(-3, yL + 0.4, 0.9), showForces);
+      [-0.55, 0, 0.55].forEach((dx, k) => pushR[k].set(V(3 + dx, yR + 0.1, 0.9), V(3 + dx, yR + 0.85, 0.9), showForces && t < 13));
+      const knobL = yL + 1.25 * tallL + 1.15, knobR = yR + 1.25 * tallR + 1.15;
+      pullL.set(V(-3, knobL, 0), V(-3, knobL + 1.7, 0), t > 13.2);
+      pullR.set(V(3, knobR, 0), V(3, knobR + 0.7, 0), t > 13.2);
+      lo.visible = t > 5.5 && t < 13; eq.visible = t > 7.5 && t < 13; big.visible = small.visible = t > 14;
     };
   },
 };
@@ -144,44 +157,63 @@ const balloonStraw: SceneDef = {
 // ── 7. Air presses on everything, in every direction ────────────────────────────────────────────
 const airAllDirections: SceneDef = {
   title: 'Air presses in all directions',
-  duration: 12,
+  duration: 14,
   background: 0x0b1424,
-  camera: { pos: [3.5, 3.4, 8.0], look: [0, 1.6, 0] },
+  camera: { pos: [4.2, 4.6, 8.2], look: [0, 2.5, 0] },
   captions: [
-    { from: 0, to: 4, text: 'The atmosphere is a blanket of air around the Earth. Its tiny particles are always moving and hitting every surface.' },
-    { from: 4, to: 8.5, text: 'The air presses on an object from above, below and from every side: this is atmospheric pressure.' },
-    { from: 8.5, to: 12, text: 'We are not crushed because the pressure inside our body equals the pressure outside, so the pushes balance.' },
+    { from: 0, to: 4, text: 'A box is held in the air. The tiny particles of air around it are always moving, and they keep hitting every one of its faces.' },
+    { from: 4, to: 8.5, text: 'So the air pushes on it from above, from below and from every side: this is atmospheric pressure.' },
+    { from: 8.5, to: 14, text: 'Why are we not crushed? The air and liquids inside our body push outward (red) just as hard as the air outside pushes inward (blue), so the pushes balance.' },
   ],
   build({ scene }) {
     studioLights(scene);
-    box(scene, 9, 0.2, 5, std(0x334155, { rough: 0.9 }), 0, -0.1, 0);
-    const cube = box(scene, 1.8, 1.8, 1.8, std(0xfbbf24, { rough: 0.4 }), 0, 1.0, 0);
-    const air = swarm(scene, 150, SKY, 0.05, { glow: 0.8 });
+    const C = V(0, 2.6, 0);
+    const cube = box(scene, 1.7, 1.7, 1.7, std(0xfbbf24, { rough: 0.4 }), C.x, C.y, C.z);
     const dirs: [number, number, number][] = [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
-    const arrows = dirs.map(() => arrow(scene, 0x60a5fa, 0.06));
-    const inside = arrow(scene, 0xf87171, 0.06), inside2 = arrow(scene, 0xf87171, 0.06);
-    const l1 = label('Air pressure acts on every side', { color: '#bfdbfe' }); l1.position.set(0, 4.2, 0);
-    const l2 = label('Outside pressure = inside pressure', { color: '#bbf7d0' }); l2.position.set(0, 4.2, 0);
-    scene.add(l1, l2);
+    const hits = swarm(scene, 168, SKY, 0.065, { glow: 0.9 });
+    const arrows = dirs.map(() => arrow(scene, 0x60a5fa, 0.1));
+    // a simple see-through person for the last step
+    const person = new THREE.Group(); scene.add(person);
+    const skin = std(0xfbbf24, { rough: 0.5, opacity: 0.35, double: true });
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.55, 28, 20), skin); head.position.set(0, 4.15, 0); person.add(head);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.75, 2.1, 32), skin); trunk.position.set(0, 2.5, 0); person.add(trunk);
+    [-0.38, 0.38].forEach((x) => { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 1.5, 20), skin); leg.position.set(x, 0.7, 0); person.add(leg); });
+    const levels = [3.2, 2.5, 1.8];
+    const pushIn: ReturnType<typeof arrow>[] = [], pushOut: ReturnType<typeof arrow>[] = [];
+    for (let i = 0; i < 6; i++) { pushIn.push(arrow(scene, 0x60a5fa, 0.09)); pushOut.push(arrow(scene, RED, 0.09)); }
+    const at = (text: string, color: string, x: number, y: number, z = 0) => { const l = label(text, { color }); l.position.set(x, y, z); scene.add(l); return l; };
+    const l0 = at('Air particles hit every face', '#bae6fd', 0, 5);
+    const l1 = at('Air pushes from all six sides', '#bfdbfe', 0, 5);
+    const lin = at('Blue: air outside pushes in', '#bfdbfe', -4, 4), lout = at('Red: body pushes out', '#fecaca', 4, 4);
     return (t) => {
-      for (let i = 0; i < 150; i++) {
-        const sp = 0.6 + hash(i) * 0.9;
-        const x = -4 + 8 * frac(hash(i + 1) + Math.sin(t * sp + i) * 0.05 + t * 0.03 * (hash(i + 5) - 0.5));
-        const y = 0.1 + 3.8 * frac(hash(i + 2) + Math.sin(t * sp * 1.2 + i * 2) * 0.05);
-        const z = -2.2 + 4.4 * frac(hash(i + 3) + Math.cos(t * sp + i) * 0.04);
-        air.set(i, x, y, z);
+      const body = t >= 8.5;
+      cube.visible = !body; person.visible = body;
+      for (let i = 0; i < 168; i++) {
+        const n = dirs[i % 6];
+        // distance from the surface: comes in, strikes, bounces away
+        const d = Math.abs(frac(t * (0.45 + hash(i) * 0.4) + hash(i + 9)) * 2 - 1) * 1.9;
+        const u = (hash(i + 1) - 0.5) * 1.6, v = (hash(i + 2) - 0.5) * 1.6;
+        if (!body) {
+          const out = 0.92 + d;
+          hits.set(i, C.x + (n[0] ? n[0] * out : u), C.y + (n[1] ? n[1] * out : n[0] ? u : v), C.z + (n[2] ? n[2] * out : v));
+        } else {
+          const a = hash(i + 3) * 6.28, r = 0.95 + d * 1.2;
+          hits.set(i, Math.cos(a) * r, 0.4 + hash(i + 4) * 4.2, Math.sin(a) * r, 0.8);
+        }
       }
-      air.commit();
-      const show = t > 4 && t < 8.5;
-      const d = 0.55 + Math.sin(t * 4) * 0.06;
-      dirs.forEach((dv, k) => {
-        const from = V(dv[0] * (1.0 + 1.4), 1.0 + dv[1] * (1.0 + 1.4), dv[2] * (1.0 + 1.4));
-        const to = V(dv[0] * (1.0 + d * 0.2), 1.0 + dv[1] * (1.0 + d * 0.2), dv[2] * (1.0 + d * 0.2));
-        arrows[k].set(from, to, show || t > 8.5);
+      hits.commit();
+      const beat = Math.sin(t * 4) * 0.05;
+      dirs.forEach((n, k) => {
+        const from = V(C.x + n[0] * 2.6, C.y + n[1] * 2.5, C.z + n[2] * 2.6);
+        const to = V(C.x + n[0] * (0.92 + beat), C.y + n[1] * (0.92 + beat), C.z + n[2] * (0.92 + beat));
+        arrows[k].set(from, to, !body && t > 4);
       });
-      inside.set(V(0.3, 1.0, 0.0), V(-0.8, 1.0, 0.0), t > 8.5);
-      inside2.set(V(-0.3, 1.0, 0.0), V(0.8, 1.0, 0.0), t > 8.5);
-      l1.visible = show; l2.visible = t > 8.5;
+      for (let i = 0; i < 6; i++) {
+        const side = i < 3 ? -1 : 1, y = levels[i % 3];
+        pushIn[i].set(V(side * 2.05, y, 0.9), V(side * 0.9, y, 0.9), body);
+        pushOut[i].set(V(side * 0.06, y - 0.22, 0.9), V(side * 0.82, y - 0.22, 0.9), body && t > 10);
+      }
+      l0.visible = t < 4; l1.visible = t >= 4 && !body; lin.visible = body; lout.visible = t > 10;
     };
   },
 };
@@ -234,58 +266,77 @@ const fastAir: SceneDef = {
 };
 
 // ── 9. A roof in a storm ────────────────────────────────────────────────────────────────────────
+// Both houses are cut open at the front, so that the air inside them can be seen.
 const roofWind: SceneDef = {
   title: 'Why roofs are blown away in a storm',
   duration: 20,
   background: 0x0e1a33,
-  camera: { pos: [0, 4.6, 12.0], look: [0, 2.0, 0] },
+  camera: { pos: [0, 4.0, 12.2], look: [0, 2.5, 0] },
   captions: [
-    { from: 0, to: 4, text: 'A strong storm wind blows fast over the roofs of two houses. The house on the left has its doors and windows closed.' },
-    { from: 4, to: 9, text: 'Fast wind means LOW pressure above the roof. The pressure inside the closed house stays higher.' },
+    { from: 0, to: 4, text: 'A storm wind blows fast over two houses (cut open so you can see inside). The left house is shut; the right house has its doors and windows open.' },
+    { from: 4, to: 9, text: 'Fast wind means LOW pressure above the roof (short blue arrow). The still air shut inside has higher pressure and pushes up harder (long red arrows).' },
     { from: 9, to: 14, text: 'If the difference is large and the roof is weak, the roof is lifted and blown away.' },
-    { from: 14, to: 20, text: 'In the house on the right the doors and windows are open. The wind passes through, the pressure difference is small, and the roof stays safe.' },
+    { from: 14, to: 20, text: 'In the open house the wind rushes through inside too. The pushes from above and below are nearly equal, so the roof stays safe.' },
   ],
   build({ scene }) {
     studioLights(scene);
-    box(scene, 16, 0.2, 6, std(0x3f6212, { rough: 0.95 }), 0, -0.1, 0);
+    box(scene, 17, 0.2, 6, std(0x3f6212, { rough: 0.95 }), 0, -0.1, 0);
+    const wallM = std(0xfde68a, { rough: 0.8 }), inner = std(0xa8874a, { rough: 0.9 });
     const house = (x: number, open: boolean) => {
       const g = new THREE.Group(); g.position.x = x; scene.add(g);
-      box(g, 3.6, 2.6, 3.0, std(0xfde68a, { rough: 0.8 }), 0, 1.3, 0);
-      const door = box(g, 0.9, 1.5, 0.06, std(open ? 0x1e293b : WOOD, { rough: 0.7 }), 0, 0.75, 1.53);
-      void door;
-      const w = [-1.1, 1.1];
-      w.forEach((wx) => box(g, 0.8, 0.8, 0.06, std(open ? 0x1e293b : 0x7dd3fc, { rough: 0.2 }), wx, 1.6, 1.53));
-      const roof = new THREE.Group(); roof.position.y = 2.6; g.add(roof);
-      const sh = new THREE.Shape(); sh.moveTo(-2.1, 0); sh.lineTo(2.1, 0); sh.lineTo(0, 1.4); sh.closePath();
+      box(g, 3.8, 2.7, 0.16, inner, 0, 1.35, -1.45);                       // back wall
+      [-1.82, 1.82].forEach((wx) => {
+        if (!open) box(g, 0.18, 2.7, 3.0, wallM, wx, 1.35, 0);
+        else { box(g, 0.18, 0.5, 3.0, wallM, wx, 2.45, 0); box(g, 0.18, 0.3, 3.0, wallM, wx, 0.15, 0); }
+      });
+      const roof = new THREE.Group(); roof.position.y = 2.7; g.add(roof);
+      const sh = new THREE.Shape(); sh.moveTo(-2.15, 0); sh.lineTo(2.15, 0); sh.lineTo(0, 1.3); sh.closePath();
       const rm = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 3.4, bevelEnabled: false }), std(0xb91c1c, { rough: 0.6 }));
       rm.position.z = -1.7; roof.add(rm);
-      return { g, roof };
+      return { roof };
     };
-    const A = house(-4, false), B = house(4, true);
-    const wind = swarm(scene, 90, 0xe0f2fe, 0.06, { glow: 0.9 });
-    const lo = label('LOW pressure', { color: '#bfdbfe' }); lo.position.set(-4, 6.0, 0);
-    const hi = label('Higher pressure', { color: '#fecaca' }); hi.position.set(-4, 1.3, 1.9);
-    const up = arrow(scene, 0xf87171, 0.08);
-    const safe = label('Roof is safe', { color: '#bbf7d0' }); safe.position.set(4, 6.0, 0);
-    const thr = label('Wind passes through', { color: '#fde68a' }); thr.position.set(4, 1.3, 1.9);
-    scene.add(lo, hi, safe, thr);
+    const A = house(-4, false); const B = house(4, true);
+    const wind = swarm(scene, 110, 0xe0f2fe, 0.065, { glow: 0.9 });
+    const still = swarm(scene, 40, RED, 0.07, { glow: 0.9 });
+    const through = swarm(scene, 60, 0xe0f2fe, 0.065, { glow: 0.9 });
+    const upA = [-1.0, 0, 1.0].map(() => arrow(scene, RED, 0.1)), upB = [-1.0, 0, 1.0].map(() => arrow(scene, RED, 0.08));
+    const dnA = arrow(scene, 0x60a5fa, 0.1), dnB = arrow(scene, 0x60a5fa, 0.08);
+    const at = (text: string, color: string, x: number, y: number, z = 0) => { const l = label(text, { color }); l.position.set(x, y, z); scene.add(l); return l; };
+    const shut = at('Doors and windows shut', '#f8fafc', -4, 0.4), opened = at('Doors and windows open', '#f8fafc', 4, 0.4);
+    const lo = at('LOW pressure above', '#bfdbfe', -4, 6), hi = at('HIGHER pressure inside', '#fecaca', -4, 1.3);
+    const off = at('Roof is blown off', '#fecaca', 0, 5);
+    const thr = at('Wind passes through', '#fde68a', 4, 1.3), safe = at('Roof is safe', '#bbf7d0', 4, 6);
     return (t) => {
-      const lift = smooth(t, 9, 11.5), away = smooth(t, 11.5, 15);
-      A.roof.position.set(-lift * 0.2 + away * -1.2, 2.6 + lift * 1.4 + away * 2.0, 0 + away * -0.2);
-      A.roof.position.x = away * 7.5 * 0.0 + away * 3.0 - 0 * 0; A.roof.position.x = 0 + away * 6.0;
-      A.roof.rotation.set(away * -0.9, 0, away * -0.5);
-      B.roof.position.y = 2.6 + Math.sin(t * 12) * 0.01 * smooth(t, 9, 11);
-      // wind: flows from left to right above the roofs, and through the right-hand house
-      for (let i = 0; i < 90; i++) {
-        const f = frac(t * 0.28 + i / 90 + hash(i) * 0.05);
-        const x = -8 + f * 16;
-        let y = 4.9 + hash(i + 1) * 1.1;
-        if (x > 1.8 && x < 6.1 && i % 3 === 0) y = 1.0 + hash(i + 2) * 0.9;     // the right-hand house lets some wind through
-        wind.set(i, x, y, (hash(i + 5) - 0.5) * 2.4, 1);
+      const up = smooth(t, 9, 10.8), over = smooth(t, 10.6, 13.6);
+      // the roof is pushed up, tumbles over and lands between the two houses
+      A.roof.position.set(over * 4.0, 2.7 + up * 1.9 * (1 - over) - over * 2.2 + Math.sin(over * Math.PI) * 1.9, over * 0.6);
+      A.roof.rotation.z = -up * 0.25 - over * 2.9;
+      B.roof.position.y = 2.7 + Math.sin(t * 14) * 0.012;
+      for (let i = 0; i < 110; i++) {
+        const f = frac(t * 0.42 + i / 110 + hash(i) * 0.04);
+        const x = -8.5 + f * 17;
+        const nearRoof = Math.max(0, 1 - Math.abs(Math.abs(x) - 4) / 2.4);
+        wind.set(i, x, 4.35 + hash(i + 1) * 1.0 + nearRoof * 0.35, (hash(i + 5) - 0.5) * 2.4);
       }
       wind.commit();
-      up.set(V(-4, 2.0, 0), V(-4, 2.0 + 1.0 + lift * 0.4, 0), t > 4 && t < 12);
-      lo.visible = t > 4 && t < 14.5; hi.visible = t > 4 && t < 14.5; safe.visible = t > 15; thr.visible = t > 14.5;
+      for (let i = 0; i < 40; i++) {
+        const x = -4 + (hash(i + 20) - 0.5) * 3.2, y = 0.3 + hash(i + 21) * 2.2 + (t > 11 ? smooth(t, 11, 14) * hash(i) * 1.5 : 0);
+        still.set(i, x + Math.sin(t * 2 + i) * 0.07, y + Math.cos(t * 2.3 + i) * 0.07, (hash(i + 22) - 0.5) * 2.2);
+      }
+      still.commit();
+      for (let i = 0; i < 60; i++) {
+        const f = frac(t * 0.55 + i / 60);
+        through.set(i, 0.9 + f * 6.4, 0.55 + hash(i + 30) * 1.55, (hash(i + 31) - 0.5) * 1.8);
+      }
+      through.commit();
+      [-1.0, 0, 1.0].forEach((dx, k) => {
+        upA[k].set(V(-4 + dx, 1.1, 1.2), V(-4 + dx, 2.6, 1.2), t > 4.5 && t < 10);
+        upB[k].set(V(4 + dx, 1.9, 1.2), V(4 + dx, 2.6, 1.2), t > 15);
+      });
+      dnA.set(V(-5.7, 4.55, 1.6), V(-5.7, 3.85, 1.6), t > 4.5 && t < 10);
+      dnB.set(V(5.7, 4.55, 1.6), V(5.7, 3.85, 1.6), t > 15);
+      shut.visible = opened.visible = t < 4;
+      lo.visible = hi.visible = t > 4.5 && t < 11; off.visible = t >= 11 && t < 15; thr.visible = t > 14; safe.visible = t > 15;
     };
   },
 };

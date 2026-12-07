@@ -65,7 +65,7 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = (2 * Math.atan(Math.tan(H_FOV / 2) / camera.aspect) * 180) / Math.PI;
+    camera.fov = camera.aspect > 16 / 9 ? 50 : (2 * Math.atan(Math.tan(H_FOV / 2) / camera.aspect) * 180) / Math.PI;
     camera.updateProjectionMatrix();
     draw();
   };
