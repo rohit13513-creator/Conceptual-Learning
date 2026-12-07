@@ -14,6 +14,7 @@ export type CBlock =
   | { t: "eq"; lines: string[] }
   | { t: "qa"; title?: string; items: [string, string][] }
   | { t: "ex"; title: string; q: string; steps: string[]; ans: string } // a solved example
+  | { t: "anim"; id: string } // a silent 3D animation (src/components/anim)
   | { t: "mindmap" };
 
 export interface CTopic { id: string; category: string; title: string; heading: string; sub: string; blocks: CBlock[] }

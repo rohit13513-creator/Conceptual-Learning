@@ -35,6 +35,10 @@ import { SOL_C } from "../data/solNotesC";
 import { EM_A } from "../data/emNotesA";
 import { EM_B } from "../data/emNotesB";
 import { EM_C } from "../data/emNotesC";
+import { Anim3D } from "./anim/Anim3D";
+import { PW_A } from "../data/pwNotesA";
+import { PW_B } from "../data/pwNotesB";
+import { PW_C } from "../data/pwNotesC";
 import { FO_A } from "../data/foNotesA";
 import { FO_B } from "../data/foNotesB";
 import { FO_C } from "../data/foNotesC";
@@ -89,6 +93,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  pressure8: { topics: [...PW_A, ...PW_B, ...PW_C], title: "Pressure, Winds, Storms, and Cyclones", mapId: "pw_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" },
   powerplay8: { topics: [...PP_A, ...PP_B, ...PP_C, ...PP_D], title: "Power Play", mapId: "pp_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Power-Play-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Power-Play-Notes.pdf" },
   combine9: { topics: [...QC_A, ...QC_B, ...QC_C, ...QC_D], title: "How Quantities Combine: Understanding Data", mapId: "qc_mindmap", pdfUrl: "/download/downloads/Class-9-Maths-How-Quantities-Combine-Notes.pdf" as string | undefined, pdfName: "Class-9-Maths-How-Quantities-Combine-Notes.pdf" },
   atom9: { topics: [...ATOM_A, ...ATOM_B, ...ATOM_C, ...ATOM_D], title: "Journey Inside the Atom", mapId: "at_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" },
@@ -121,6 +126,7 @@ const ICONS: Record<string, React.ElementType> = {
   "Physical properties": Atom, "Chemical properties of metals": Flame, "Reactivity series": ListChecks, "Non-metals": Atom, "Ionic bonding": FlaskConical, Metallurgy: Beaker, Corrosion: Droplets,
   "Current and circuit": Zap, "Potential difference": Zap, Circuits: ListChecks, "Ohm's law": Atom, Resistance: Atom, Series: ListChecks, Parallel: ListChecks, "Heating effect": Flame, "Electric power": Zap, Activities: Beaker,
   Oersted: Zap, Magnets: Atom, "Straight wire": Zap, "Circular loop": Atom, Solenoid: Atom, "Force on a conductor": Zap, "Induced current": Zap, "AC and DC": Zap, "Domestic circuits": Zap,
+  Pressure: Atom, "Liquid pressure": Droplets, "Air pressure": Atom, Wind: Network, Storms: Zap, Cyclones: Network,
   "Nature as one system": Leaf, Habitat: Leaf, "Levels of life": Network, "Every organism matters": Network, Interactions: Network, "Producers and consumers": Sun, "Food chains": ListChecks, Decomposers: Recycle, "Migratory birds": Leaf, Balance: Droplets, "Living together": Network, "Gifts of ecosystems": Leaf, Farming: Leaf,
   Mixtures: Beaker, "Solute and solvent": Beaker, Saturation: Beaker, Solubility: Beaker, Gases: Droplets, "Water as solvent": Droplets, "Floating and sinking": Droplets, Density: Atom, "Density and floating": Atom, "Measuring mass": ListChecks, "Measuring volume": ListChecks, "Volume of solids": ListChecks, "Temperature and density": Flame, "Pressure and the Earth": Atom,
   Ecosystem: Leaf, Organisms: Leaf, "Food chain": ListChecks, "Energy flow": Sun, "Food web": Network, Biomagnification: Droplets, "Ozone layer": Sun, Garbage: Recycle,
@@ -189,6 +195,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
     case "ul": return <ul className="list-disc pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ul>;
     case "ol": return <ol className="list-decimal pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ol>;
     case "table": return <Table head={b.head} rows={b.rows} light={light} />;
+    case "anim": return <Anim3D id={b.id} light={light} />;
     case "dia": return <div className="flex justify-center"><Dia id={b.id} /></div>;
     case "dias": return <div className="flex flex-wrap justify-center gap-4">{b.ids.map((id) => <Dia key={id} id={id} max={b.ids.length > 2 ? 300 : 400} />)}</div>;
     case "mindmap": return <div className="overflow-x-auto"><div className="min-w-[760px]"><Dia id={mapId} max={1000} /></div></div>;
@@ -248,7 +255,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "pressure8" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);

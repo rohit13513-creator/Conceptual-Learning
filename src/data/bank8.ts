@@ -52,6 +52,11 @@ import { FD8_LONG } from './fd8_long';
 import { FD8_COMPETENCY } from './fd8_case';
 import { FD8_NCERT_SOLVED } from './fd8_ncert';
 import { FD8_SELF_ASSESSMENT } from './fd8_self';
+import { PW8_MCQS } from './pw8_mcq';
+import { PW8_VERY_SHORT, PW8_SHORT, PW8_LONG } from './pw8_short';
+import { PW8_COMPETENCY, PW8_ASSERTIONS } from './pw8_case';
+import { PW8_NCERT_SOLVED } from './pw8_ncert';
+import { PW8_SELF_ASSESSMENT } from './pw8_self';
 import { FO8_MCQS } from './fo8_mcq';
 import { FO8_ASSERTIONS } from './fo8_ar';
 import { FO8_VERY_SHORT, FO8_SHORT } from './fo8_short';
@@ -161,6 +166,16 @@ export function getBank(p: BankParams): Bank {
           long: MATHS8_LONG,
           assertion: MATHS8_ASSERTION_REASON,
           competency: MATHS8_COMPETENCY,
+    };
+  } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'pressure') {
+    return {
+          ncert: PW8_NCERT_SOLVED,
+          mcqs: PW8_MCQS,
+          veryshort: PW8_VERY_SHORT,
+          short: PW8_SHORT,
+          long: PW8_LONG,
+          assertion: PW8_ASSERTIONS,
+          competency: PW8_COMPETENCY,
     };
   } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'forces') {
     return {
@@ -275,6 +290,7 @@ export function getSelf(p: BankParams): any[] {
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'fractions') return FD8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'square-and-cube') return MATHS8SC_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths') return MATHS8_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'pressure') return PW8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'forces') return FO8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'emheat') return EM8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'solutions') return SOL8_SELF_ASSESSMENT;
