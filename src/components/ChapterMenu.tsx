@@ -6,7 +6,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 // Registered students only ever see their own class. Choosing a chapter sets the class, subject and chapter and then opens that
 // chapter's notes screen (mode 'notes') or the solved / question bank / self assessment screen (mode 'practice').
 type M8 = 'quadrilaterals' | 'square-and-cube' | 'fractions' | 'baudhayana' | 'area' | 'themes' | 'tales' | 'powerplay';
-type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces' | 'pressure';
+type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces' | 'pressure' | 'keeping-time';
 type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine';
 type P9 = 'motion' | 'forces' | 'energy' | 'sound';
 type C9 = 'atom' | 'bond';
@@ -100,6 +100,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
               leaf('li', 'Light', () => { setPreparingFor('8th'); setQbSubject('physics'); changeView(dest('learn')); }),
               leaf('fo', 'Exploring Forces', s8('forces')),
               leaf('pw', 'Pressure, Winds, Storms & Cyclones', s8('pressure')),
+              leaf('kt', 'Keeping Time with the Skies', s8('keeping-time')),
               leaf('em', 'Electricity: Magnetic & Heating Effects', s8('emheat')),
             ]),
             branch('c8>science>chemistry', 'Chemistry', [

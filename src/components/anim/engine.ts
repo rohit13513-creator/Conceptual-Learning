@@ -1,4 +1,4 @@
-import { THREE, dispose, V } from './kit3d';
+import { THREE, dispose, V, gradientTexture } from './kit3d';
 
 // Runs one 3D animation scene in a canvas: draws it sharply for the screen (up to 2x pixels), loops it, pauses it when it is
 // off screen, lets the learner drag to look around, and tells the page the time so the caption can follow. No sound, no files.
@@ -12,6 +12,8 @@ export interface SceneDef {
   duration: number; // seconds, then it starts again
   captions: Caption[];
   background: number;
+  /** a colourful top-to-bottom gradient drawn behind the scene (hex colours); the plain background colour is used when absent */
+  backdrop?: [number, number] | [number, number, number];
   camera: { pos: [number, number, number]; look: [number, number, number] };
   /** builds the objects once and returns the function that poses everything for a time t */
   build: (k: Kit3) => (t: number) => void;
@@ -29,7 +31,7 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
 
   const root = new THREE.Group();
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(def.background);
+  scene.background = def.backdrop ? gradientTexture(def.backdrop) : new THREE.Color(def.background);
   scene.add(root);
   const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 200);
   const pose = def.build({ scene: root, camera, THREE });
@@ -115,6 +117,7 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
       renderer.domElement.removeEventListener('pointerup', up);
       renderer.domElement.removeEventListener('pointercancel', up);
       dispose(scene);
+      (scene.background as THREE.Texture | null)?.dispose?.();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();

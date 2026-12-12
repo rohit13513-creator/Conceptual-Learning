@@ -10,6 +10,7 @@ const NAMES: Record<string, Record<string, string>> = {
     matter: 'Particulate Matter', 'elements-compounds': 'Elements & Compounds', harmony: 'How Nature Works in Harmony',
     solutions: 'Solutes, Solvents & Solutions', emheat: 'Electricity: Magnetic & Heating Effects', forces: 'Exploring Forces',
     pressure: 'Pressure, Winds, Storms & Cyclones',
+    'keeping-time': 'Keeping Time with the Skies',
   },
   '9th maths': {
     circles: 'Circles', propositions: 'Propositions & Converses', linear: 'Two Variables, One Line', algorithms: 'The World of Algorithms',

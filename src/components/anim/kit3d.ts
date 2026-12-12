@@ -144,3 +144,101 @@ export function signs(parent: THREE.Object3D, count: number, color: number, plus
   for (let i = 0; i < count; i++) set(i, 0, -999, 0, 0);
   return { set, commit() { bars.forEach((b) => { b.instanceMatrix.needsUpdate = true; }); } };
 }
+
+// ── colour helpers: a gradient backdrop, a painted Earth and Moon, stars and a glowing Sun ─────────────────────
+
+const hexCss = (c: number) => "#" + c.toString(16).padStart(6, "0");
+
+/** a top-to-bottom colour gradient to use as the scene background (two or three hex colours) */
+export function gradientTexture(stops: number[]): THREE.Texture {
+  const cv = document.createElement("canvas");
+  cv.width = 4; cv.height = 256;
+  const x = cv.getContext("2d")!;
+  const g = x.createLinearGradient(0, 0, 0, 256);
+  stops.forEach((c, i) => g.addColorStop(stops.length === 1 ? 0 : i / (stops.length - 1), hexCss(c)));
+  x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** a ball painted like the Earth: blue seas, green and brown land, white ice at the poles. The picture wraps around the ball. */
+export function earthTexture(): THREE.Texture {
+  const W = 512, H = 256;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d")!;
+  const sea = x.createLinearGradient(0, 0, 0, H);
+  sea.addColorStop(0, "#1e6fd9"); sea.addColorStop(0.5, "#2aa5ee"); sea.addColorStop(1, "#1e6fd9");
+  x.fillStyle = sea; x.fillRect(0, 0, W, H);
+  const land = (cx: number, cy: number, rx: number, ry: number, col: string, seed: number) => {
+    x.fillStyle = col;
+    for (let i = 0; i < 9; i++) {
+      const a = hash(seed + i) * 6.28, r = hash(seed + i + 20);
+      x.beginPath();
+      x.ellipse(cx + Math.cos(a) * rx * r * 0.7, cy + Math.sin(a) * ry * r * 0.7, rx * (0.35 + hash(seed + i + 40) * 0.4), ry * (0.35 + hash(seed + i + 60) * 0.4), hash(seed + i + 80) * 3, 0, 6.28);
+      x.fill();
+    }
+  };
+  land(110, 110, 70, 45, "#3fae4f", 1); land(120, 175, 35, 35, "#6dbd45", 7);
+  land(270, 100, 55, 40, "#4cb04a", 13); land(285, 165, 40, 38, "#c9a14a", 19);
+  land(390, 90, 85, 40, "#58b84a", 25); land(430, 175, 40, 22, "#d9b25a", 31);
+  x.fillStyle = "#f8fafc"; x.fillRect(0, 0, W, 16); x.fillRect(0, H - 18, W, 18);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** a ball painted like the Moon: warm grey with darker seas and round craters */
+export function moonTexture(): THREE.Texture {
+  const W = 256, H = 128;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d")!;
+  x.fillStyle = "#d8d2c4"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9; i++) { x.fillStyle = "rgba(120,112,100,0.32)"; x.beginPath(); x.ellipse(hash(i) * W, 20 + hash(i + 30) * 90, 16 + hash(i + 60) * 22, 10 + hash(i + 90) * 14, hash(i + 120) * 3, 0, 6.28); x.fill(); }
+  for (let i = 0; i < 40; i++) {
+    const cx = hash(i + 200) * W, cy = 8 + hash(i + 300) * (H - 16), r = 2 + hash(i + 400) * 6;
+    x.fillStyle = "rgba(90,84,74,0.35)"; x.beginPath(); x.arc(cx, cy, r, 0, 6.28); x.fill();
+    x.strokeStyle = "rgba(255,255,255,0.45)"; x.lineWidth = 1; x.beginPath(); x.arc(cx - 0.6, cy - 0.6, r, 3.6, 5.5); x.stroke();
+  }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** the Earth as a ball; spin it by changing mesh.rotation.y */
+export function earthBall(parent: THREE.Object3D, r = 1) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), new THREE.MeshStandardMaterial({ map: earthTexture(), roughness: 0.75 }));
+  parent.add(m);
+  return m;
+}
+export function moonBall(parent: THREE.Object3D, r = 0.3) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), new THREE.MeshStandardMaterial({ map: moonTexture(), roughness: 0.95 }));
+  parent.add(m);
+  return m;
+}
+/** a bright Sun that lights nothing itself (the scene is lit by a separate light) */
+export function sunBall(parent: THREE.Object3D, r = 1.2) {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffd23f })));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(r * 1.35, 32, 24), new THREE.MeshBasicMaterial({ color: 0xff9f1c, transparent: true, opacity: 0.28, depthWrite: false })));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(r * 1.8, 32, 24), new THREE.MeshBasicMaterial({ color: 0xff7b00, transparent: true, opacity: 0.12, depthWrite: false })));
+  parent.add(g);
+  return g;
+}
+/** coloured stars scattered on a big sphere around the scene */
+export function stars(parent: THREE.Object3D, count = 220, radius = 40) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(count * 3), col = new Float32Array(count * 3);
+  const palette = [[1, 1, 1], [1, 0.85, 0.5], [0.6, 0.8, 1], [1, 0.6, 0.7]];
+  for (let i = 0; i < count; i++) {
+    const a = hash(i) * 6.283, b = Math.acos(2 * hash(i + 500) - 1);
+    pos.set([radius * Math.sin(b) * Math.cos(a), radius * Math.cos(b), radius * Math.sin(b) * Math.sin(a)], i * 3);
+    col.set(palette[Math.floor(hash(i + 900) * palette.length)], i * 3);
+  }
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.28, vertexColors: true, sizeAttenuation: true }));
+  pts.frustumCulled = false;
+  parent.add(pts);
+  return pts;
+}
