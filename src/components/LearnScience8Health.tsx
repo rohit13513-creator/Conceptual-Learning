@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { DownloadNotesLink } from "./DownloadNotesLink";
 
 type HealthTopicId =
   | "introduction"
@@ -145,6 +146,9 @@ const MindMapBranch: React.FC<{
   );
 };
 
+const NOTES_PDF_URL = "/download/downloads/Class-8-Science-Health-Notes.pdf";
+const NOTES_PDF_NAME = "Class-8-Science-Health-Notes.pdf";
+
 export function LearnScience8Health({ isLightMode = false, onCompleteNotes, onGoToSelfAssessment }: LearnScience8HealthProps) {
   const [activeTopic, setActiveTopic] = useState<HealthTopicId>("introduction");
   const strokeMain = isLightMode ? "#334155" : "#cbd5e1";
@@ -159,6 +163,7 @@ export function LearnScience8Health({ isLightMode = false, onCompleteNotes, onGo
             <HeartPulse className="w-4 h-4 text-cyan-400" />
             <span className={`text-sm uppercase tracking-widest font-black font-mono ${isLightMode ? "text-slate-800" : "text-cyan-400"}`}>Health</span>
           </div>
+          <DownloadNotesLink href={NOTES_PDF_URL} fileName={NOTES_PDF_NAME} isLightMode={isLightMode} compact />
         </div>
       </div>
 
@@ -170,6 +175,7 @@ export function LearnScience8Health({ isLightMode = false, onCompleteNotes, onGo
               <HeartPulse className="w-5 h-5 text-cyan-400" />
               <h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-850" : "text-slate-100"}`}>Health: The Ultimate Treasure</h3>
             </div>
+            <DownloadNotesLink href={NOTES_PDF_URL} fileName={NOTES_PDF_NAME} isLightMode={isLightMode} />
           </div>
         </div>
 
