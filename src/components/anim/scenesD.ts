@@ -228,74 +228,102 @@ const eclipseTilt: SceneDef = {
 };
 
 // ── 4. The sunrise point moves through the year ────────────────────────────────────────────────────
+// The Sun rises over a far sea horizon (so it can never look as if it comes out of the land) and the picture rests for a few
+// seconds at the four important dates: 21 December, 21 March, 21 June and 23 September.
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// [time, u] where u is the part of the year (0 = 21 December, 0.25 = 21 March, 0.5 = 21 June, 0.75 = 23 September)
+const SUN_STOPS: [number, number][] = [[0, 0], [6, 0], [13, 0.25], [18, 0.25], [25, 0.5], [31, 0.5], [38, 0.75], [43, 0.75], [50, 1], [56, 1]];
 const sunriseShift: SceneDef = {
   title: 'Where the Sun rises through the year',
-  duration: 26,
+  duration: 56,
   background: 0x3a63b8,
   backdrop: [0x2347a0, 0xffc58a, 0xffb36b],
-  camera: { pos: [0, 1.8, 0], look: [10, 2.6, 0] },
+  camera: { pos: [0, 1.8, 0], look: [10, 2.2, 0] },
   captions: [
-    { from: 0, to: 3, text: 'You face East at sunrise. Around 21 December the Sun rises as far to the South (your right) as it ever does. The tree and the pole are markers on the horizon.' },
-    { from: 3, to: 12, text: 'From December to June the place of sunrise moves towards the North (your left): the Sun appears to travel north. This is Uttarayan. Around 21 March it rises exactly in the East.' },
-    { from: 12, to: 21, text: 'From June to December it moves back towards the South (your right): the Sun appears to travel south. This is Dakshinayan. Around 23 September it again rises exactly in the East.' },
-    { from: 21, to: 26, text: 'The two extremes are the solstices, around 21 June and 21 December. The cycle repeats every year and is closely linked to the seasons.' },
+    { from: 0, to: 6, text: 'You stand on the shore and face East just as the Sun rises over the far horizon of the sea. Around 21 December the Sun rises as far to the South (your right) as it ever does.' },
+    { from: 6, to: 13, text: 'Now watch the place of sunrise day by day. From December to March it moves towards the North (your left). The orange dots mark where the Sun rose at the start of each month. This half of the year is Uttarayan.' },
+    { from: 13, to: 18, text: 'Around 21 March the Sun rises exactly in the East. The picture waits here for a moment.' },
+    { from: 18, to: 25, text: 'From March to June the place of sunrise keeps moving towards the North.' },
+    { from: 25, to: 31, text: 'Around 21 June the Sun rises as far to the North (your left) as it ever does. This is a solstice: the sunrise point now turns back.' },
+    { from: 31, to: 38, text: 'From June to September the place of sunrise moves back towards the South (your right). This half of the year is Dakshinayan.' },
+    { from: 38, to: 43, text: 'Around 23 September the Sun again rises exactly in the East.' },
+    { from: 43, to: 50, text: 'From September to December it keeps moving towards the South.' },
+    { from: 50, to: 56, text: 'Back at 21 December, the other solstice. The cycle repeats every year and is closely linked to the seasons.' },
   ],
   build({ scene }) {
     scene.add(new THREE.HemisphereLight(0xfff1d6, 0x4d7c2a, 1.15));
     const sunLight = new THREE.DirectionalLight(0xffe2b0, 1.2); sunLight.position.set(30, 6, 0); scene.add(sunLight);
-    const D = 34, MAX = 25;
-    const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 48), std(0x58b947, { rough: 1 })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
-    const at = (azDeg: number, y: number, d = D) => V(d * Math.cos(azDeg * D2R), y, -d * Math.sin(azDeg * D2R)); // north (left) is a positive angle
-    const tree = new THREE.Group(); tree.position.copy(at(18, 0)); scene.add(tree);
-    box(tree, 0.4, 2.4, 0.4, std(0x8a5a2b), 0, 1.2, 0);
-    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.5, 16, 12), std(0x22a24a)); crown.position.y = 3.4; tree.add(crown);
-    const pole = new THREE.Group(); pole.position.copy(at(-4, 0)); scene.add(pole);
-    box(pole, 0.22, 7, 0.22, std(0xb91c1c), 0, 3.5, 0);
-    box(pole, 1.4, 0.3, 0.3, std(0xfbbf24), 0, 6.6, 0);
-    const home = new THREE.Group(); home.position.copy(at(-34, 0)); scene.add(home);
-    box(home, 4, 2.6, 3, std(0xfde68a), 0, 1.3, 0);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(3.2, 1.6, 4), std(0xdc2626)); roof.position.y = 3.4; roof.rotation.y = Math.PI / 4; home.add(roof);
-    for (let i = 0; i < 9; i++) { const h = new THREE.Mesh(new THREE.ConeGeometry(5 + hash(i) * 3, 3 + hash(i + 9) * 3, 5), std(0x3f8f4a, { rough: 1 })); h.position.copy(at(-60 + i * 15, 0.5, 46)); scene.add(h); }
-    // the Sun, half hidden by the horizon
+    const FAR = 120, NEAR = 14, MAX = 25;
+    const at = (azDeg: number, y: number, d = FAR) => V(d * Math.cos(azDeg * D2R), y, -d * Math.sin(azDeg * D2R)); // north (left) is a positive angle
+    // the sea reaches the horizon; the shore with the markers is close to the viewer
+    const sea = new THREE.Mesh(new THREE.CircleGeometry(190, 48), std(0x1f86d6, { rough: 1 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.35; scene.add(sea);
+    const sand = new THREE.Mesh(new THREE.CircleGeometry(15.5, 40), std(0xf1d9a0, { rough: 1 })); sand.rotation.x = -Math.PI / 2; sand.position.y = -0.08; scene.add(sand);
+    const grass = new THREE.Mesh(new THREE.CircleGeometry(13.5, 40), std(0x58b947, { rough: 1 })); grass.rotation.x = -Math.PI / 2; scene.add(grass);
+    const tree = new THREE.Group(); tree.position.copy(at(18, 0, NEAR)); scene.add(tree);
+    box(tree, 0.3, 1.8, 0.3, std(0x8a5a2b), 0, 0.9, 0);
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 12), std(0x22a24a)); crown.position.y = 2.6; tree.add(crown);
+    const pole = new THREE.Group(); pole.position.copy(at(-4, 0, NEAR)); scene.add(pole);
+    box(pole, 0.16, 5, 0.16, std(0xb91c1c), 0, 2.5, 0);
+    box(pole, 1.0, 0.22, 0.22, std(0xfbbf24), 0, 4.7, 0);
+    const home = new THREE.Group(); home.position.copy(at(-34, 0, NEAR + 1)); scene.add(home);
+    box(home, 3, 2, 2.4, std(0xfde68a), 0, 1, 0);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(2.4, 1.3, 4), std(0xdc2626)); roof.position.y = 2.6; roof.rotation.y = Math.PI / 4; home.add(roof);
+    // the Sun sits on the far horizon of the sea, half hidden by it
     const sun = new THREE.Group(); scene.add(sun);
-    sun.add(new THREE.Mesh(new THREE.SphereGeometry(1.4, 28, 20), new THREE.MeshBasicMaterial({ color: 0xffd23f })));
-    sun.add(new THREE.Mesh(new THREE.SphereGeometry(2.3, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff9f1c, transparent: true, opacity: 0.3, depthWrite: false })));
+    sun.add(new THREE.Mesh(new THREE.SphereGeometry(5, 28, 20), new THREE.MeshBasicMaterial({ color: 0xffd23f })));
+    sun.add(new THREE.Mesh(new THREE.SphereGeometry(8.5, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff9f1c, transparent: true, opacity: 0.3, depthWrite: false })));
+    // the golden path of light on the water
+    const streak = new THREE.Group(); scene.add(streak);
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(90, 7), new THREE.MeshBasicMaterial({ color: 0x9a5a14, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    sp.rotation.x = -Math.PI / 2; sp.position.set(75, -0.3, 0); streak.add(sp);
     const azAt = (u: number) => -MAX * Math.cos(2 * Math.PI * u);   // u = 0 is 21 December, 0.5 is 21 June
-    // one mark on the horizon for the start of each month, left behind as the Sun passes
+    // one orange dot on the horizon for the start of each month, left behind as the Sun passes
     const marks = Array.from({ length: 12 }, (_, j) => {
       const mf = 12 + j;                                           // 1 January, 1 February, ... 1 December of the next year
       const uj = (mf - 11.67) / 12;
-      const k = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10), new THREE.MeshBasicMaterial({ color: 0xff5a00 }));
-      k.position.copy(at(azAt(uj), 0.35, D - 0.5)); k.visible = false; scene.add(k);
+      const k = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10), new THREE.MeshBasicMaterial({ color: 0xff5a00 }));
+      k.position.copy(at(azAt(uj), 0.1, FAR - 3)); k.visible = false; scene.add(k);
       return { k, uj };
     });
     const dir = arrow(scene, LIME, 0.12);
 
-    const lN = label('North', { color: '#bbf7d0' }); lN.position.copy(at(26, 3));
-    const lEst = label('East', { color: '#fde68a' }); lEst.position.copy(at(0, 3));
-    const lS = label('South', { color: '#fecaca' }); lS.position.copy(at(-26, 3));
+    const lN = label('North', { color: '#bbf7d0' }); lN.position.copy(at(26, 3, 30));
+    const lEst = label('East', { color: '#fde68a' }); lEst.position.copy(at(0, 3, 30));
+    const lS = label('South', { color: '#fecaca' }); lS.position.copy(at(-26, 3, 30));
     scene.add(lN, lEst, lS);
     const lm = MONTHS.map((m) => { const l = label('Sunrise: ' + m, { color: '#fff7ed' }); scene.add(l); return l; });
-    const lUt = label('Uttarayan: sunrise moves north', { color: '#bbf7d0' }); lUt.position.copy(at(0, 5));
-    const lDk = label('Dakshinayan: sunrise moves south', { color: '#fed7aa' }); lDk.position.copy(at(0, 5));
+    const lUt = label('Uttarayan: sunrise moves north', { color: '#bbf7d0' }); lUt.position.copy(at(0, 5, 30));
+    const lDk = label('Dakshinayan: sunrise moves south', { color: '#fed7aa' }); lDk.position.copy(at(0, 5, 30));
     const lEq = label('Rises exactly in the East', { color: '#fef08a' });
-    scene.add(lUt, lDk, lEq);
+    const lSol = label('Solstice: the sunrise point turns back', { color: '#fef08a' });
+    scene.add(lUt, lDk, lEq, lSol);
 
+    // the part of the year at time t: it stops at the four important dates
+    const uAt = (t: number) => {
+      for (let i = 1; i < SUN_STOPS.length; i++) {
+        const [t1, u1] = SUN_STOPS[i], [t0, u0] = SUN_STOPS[i - 1];
+        if (t <= t1) return u1 === u0 ? u0 : lerp(u0, u1, smooth(t, t0, t1));
+      }
+      return 1;
+    };
     return (t) => {
-      const u = clamp((t - 3) / 18);                               // from 3 s to 21 s one year goes by
+      const u = uAt(t);
       const az = azAt(u);
-      sun.position.copy(at(az, 0.2));
+      const rise = smooth(t, 0.3, 3.2);                            // at the very start the Sun climbs up from below the sea
+      sun.position.copy(at(az, lerp(-7, 0.4, rise)));
+      streak.rotation.y = az * D2R; streak.visible = rise > 0.3;
       const mf = 11.67 + 12 * u;
       const mi = Math.floor(((mf % 12) + 12) % 12);
-      lm.forEach((l, i) => { l.visible = i === mi; l.position.copy(at(az, 3.4)); });
-      marks.forEach((m) => { m.k.visible = u >= m.uj - 1e-6 && t >= 3; });
-      const north = t >= 3 && t < 12, south = t >= 12 && t < 21;
-      const y = 6.2;
-      dir.set(at(north ? 0 : 26, y, D - 2), at(north ? 26 : 0, y, D - 2), north || south);
+      lm.forEach((l, i) => { l.visible = i === mi; l.position.copy(at(az, 8, FAR - 20)); });
+      marks.forEach((m) => { m.k.visible = u >= m.uj - 1e-6 && t >= 6; });
+      const moving = SUN_STOPS.some(([t1, u1], i) => i > 0 && t > SUN_STOPS[i - 1][0] && t < t1 && u1 !== SUN_STOPS[i - 1][1]);
+      const north = moving && t < 28, south = moving && t >= 28;
+      dir.set(at(north ? 0 : 26, 6.2, 30), at(north ? 26 : 0, 6.2, 30), moving);
       lUt.visible = north; lDk.visible = south;
-      lEq.visible = Math.abs(az) < 2.4 && (north || south);
-      lEq.position.copy(at(az, 3.4));
+      const hold = !moving && t >= 6;
+      lEq.visible = hold && Math.abs(az) < 2.4;
+      lSol.visible = hold && Math.abs(az) > 20;
+      lEq.position.copy(at(az, 14, FAR - 20)); lSol.position.copy(at(az, 14, FAR - 20));
     };
   },
 };

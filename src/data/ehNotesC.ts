@@ -209,7 +209,6 @@ export const EH_C: CTopic[] = [
         ["Threats", "Climate change, biodiversity loss and pollution: the triple planetary crisis"],
         ["Agreements", "Montreal 1987, Earth Summit 1992, Kyoto 2005, Paris 2015"],
       ] },
-      { t: "note", title: "It is never the end", s: "This is the final chapter of the Grade 8 science book, but **not the end of your exploration**. Keep asking deeper questions, design investigations, and think like real scientists. Next year you enter the secondary stage, where **the story continues with more detailed investigations and bigger discoveries**." },
     ],
   },
 ];
