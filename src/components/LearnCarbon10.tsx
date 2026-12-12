@@ -42,6 +42,9 @@ import { PW_C } from "../data/pwNotesC";
 import { KT_A } from "../data/ktNotesA";
 import { KT_B } from "../data/ktNotesB";
 import { KT_C } from "../data/ktNotesC";
+import { EH_A } from "../data/ehNotesA";
+import { EH_B } from "../data/ehNotesB";
+import { EH_C } from "../data/ehNotesC";
 import { FO_A } from "../data/foNotesA";
 import { FO_B } from "../data/foNotesB";
 import { FO_C } from "../data/foNotesC";
@@ -96,6 +99,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  earth8: { topics: [...EH_A, ...EH_B, ...EH_C], title: "Our Home: Earth, a Unique Life Sustaining Planet", mapId: "eh_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Our-Home-Earth-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Our-Home-Earth-Notes.pdf" },
   keeptime8: { topics: [...KT_A, ...KT_B, ...KT_C], title: "Keeping Time with the Skies", mapId: "kt_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" },
   pressure8: { topics: [...PW_A, ...PW_B, ...PW_C], title: "Pressure, Winds, Storms, and Cyclones", mapId: "pw_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" },
   powerplay8: { topics: [...PP_A, ...PP_B, ...PP_C, ...PP_D], title: "Power Play", mapId: "pp_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Power-Play-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Power-Play-Notes.pdf" },
@@ -259,7 +263,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "pressure8" | "keeptime8" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "pressure8" | "keeptime8" | "earth8" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);

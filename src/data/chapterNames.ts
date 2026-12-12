@@ -11,6 +11,7 @@ const NAMES: Record<string, Record<string, string>> = {
     solutions: 'Solutes, Solvents & Solutions', emheat: 'Electricity: Magnetic & Heating Effects', forces: 'Exploring Forces',
     pressure: 'Pressure, Winds, Storms & Cyclones',
     'keeping-time': 'Keeping Time with the Skies',
+    'our-home': 'Our Home: Earth, a Unique Life Sustaining Planet',
   },
   '9th maths': {
     circles: 'Circles', propositions: 'Propositions & Converses', linear: 'Two Variables, One Line', algorithms: 'The World of Algorithms',

@@ -6,7 +6,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 // Registered students only ever see their own class. Choosing a chapter sets the class, subject and chapter and then opens that
 // chapter's notes screen (mode 'notes') or the solved / question bank / self assessment screen (mode 'practice').
 type M8 = 'quadrilaterals' | 'square-and-cube' | 'fractions' | 'baudhayana' | 'area' | 'themes' | 'tales' | 'powerplay';
-type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces' | 'pressure' | 'keeping-time';
+type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces' | 'pressure' | 'keeping-time' | 'our-home';
 type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine';
 type P9 = 'motion' | 'forces' | 'energy' | 'sound';
 type C9 = 'atom' | 'bond';
@@ -114,6 +114,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             ]),
             branch('c8>science>environment', 'Environmental Science', [
               leaf('ha', 'How Nature Works in Harmony', s8('harmony')),
+              leaf('oh', 'Our Home: Earth, a Unique Planet', s8('our-home')),
             ]),
             branch('c8>science>general', 'General Science', [
               leaf('iw', 'Investigative World', s8('investigative-world')),
