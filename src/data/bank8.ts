@@ -45,6 +45,13 @@ import { SN8_LONG } from './sn8_long';
 import { SN8_COMPETENCY } from './sn8_case';
 import { SN8_NCERT_SOLVED } from './sn8_ncert';
 import { SN8_SELF_ASSESSMENT } from './sn8_self';
+import { NP8_MCQS } from './np8_mcq';
+import { NP8_ASSERTIONS } from './np8_ar';
+import { NP8_VERY_SHORT, NP8_SHORT } from './np8_short';
+import { NP8_LONG } from './np8_long';
+import { NP8_COMPETENCY } from './np8_case';
+import { NP8_NCERT_SOLVED } from './np8_ncert';
+import { NP8_SELF_ASSESSMENT } from './np8_self';
 import { BP8_MCQS } from './bp8_mcq';
 import { BP8_ASSERTIONS } from './bp8_ar';
 import { BP8_VERY_SHORT, BP8_SHORT } from './bp8_short';
@@ -104,7 +111,17 @@ import { SCIENCE8EC_SOLVED_QUESTIONS, SCIENCE8EC_MCQS, SCIENCE8EC_VERY_SHORT, SC
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
-  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'story') {
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') {
+      return {
+          ncert: NP8_NCERT_SOLVED,
+          mcqs: NP8_MCQS,
+          veryshort: NP8_VERY_SHORT,
+          short: NP8_SHORT,
+          long: NP8_LONG,
+          assertion: NP8_ASSERTIONS,
+          competency: NP8_COMPETENCY,
+      };
+  } else if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'story') {
       return {
           ncert: SN8_NCERT_SOLVED,
           mcqs: SN8_MCQS,
@@ -329,6 +346,7 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') return NP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'story') return SN8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'powerplay') return PP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'tales') return TD8_SELF_ASSESSMENT;

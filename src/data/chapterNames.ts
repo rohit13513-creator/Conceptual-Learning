@@ -3,7 +3,7 @@
 const NAMES: Record<string, Record<string, string>> = {
   '8th maths': {
     quadrilaterals: 'Quadrilaterals', 'square-and-cube': 'Squares & Cubes', fractions: 'Fractions in Disguise',
-    baudhayana: 'Baudhāyana-Pythagoras Theorem', area: 'Area', themes: 'Geometric Themes', tales: 'Dots and Lines', powerplay: 'Power Play', story: 'A Story of Numbers',
+    baudhayana: 'Baudhāyana-Pythagoras Theorem', area: 'Area', themes: 'Geometric Themes', tales: 'Dots and Lines', powerplay: 'Power Play', story: 'A Story of Numbers', numberplay: 'Number Play',
   },
   '8th science': {
     'investigative-world': 'Investigative World', 'invisible-living-world': 'Invisible Living World', health: 'Health',
