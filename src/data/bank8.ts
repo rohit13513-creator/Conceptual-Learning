@@ -92,6 +92,11 @@ import { HE8_VERY_SHORT, HE8_SHORT, HE8_LONG } from './he8_short';
 import { HE8_COMPETENCY, HE8_ASSERTIONS } from './he8_case';
 import { HE8_NCERT_SOLVED } from './he8_ncert';
 import { HE8_SELF_ASSESSMENT } from './he8_self';
+import { IL8_MCQS } from './il8_mcq';
+import { IL8_VERY_SHORT, IL8_SHORT, IL8_LONG } from './il8_short';
+import { IL8_COMPETENCY, IL8_ASSERTIONS } from './il8_case';
+import { IL8_NCERT_SOLVED } from './il8_ncert';
+import { IL8_SELF_ASSESSMENT } from './il8_self';
 import { QD8_MCQS } from './qd8_mcq';
 import { QD8_ASSERTIONS } from './qd8_ar';
 import { QD8_VERY_SHORT, QD8_SHORT } from './qd8_short';
@@ -458,13 +463,13 @@ export function getBank(p: BankParams): Bank {
     };
   } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'invisible-living-world') {
     return {
-          ncert: SCIENCE8IW_SOLVED_QUESTIONS,
-          mcqs: SCIENCE8IW_MCQS,
-          veryshort: SCIENCE8IW_VERY_SHORT,
-          short: SCIENCE8IW_SHORT,
-          long: SCIENCE8IW_LONG,
-          assertion: SCIENCE8IV_ASSERTION_REASON,
-          competency: SCIENCE8IW_COMPETENCY,
+          ncert: IL8_NCERT_SOLVED,
+          mcqs: IL8_MCQS,
+          veryshort: IL8_VERY_SHORT,
+          short: IL8_SHORT,
+          long: IL8_LONG,
+          assertion: IL8_ASSERTIONS,
+          competency: IL8_COMPETENCY,
     };
   } else if (preparingFor === '8th' && qbSubject === 'science') {
     return {
@@ -516,7 +521,7 @@ export function getSelf(p: BankParams): any[] {
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'emheat') return EM8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'solutions') return SOL8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'harmony') return HARM8_SELF_ASSESSMENT;
-  if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'invisible-living-world') return SCIENCE8IW_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'invisible-living-world') return IL8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'health') return HE8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'matter') return SCIENCE8M_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'elements-compounds') return SCIENCE8EC_SELF_ASSESSMENT;
