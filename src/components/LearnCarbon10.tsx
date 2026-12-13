@@ -44,6 +44,8 @@ import { INV_A } from "../data/invNotesA";
 import { INV_B } from "../data/invNotesB";
 import { PN_A } from "../data/pnNotesA";
 import { PN_B } from "../data/pnNotesB";
+import { EC_A } from "../data/ecNotesA";
+import { EC_B } from "../data/ecNotesB";
 import { KT_B } from "../data/ktNotesB";
 import { KT_C } from "../data/ktNotesC";
 import { EH_A } from "../data/ehNotesA";
@@ -116,6 +118,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 const CHAPTERS = {
   earth8: { topics: [...EH_A, ...EH_B, ...EH_C], title: "Our Home: Earth, a Unique Life Sustaining Planet", mapId: "eh_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Our-Home-Earth-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Our-Home-Earth-Notes.pdf" },
   keeptime8: { topics: [...KT_A, ...KT_B, ...KT_C], title: "Keeping Time with the Skies", mapId: "kt_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" },
+  ec8: { topics: [...EC_A, ...EC_B], title: "Nature of Matter: Elements, Compounds and Mixtures", mapId: "ec_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Elements-Compounds-Mixtures-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Elements-Compounds-Mixtures-Notes.pdf" },
   pn8: { topics: [...PN_A, ...PN_B], title: "Particulate Nature of Matter", mapId: "pn_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Particulate-Nature-of-Matter-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Particulate-Nature-of-Matter-Notes.pdf" },
   inv8: { topics: [...INV_A, ...INV_B], title: "Exploring the Investigative World of Science", mapId: "inv_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Investigative-World-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Investigative-World-Notes.pdf" },
   pressure8: { topics: [...PW_A, ...PW_B, ...PW_C], title: "Pressure, Winds, Storms, and Cyclones", mapId: "pw_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" },
@@ -288,7 +291,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
