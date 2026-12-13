@@ -52,6 +52,13 @@ import { NP8_LONG } from './np8_long';
 import { NP8_COMPETENCY } from './np8_case';
 import { NP8_NCERT_SOLVED } from './np8_ncert';
 import { NP8_SELF_ASSESSMENT } from './np8_self';
+import { DM8_MCQS } from './dm8_mcq';
+import { DM8_ASSERTIONS } from './dm8_ar';
+import { DM8_VERY_SHORT, DM8_SHORT } from './dm8_short';
+import { DM8_LONG } from './dm8_long';
+import { DM8_COMPETENCY } from './dm8_case';
+import { DM8_NCERT_SOLVED } from './dm8_ncert';
+import { DM8_SELF_ASSESSMENT } from './dm8_self';
 import { BP8_MCQS } from './bp8_mcq';
 import { BP8_ASSERTIONS } from './bp8_ar';
 import { BP8_VERY_SHORT, BP8_SHORT } from './bp8_short';
@@ -111,6 +118,17 @@ import { SCIENCE8EC_SOLVED_QUESTIONS, SCIENCE8EC_MCQS, SCIENCE8EC_VERY_SHORT, SC
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'distribute') {
+      return {
+          ncert: DM8_NCERT_SOLVED,
+          mcqs: DM8_MCQS,
+          veryshort: DM8_VERY_SHORT,
+          short: DM8_SHORT,
+          long: DM8_LONG,
+          assertion: DM8_ASSERTIONS,
+          competency: DM8_COMPETENCY,
+      };
+  }
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') {
       return {
           ncert: NP8_NCERT_SOLVED,
@@ -346,6 +364,7 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'distribute') return DM8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') return NP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'story') return SN8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'powerplay') return PP8_SELF_ASSESSMENT;
