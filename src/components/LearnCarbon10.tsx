@@ -40,6 +40,8 @@ import { PW_A } from "../data/pwNotesA";
 import { PW_B } from "../data/pwNotesB";
 import { PW_C } from "../data/pwNotesC";
 import { KT_A } from "../data/ktNotesA";
+import { INV_A } from "../data/invNotesA";
+import { INV_B } from "../data/invNotesB";
 import { KT_B } from "../data/ktNotesB";
 import { KT_C } from "../data/ktNotesC";
 import { EH_A } from "../data/ehNotesA";
@@ -112,6 +114,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 const CHAPTERS = {
   earth8: { topics: [...EH_A, ...EH_B, ...EH_C], title: "Our Home: Earth, a Unique Life Sustaining Planet", mapId: "eh_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Our-Home-Earth-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Our-Home-Earth-Notes.pdf" },
   keeptime8: { topics: [...KT_A, ...KT_B, ...KT_C], title: "Keeping Time with the Skies", mapId: "kt_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" },
+  inv8: { topics: [...INV_A, ...INV_B], title: "Exploring the Investigative World of Science", mapId: "inv_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Investigative-World-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Investigative-World-Notes.pdf" },
   pressure8: { topics: [...PW_A, ...PW_B, ...PW_C], title: "Pressure, Winds, Storms, and Cyclones", mapId: "pw_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" },
   distribute8: { topics: DM_TOPICS, title: "We Distribute, Yet Things Multiply", mapId: "dm_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-We-Distribute-Yet-Things-Multiply-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-We-Distribute-Yet-Things-Multiply-Notes.pdf" },
   propa8: { topics: PA_TOPICS, title: "Proportional Reasoning-1", mapId: "pa_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Proportional-Reasoning-1-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Proportional-Reasoning-1-Notes.pdf" },
@@ -282,7 +285,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
