@@ -87,6 +87,11 @@ import { EN8_VERY_SHORT, EN8_SHORT, EN8_LONG } from './en8_short';
 import { EN8_COMPETENCY, EN8_ASSERTIONS } from './en8_case';
 import { EN8_NCERT_SOLVED } from './en8_ncert';
 import { EN8_SELF_ASSESSMENT } from './en8_self';
+import { HE8_MCQS } from './he8_mcq';
+import { HE8_VERY_SHORT, HE8_SHORT, HE8_LONG } from './he8_short';
+import { HE8_COMPETENCY, HE8_ASSERTIONS } from './he8_case';
+import { HE8_NCERT_SOLVED } from './he8_ncert';
+import { HE8_SELF_ASSESSMENT } from './he8_self';
 import { QD8_MCQS } from './qd8_mcq';
 import { QD8_ASSERTIONS } from './qd8_ar';
 import { QD8_VERY_SHORT, QD8_SHORT } from './qd8_short';
@@ -443,13 +448,13 @@ export function getBank(p: BankParams): Bank {
     };
   } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'health') {
     return {
-          ncert: SCIENCE8H_SOLVED_QUESTIONS,
-          mcqs: SCIENCE8H_MCQS,
-          veryshort: SCIENCE8H_VERY_SHORT,
-          short: SCIENCE8H_SHORT,
-          long: SCIENCE8H_LONG,
-          assertion: SCIENCE8H_ASSERTION_REASON,
-          competency: SCIENCE8H_COMPETENCY,
+          ncert: HE8_NCERT_SOLVED,
+          mcqs: HE8_MCQS,
+          veryshort: HE8_VERY_SHORT,
+          short: HE8_SHORT,
+          long: HE8_LONG,
+          assertion: HE8_ASSERTIONS,
+          competency: HE8_COMPETENCY,
     };
   } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'invisible-living-world') {
     return {
@@ -512,7 +517,7 @@ export function getSelf(p: BankParams): any[] {
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'solutions') return SOL8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'harmony') return HARM8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'invisible-living-world') return SCIENCE8IW_SELF_ASSESSMENT;
-  if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'health') return SCIENCE8H_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'health') return HE8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'matter') return SCIENCE8M_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'elements-compounds') return SCIENCE8EC_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science') return SCIENCE8_SELF_ASSESSMENT;
