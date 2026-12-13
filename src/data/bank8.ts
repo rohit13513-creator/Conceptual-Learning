@@ -52,6 +52,13 @@ import { NP8_LONG } from './np8_long';
 import { NP8_COMPETENCY } from './np8_case';
 import { NP8_NCERT_SOLVED } from './np8_ncert';
 import { NP8_SELF_ASSESSMENT } from './np8_self';
+import { PA8_MCQS } from './pa8_mcq';
+import { PA8_ASSERTIONS } from './pa8_ar';
+import { PA8_VERY_SHORT, PA8_SHORT } from './pa8_short';
+import { PA8_LONG } from './pa8_long';
+import { PA8_COMPETENCY } from './pa8_case';
+import { PA8_NCERT_SOLVED } from './pa8_ncert';
+import { PA8_SELF_ASSESSMENT } from './pa8_self';
 import { DM8_MCQS } from './dm8_mcq';
 import { DM8_ASSERTIONS } from './dm8_ar';
 import { DM8_VERY_SHORT, DM8_SHORT } from './dm8_short';
@@ -127,6 +134,17 @@ export function getBank(p: BankParams): Bank {
           long: DM8_LONG,
           assertion: DM8_ASSERTIONS,
           competency: DM8_COMPETENCY,
+      };
+  }
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'propa') {
+      return {
+          ncert: PA8_NCERT_SOLVED,
+          mcqs: PA8_MCQS,
+          veryshort: PA8_VERY_SHORT,
+          short: PA8_SHORT,
+          long: PA8_LONG,
+          assertion: PA8_ASSERTIONS,
+          competency: PA8_COMPETENCY,
       };
   }
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') {
@@ -365,6 +383,7 @@ export function getBank(p: BankParams): Bank {
 export function getSelf(p: BankParams): any[] {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'distribute') return DM8_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'propa') return PA8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') return NP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'story') return SN8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'powerplay') return PP8_SELF_ASSESSMENT;

@@ -5,7 +5,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 // Class > Maths / Science > (Physics / Chemistry / Biology / Environmental Science) > chapter.
 // Registered students only ever see their own class. Choosing a chapter sets the class, subject and chapter and then opens that
 // chapter's notes screen (mode 'notes') or the solved / question bank / self assessment screen (mode 'practice').
-type M8 = 'quadrilaterals' | 'square-and-cube' | 'fractions' | 'baudhayana' | 'area' | 'themes' | 'tales' | 'powerplay' | 'story' | 'numberplay' | 'distribute';
+type M8 = 'quadrilaterals' | 'square-and-cube' | 'fractions' | 'baudhayana' | 'area' | 'themes' | 'tales' | 'powerplay' | 'story' | 'numberplay' | 'distribute' | 'propa';
 type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces' | 'pressure' | 'keeping-time' | 'our-home';
 type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine';
 type P9 = 'motion' | 'forces' | 'energy' | 'sound';
@@ -96,6 +96,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             leaf('pp', 'Power Play', m8('powerplay')),
             leaf('sn', 'A Story of Numbers', m8('story')),
             leaf('np', 'Number Play', m8('numberplay')),
+            leaf('pra', 'Proportional Reasoning-1', m8('propa')),
             leaf('dsb', 'We Distribute, Yet Things Multiply', m8('distribute')),
           ]),
           branch('c8>science', 'Science', [

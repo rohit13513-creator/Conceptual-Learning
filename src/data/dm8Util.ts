@@ -169,6 +169,8 @@ export const mc = (question: string, correct: string, wrong: [string, string, st
   // a numeric wrong answer that happens to equal the right one is moved to a nearby different number
   const w2 = [...wrong] as string[];
   if (/^-?\d+(\.\d+)?$/.test(correct)) w2.forEach((w, i) => { let k = 1; while (w2[i] === correct || w2.findIndex((x, j) => j !== i && x === w2[i]) >= 0) w2[i] = String(Number(w) + 10 * k++); });
+  // a wrong answer written with a unit that equals the right one (for example "25 cm") gets its number moved
+  w2.forEach((w, i) => { let k = 1; while ((w2[i] === correct || w2.findIndex((x, j) => j !== i && x === w2[i]) >= 0) && /\d/.test(w2[i]) && k < 6) { w2[i] = w.replace(/\d+(\.\d+)?/, (m) => String(Number(m) + 5 * k)); k++; } });
   const options = [...w2];
   options.splice(pos, 0, correct);
   if (new Set(options).size !== 4) throw new Error(`options repeat in: ${question}`);
