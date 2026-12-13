@@ -6,7 +6,7 @@ const NAMES: Record<string, Record<string, string>> = {
     baudhayana: 'Baudhāyana-Pythagoras Theorem', area: 'Area', themes: 'Geometric Themes', tales: 'Dots and Lines', powerplay: 'Power Play', story: 'A Story of Numbers', numberplay: 'Number Play', 'propb': 'Proportional Reasoning-2', 'algplay': 'Algebra Play', 'propa': 'Proportional Reasoning-1', 'distribute': 'We Distribute, Yet Things Multiply',
   },
   '8th science': {
-    'investigative-world': 'Investigative World', 'invisible-living-world': 'Invisible Living World', health: 'Health',
+    'investigative-world': 'Investigative World', light: 'Light: Mirrors and Lenses', 'invisible-living-world': 'Invisible Living World', health: 'Health',
     matter: 'Particulate Matter', 'elements-compounds': 'Elements & Compounds', harmony: 'How Nature Works in Harmony',
     solutions: 'Solutes, Solvents & Solutions', emheat: 'Electricity: Magnetic & Heating Effects', forces: 'Exploring Forces',
     pressure: 'Pressure, Winds, Storms & Cyclones',

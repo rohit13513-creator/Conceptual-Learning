@@ -97,6 +97,11 @@ import { IL8_VERY_SHORT, IL8_SHORT, IL8_LONG } from './il8_short';
 import { IL8_COMPETENCY, IL8_ASSERTIONS } from './il8_case';
 import { IL8_NCERT_SOLVED } from './il8_ncert';
 import { IL8_SELF_ASSESSMENT } from './il8_self';
+import { LT8_MCQS } from './lt8_mcq';
+import { LT8_VERY_SHORT, LT8_SHORT, LT8_LONG } from './lt8_short';
+import { LT8_COMPETENCY, LT8_ASSERTIONS } from './lt8_case';
+import { LT8_NCERT_SOLVED } from './lt8_ncert';
+import { LT8_SELF_ASSESSMENT } from './lt8_self';
 import { QD8_MCQS } from './qd8_mcq';
 import { QD8_ASSERTIONS } from './qd8_ar';
 import { QD8_VERY_SHORT, QD8_SHORT } from './qd8_short';
@@ -371,6 +376,16 @@ export function getBank(p: BankParams): Bank {
           assertion: EH8_ASSERTIONS,
           competency: EH8_COMPETENCY,
     };
+  } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'light') {
+    return {
+          ncert: LT8_NCERT_SOLVED,
+          mcqs: LT8_MCQS,
+          veryshort: LT8_VERY_SHORT,
+          short: LT8_SHORT,
+          long: LT8_LONG,
+          assertion: LT8_ASSERTIONS,
+          competency: LT8_COMPETENCY,
+    };
   } else if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'keeping-time') {
     return {
           ncert: KT8_NCERT_SOLVED,
@@ -515,6 +530,7 @@ export function getSelf(p: BankParams): any[] {
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'matter') return PN8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'elements-compounds') return EN8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'our-home') return EH8_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'light') return LT8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'keeping-time') return KT8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'pressure') return PW8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'forces') return FO8_SELF_ASSESSMENT;

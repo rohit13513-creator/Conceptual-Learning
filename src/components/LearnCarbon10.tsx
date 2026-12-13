@@ -50,6 +50,8 @@ import { HL_A } from "../data/hlNotesA";
 import { HL_B } from "../data/hlNotesB";
 import { IV_A } from "../data/ivNotesA";
 import { IV_B } from "../data/ivNotesB";
+import { LT_A } from "../data/ltNotesA";
+import { LT_B } from "../data/ltNotesB";
 import { KT_B } from "../data/ktNotesB";
 import { KT_C } from "../data/ktNotesC";
 import { EH_A } from "../data/ehNotesA";
@@ -123,6 +125,7 @@ const CHAPTERS = {
   earth8: { topics: [...EH_A, ...EH_B, ...EH_C], title: "Our Home: Earth, a Unique Life Sustaining Planet", mapId: "eh_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Our-Home-Earth-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Our-Home-Earth-Notes.pdf" },
   keeptime8: { topics: [...KT_A, ...KT_B, ...KT_C], title: "Keeping Time with the Skies", mapId: "kt_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" },
   iv8: { topics: [...IV_A, ...IV_B], title: "The Invisible Living World: Beyond Our Naked Eye", mapId: "iv_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Invisible-Living-World-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Invisible-Living-World-Notes.pdf" },
+  li8: { topics: [...LT_A, ...LT_B], title: "Light: Mirrors and Lenses", mapId: "li_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Light-Mirrors-and-Lenses-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Light-Mirrors-and-Lenses-Notes.pdf" },
   hl8: { topics: [...HL_A, ...HL_B], title: "Health: The Ultimate Treasure", mapId: "hl_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Health-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Health-Notes.pdf" },
   ec8: { topics: [...EC_A, ...EC_B], title: "Nature of Matter: Elements, Compounds and Mixtures", mapId: "ec_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Elements-Compounds-Mixtures-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Elements-Compounds-Mixtures-Notes.pdf" },
   pn8: { topics: [...PN_A, ...PN_B], title: "Particulate Nature of Matter", mapId: "pn_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Particulate-Nature-of-Matter-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Particulate-Nature-of-Matter-Notes.pdf" },
@@ -297,7 +300,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
