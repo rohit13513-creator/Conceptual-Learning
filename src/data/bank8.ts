@@ -52,6 +52,13 @@ import { NP8_LONG } from './np8_long';
 import { NP8_COMPETENCY } from './np8_case';
 import { NP8_NCERT_SOLVED } from './np8_ncert';
 import { NP8_SELF_ASSESSMENT } from './np8_self';
+import { PB8_MCQS } from './pb8_mcq';
+import { PB8_ASSERTIONS } from './pb8_ar';
+import { PB8_VERY_SHORT, PB8_SHORT } from './pb8_short';
+import { PB8_LONG } from './pb8_long';
+import { PB8_COMPETENCY } from './pb8_case';
+import { PB8_NCERT_SOLVED } from './pb8_ncert';
+import { PB8_SELF_ASSESSMENT } from './pb8_self';
 import { PA8_MCQS } from './pa8_mcq';
 import { PA8_ASSERTIONS } from './pa8_ar';
 import { PA8_VERY_SHORT, PA8_SHORT } from './pa8_short';
@@ -145,6 +152,17 @@ export function getBank(p: BankParams): Bank {
           long: PA8_LONG,
           assertion: PA8_ASSERTIONS,
           competency: PA8_COMPETENCY,
+      };
+  }
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'propb') {
+      return {
+          ncert: PB8_NCERT_SOLVED,
+          mcqs: PB8_MCQS,
+          veryshort: PB8_VERY_SHORT,
+          short: PB8_SHORT,
+          long: PB8_LONG,
+          assertion: PB8_ASSERTIONS,
+          competency: PB8_COMPETENCY,
       };
   }
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') {
@@ -384,6 +402,7 @@ export function getSelf(p: BankParams): any[] {
   const { preparingFor, qbSubject, mathsChapter8, scienceChapter8 } = p;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'distribute') return DM8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'propa') return PA8_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'propb') return PB8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'numberplay') return NP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'story') return SN8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'powerplay') return PP8_SELF_ASSESSMENT;

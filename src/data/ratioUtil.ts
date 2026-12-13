@@ -12,3 +12,9 @@ export const rd = (x: number, d = 2) => String(Number(x.toFixed(d)));
 export const cm = (x: number) => Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 /** the fourth term of a : b :: c : x */
 export const fourth = (a: number, b: number, c: number) => (b * c) / a;
+/** a whole number with Indian grouping (the last three digits, then pairs), as in 60,00,000 */
+export const ind = (x: number) => {
+  const s = Math.round(x).toString();
+  if (s.length <= 3) return s;
+  return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + s.slice(-3);
+};
