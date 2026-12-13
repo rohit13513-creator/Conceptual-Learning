@@ -52,6 +52,7 @@ import { IV_A } from "../data/ivNotesA";
 import { IV_B } from "../data/ivNotesB";
 import { LT_A } from "../data/ltNotesA";
 import { LT_B } from "../data/ltNotesB";
+import { insertBeforeRevision, DF_FORCES, DF_ELECTRICITY, DF_PRESSURE, DF_SOLUTIONS, DF_HARMONY } from "../data/s8DiffFacts";
 import { KT_B } from "../data/ktNotesB";
 import { KT_C } from "../data/ktNotesC";
 import { EH_A } from "../data/ehNotesA";
@@ -130,7 +131,7 @@ const CHAPTERS = {
   ec8: { topics: [...EC_A, ...EC_B], title: "Nature of Matter: Elements, Compounds and Mixtures", mapId: "ec_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Elements-Compounds-Mixtures-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Elements-Compounds-Mixtures-Notes.pdf" },
   pn8: { topics: [...PN_A, ...PN_B], title: "Particulate Nature of Matter", mapId: "pn_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Particulate-Nature-of-Matter-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Particulate-Nature-of-Matter-Notes.pdf" },
   inv8: { topics: [...INV_A, ...INV_B], title: "Exploring the Investigative World of Science", mapId: "inv_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Investigative-World-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Investigative-World-Notes.pdf" },
-  pressure8: { topics: [...PW_A, ...PW_B, ...PW_C], title: "Pressure, Winds, Storms, and Cyclones", mapId: "pw_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" },
+  pressure8: { topics: insertBeforeRevision([...PW_A, ...PW_B, ...PW_C], DF_PRESSURE), title: "Pressure, Winds, Storms, and Cyclones", mapId: "pw_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Pressure-Winds-Storms-Cyclones-Notes.pdf" },
   distribute8: { topics: DM_TOPICS, title: "We Distribute, Yet Things Multiply", mapId: "dm_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-We-Distribute-Yet-Things-Multiply-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-We-Distribute-Yet-Things-Multiply-Notes.pdf" },
   propa8: { topics: PA_TOPICS, title: "Proportional Reasoning-1", mapId: "pa_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Proportional-Reasoning-1-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Proportional-Reasoning-1-Notes.pdf" },
   algplay8: { topics: AP_TOPICS, title: "Algebra Play", mapId: "ap_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Algebra-Play-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Algebra-Play-Notes.pdf" },
@@ -150,16 +151,16 @@ const CHAPTERS = {
   environment: { topics: [...ENV_A, ...ENV_B], title: "Our Environment", mapId: "ev_mindmap", pdfUrl: "/download/downloads/Class-10-Our-Environment-Notes.pdf" as string | undefined, pdfName: "Class-10-Our-Environment-Notes.pdf" },
   electricity: { topics: [...ELEC_A, ...ELEC_B, ...ELEC_C, ...ELEC_D], title: "Electricity", mapId: "el_mindmap", pdfUrl: "/download/downloads/Class-10-Electricity-Notes.pdf" as string | undefined, pdfName: "Class-10-Electricity-Notes.pdf" },
   magnetic: { topics: [...MAG_A, ...MAG_B, ...MAG_C], title: "Magnetic Effects of Electric Current", mapId: "mg_mindmap", pdfUrl: "/download/downloads/Class-10-Magnetic-Effects-Notes.pdf" as string | undefined, pdfName: "Class-10-Magnetic-Effects-Notes.pdf" },
-  harmony: { topics: [...HARM_A, ...HARM_B, ...HARM_C], title: "How Nature Works in Harmony", mapId: "hm_mindmap", pdfUrl: "/download/downloads/Class-8-Science-How-Nature-Works-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-How-Nature-Works-Notes.pdf" },
+  harmony: { topics: insertBeforeRevision([...HARM_A, ...HARM_B, ...HARM_C], DF_HARMONY), title: "How Nature Works in Harmony", mapId: "hm_mindmap", pdfUrl: "/download/downloads/Class-8-Science-How-Nature-Works-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-How-Nature-Works-Notes.pdf" },
   realNumbers: { topics: [...RN_A, ...RN_B, ...RN_C, ...RN_D], title: "Real Numbers", mapId: "rn_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Real-Numbers-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Real-Numbers-Notes.pdf" },
   tales8: { topics: [...TD_A, ...TD_B, ...TD_C, ...TD_D, ...TD_E], title: "Tales by Dots and Lines", mapId: "td_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" },
   themes8: { topics: [...GT_A, ...GT_B, ...GT_C, ...GT_D, ...GT_E], title: "Exploring Some Geometric Themes", mapId: "gt_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Geometric-Themes-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Geometric-Themes-Notes.pdf" },
   area8: { topics: [...AREA_A, ...AREA_B, ...AREA_C, ...AREA_D, ...AREA_E], title: "Area", mapId: "area_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Area-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Area-Notes.pdf" },
   baudhayana: { topics: [...BP_A, ...BP_B, ...BP_C], title: "Baudhāyana-Pythagoras Theorem", mapId: "bp_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Baudhayana-Pythagoras-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Baudhayana-Pythagoras-Notes.pdf" },
   fractions: { topics: [...FD_A, ...FD_B, ...FD_C], title: "Fractions in Disguise", mapId: "fd_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Fractions-in-Disguise-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Fractions-in-Disguise-Notes.pdf" },
-  forces: { topics: [...FO_A, ...FO_B, ...FO_C], title: "Exploring Forces", mapId: "fo_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Exploring-Forces-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Exploring-Forces-Notes.pdf" },
-  emheat: { topics: [...EM_A, ...EM_B, ...EM_C], title: "Electricity: Magnetic and Heating Effects", mapId: "em_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Electricity-Magnetic-Heating-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Electricity-Magnetic-Heating-Notes.pdf" },
-  solutions: { topics: [...SOL_A, ...SOL_B, ...SOL_C], title: "Solutes, Solvents, and Solutions", mapId: "sl_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Solutes-Solvents-Solutions-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Solutes-Solvents-Solutions-Notes.pdf" },
+  forces: { topics: insertBeforeRevision([...FO_A, ...FO_B, ...FO_C], DF_FORCES), title: "Exploring Forces", mapId: "fo_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Exploring-Forces-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Exploring-Forces-Notes.pdf" },
+  emheat: { topics: insertBeforeRevision([...EM_A, ...EM_B, ...EM_C], DF_ELECTRICITY), title: "Electricity: Magnetic and Heating Effects", mapId: "em_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Electricity-Magnetic-Heating-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Electricity-Magnetic-Heating-Notes.pdf" },
+  solutions: { topics: insertBeforeRevision([...SOL_A, ...SOL_B, ...SOL_C], DF_SOLUTIONS), title: "Solutes, Solvents, and Solutions", mapId: "sl_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Solutes-Solvents-Solutions-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Solutes-Solvents-Solutions-Notes.pdf" },
 };
 
 const ICONS: Record<string, React.ElementType> = {
