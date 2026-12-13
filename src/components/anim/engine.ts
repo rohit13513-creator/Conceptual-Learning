@@ -1,4 +1,4 @@
-import { THREE, dispose, V, gradientTexture } from './kit3d';
+import { THREE, dispose, V, gradientTexture, vivid } from './kit3d';
 
 // Runs one 3D animation scene in a canvas: draws it sharply for the screen (up to 2x pixels), loops it, pauses it when it is
 // off screen, lets the learner drag to look around, and tells the page the time so the caption can follow. No sound, no files.
@@ -15,6 +15,8 @@ export interface SceneDef {
   /** a colourful top-to-bottom gradient drawn behind the scene (hex colours); the plain background colour is used when absent */
   backdrop?: [number, number] | [number, number, number];
   camera: { pos: [number, number, number]; look: [number, number, number] };
+  /** lift dull colours to lively ones after the scene is built (the first sixteen scenes use it) */
+  vivid?: boolean;
   /** builds the objects once and returns the function that poses everything for a time t */
   build: (k: Kit3) => (t: number) => void;
 }
@@ -35,6 +37,7 @@ export function mountScene(host: HTMLElement, def: SceneDef, onTime: (t: number,
   scene.add(root);
   const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 200);
   const pose = def.build({ scene: root, camera, THREE });
+  if (def.vivid) vivid(root);
 
   const look = V(...def.camera.look);
   const start = V(...def.camera.pos).sub(look);

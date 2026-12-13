@@ -77,10 +77,14 @@ export function arrow(parent: THREE.Object3D, color: number, thick = 0.045) {
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 export function studioLights(root: THREE.Object3D, o: { sun?: number; ambient?: number } = {}) {
-  root.add(new THREE.HemisphereLight(0xdfeaff, 0x2a3345, o.ambient ?? 1.05));
-  const sun = new THREE.DirectionalLight(0xffffff, o.sun ?? 1.5);
+  // a bright sky above and a warm, light bounce from below, so that no side of an object is left black
+  root.add(new THREE.HemisphereLight(0xffffff, 0xb8c4e8, o.ambient ?? 1.45));
+  const sun = new THREE.DirectionalLight(0xfff4dd, o.sun ?? 1.9);
   sun.position.set(4, 9, 6);
   root.add(sun);
+  const fill = new THREE.DirectionalLight(0xbcd4ff, 0.7);
+  fill.position.set(-6, 3, 5);
+  root.add(fill);
 }
 
 /** a flat or slightly raised block */
@@ -241,4 +245,40 @@ export function stars(parent: THREE.Object3D, count = 220, radius = 40) {
   pts.frustumCulled = false;
   parent.add(pts);
   return pts;
+}
+
+// ── colourful backdrops for the first sixteen scenes (a gradient behind the picture; the player panel keeps a deep colour) ──
+export const BACKDROPS = {
+  /** a clear blue sky fading to a warm horizon */
+  sky: [0x5aaef5, 0xb9e3ff, 0xfff0c9] as [number, number, number],
+  /** deep sea water */
+  sea: [0x1d7fe0, 0x1ea6c8, 0x0d5f9e] as [number, number, number],
+  /** a dusk sky for storms: violet to rose */
+  dusk: [0x4a3aa8, 0x8b5cc6, 0xf6a08c] as [number, number, number],
+  /** a thunderstorm: indigo to steel blue */
+  storm: [0x1d1b6e, 0x4a3aa8, 0x3d7fcf] as [number, number, number],
+  /** a teal and violet studio backdrop for indoor experiments */
+  lab: [0xbcd6ff, 0xe4dcff, 0xfff1d2] as [number, number, number],
+};
+
+/**
+ * Makes the colours of a scene lively: dull, dark or grey paint is lifted to a clear, saturated colour. It changes each material once,
+ * so it runs after the scene is built. Glowing and see-through parts keep their own look.
+ */
+export function vivid(root: THREE.Object3D) {
+  const hsl = { h: 0, s: 0, l: 0 };
+  const done = new Set<THREE.Material>();
+  root.traverse((o: any) => {
+    const list: THREE.Material[] = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+    list.forEach((m: any) => {
+      if (done.has(m) || !m.color || !(m instanceof THREE.MeshStandardMaterial)) return;
+      done.add(m);
+      if ((m.emissiveIntensity ?? 0) > 0.3 && m.emissive && m.emissive.getHex() !== 0) return;
+      m.color.getHSL(hsl);
+      if (hsl.s < 0.12) { hsl.h = 0.6; hsl.s = 0.28; hsl.l = Math.min(0.78, Math.max(hsl.l, 0.5)); }   // dull greys become a clean blue-grey
+      else { hsl.s = Math.min(1, hsl.s * 1.2 + 0.08); hsl.l = Math.min(0.72, Math.max(hsl.l, 0.46)); }
+      if (m.transparent && hsl.s > 0.3) { hsl.l = Math.min(hsl.l, 0.52); m.opacity = Math.min(0.86, m.opacity + 0.28); }   // coloured see-through parts (water, sand) get deeper
+      m.color.setHSL(hsl.h, hsl.s, hsl.l);
+    });
+  });
 }

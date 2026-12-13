@@ -1,4 +1,4 @@
-import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, hash } from './kit3d';
+import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, hash, BACKDROPS } from './kit3d';
 import type { SceneDef } from './engine';
 
 // Air: it presses on everything, it moves from high to low pressure, fast air has low pressure, roofs in a storm.
@@ -9,7 +9,9 @@ const STEEL = 0x94a3b8, RED = 0xf87171, GOLD = 0xfbbf24, SKY = 0x7dd3fc, WOOD = 
 const sucker: SceneDef = {
   title: 'Why a rubber sucker sticks',
   duration: 18,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.sky,
+  vivid: true,
   camera: { pos: [0, 3.2, 8.4], look: [0, 1.8, 0] },
   captions: [
     { from: 0, to: 3.5, text: 'Two identical rubber suckers, one over a smooth surface and one over a rough surface. They are shown see-through, so the air inside can be seen.' },
@@ -99,7 +101,9 @@ const sucker: SceneDef = {
 const balloonStraw: SceneDef = {
   title: 'Air moves from high pressure to low pressure',
   duration: 14,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.sky,
+  vivid: true,
   camera: { pos: [0, 2.2, 9.0], look: [0, 1.6, 0] },
   captions: [
     { from: 0, to: 3.5, text: 'A big inflated balloon (high pressure) is joined to an empty balloon (low pressure) by a straw.' },
@@ -158,7 +162,9 @@ const balloonStraw: SceneDef = {
 const airAllDirections: SceneDef = {
   title: 'Air presses in all directions',
   duration: 14,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.sky,
+  vivid: true,
   camera: { pos: [4.2, 4.6, 8.2], look: [0, 2.5, 0] },
   captions: [
     { from: 0, to: 4, text: 'A box is held in the air. The tiny particles of air around it are always moving, and they keep hitting every one of its faces.' },
@@ -222,7 +228,9 @@ const airAllDirections: SceneDef = {
 const fastAir: SceneDef = {
   title: 'Fast-moving air has low pressure',
   duration: 15,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.sky,
+  vivid: true,
   camera: { pos: [0, 2.9, 9.0], look: [0, 2.2, 0] },
   captions: [
     { from: 0, to: 3.5, text: 'Two inflated balloons hang from a stick, a little apart. The air around them is still.' },
@@ -270,7 +278,9 @@ const fastAir: SceneDef = {
 const roofWind: SceneDef = {
   title: 'Why roofs are blown away in a storm',
   duration: 20,
-  background: 0x0e1a33,
+  background: 0x16215e,
+  backdrop: BACKDROPS.sky,
+  vivid: true,
   camera: { pos: [0, 4.0, 12.2], look: [0, 2.5, 0] },
   captions: [
     { from: 0, to: 4, text: 'A storm wind blows fast over two houses (cut open so you can see inside). The left house is shut; the right house has its doors and windows open.' },

@@ -1,4 +1,4 @@
-import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, hash, clamp, boltPoints, boltLine, signs } from './kit3d';
+import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, hash, clamp, boltPoints, boltLine, signs, BACKDROPS } from './kit3d';
 import type { SceneDef } from './engine';
 
 // Winds and weather: sea and land breeze, how a storm forms, thunder and lightning, the lightning conductor,
@@ -31,7 +31,9 @@ const sky = (parent: THREE.Object3D, w = 90, h = 45, z = -7) => {
 const breeze: SceneDef = {
   title: 'Sea breeze by day, land breeze by night',
   duration: 24,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.dusk,
+  vivid: true,
   camera: { pos: [0, 4.0, 11.5], look: [0, 2.2, 0] },
   captions: [
     { from: 0, to: 6, text: 'Day: land heats up faster than water. The air above the land becomes warm and light and rises, so a low pressure area forms over the land.' },
@@ -105,7 +107,9 @@ const breeze: SceneDef = {
 const storm: SceneDef = {
   title: 'How a storm forms',
   duration: 26,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.dusk,
+  vivid: true,
   camera: { pos: [0, 4.2, 12.5], look: [0, 3.4, 0] },
   captions: [
     { from: 0, to: 5, text: 'The sun heats the land. Warm, moist air becomes light and rises. A low pressure area forms below it.' },
@@ -187,7 +191,9 @@ const storm: SceneDef = {
 const thunder: SceneDef = {
   title: 'Charges in clouds, lightning and thunder',
   duration: 26,
-  background: 0x070d1c,
+  background: 0x16215e,
+  backdrop: BACKDROPS.storm,
+  vivid: true,
   camera: { pos: [0, 5.2, 17.5], look: [0, 5.4, 0] },
   captions: [
     { from: 0, to: 5, text: 'Warm air rises very high. The cold there turns some droplets into ice. Strong winds blow up and down and rub the droplets and ice particles together.' },
@@ -278,7 +284,9 @@ const thunder: SceneDef = {
 const conductor: SceneDef = {
   title: 'How a lightning conductor protects a building',
   duration: 18,
-  background: 0x070d1c,
+  background: 0x16215e,
+  backdrop: BACKDROPS.storm,
+  vivid: true,
   camera: { pos: [0, 4.0, 16.0], look: [0, 3.3, 0] },
   captions: [
     { from: 0, to: 5, text: 'Two buildings stand under a thundercloud. The one on the right has a lightning conductor: a metal rod from above its roof down to a plate buried in the ground.' },
@@ -367,7 +375,9 @@ const conductor: SceneDef = {
 const cycloneForm: SceneDef = {
   title: 'How a cyclone forms, step by step',
   duration: 38,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.dusk,
+  vivid: true,
   camera: { pos: [0, 6.0, 19.0], look: [0, 3.6, 0] },
   captions: [
     { from: 0, to: 6, text: 'The sun heats the ocean. The air just above the water becomes warm and full of water vapour. This light air rises, and a low pressure area forms below it.' },
@@ -495,7 +505,9 @@ const cycloneForm: SceneDef = {
 const cycloneStructure: SceneDef = {
   title: 'Parts of a cyclone: eye, eye wall and rain bands',
   duration: 18,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.dusk,
+  vivid: true,
   camera: { pos: [0, 14.0, 15.5], look: [0, 0.2, 0.8] },
   captions: [
     { from: 0, to: 6, text: 'A cyclone is a spinning system of clouds, winds and rain over warm ocean water, with an area of very low pressure at its centre.' },
@@ -560,7 +572,9 @@ const cycloneStructure: SceneDef = {
 const cycloneLand: SceneDef = {
   title: 'A cyclone reaches the land: storm surge and weakening',
   duration: 22,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.dusk,
+  vivid: true,
   camera: { pos: [0, 6.2, 14.8], look: [0, 1.8, 0] },
   captions: [
     { from: 0, to: 6, text: 'Over the warm ocean the cyclone keeps getting its fuel: warm, moist air. As long as it stays over warm sea water it grows stronger.' },

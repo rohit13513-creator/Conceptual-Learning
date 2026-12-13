@@ -1,4 +1,4 @@
-import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, clamp, hash } from './kit3d';
+import { THREE, V, std, label, swarm, arrow, studioLights, box, smooth, lerp, frac, clamp, hash, BACKDROPS } from './kit3d';
 import type { SceneDef } from './engine';
 
 // Pressure and liquids: force and area, the height of a liquid column, pressure on the sides, a dam.
@@ -9,7 +9,9 @@ const WOOD = 0x9a6b3f, STEEL = 0x94a3b8, WATER = 0x38bdf8, SAND = 0xd9b66f, RED 
 const pressureArea: SceneDef = {
   title: 'Same force, different area',
   duration: 14,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.lab,
+  vivid: true,
   camera: { pos: [0, 3.0, 8.8], look: [0, 0.9, 0] },
   captions: [
     { from: 0, to: 3.5, text: 'Two weights of 600 N each. The left one stands on a thin leg, the right one on a broad slab. The sand is shown see-through.' },
@@ -57,7 +59,9 @@ const pressureArea: SceneDef = {
 const liquidHeight: SceneDef = {
   title: 'Liquid pressure depends on height, not width',
   duration: 18,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.lab,
+  vivid: true,
   camera: { pos: [0, 3.2, 9.6], look: [0, 2.8, 0] },
   captions: [
     { from: 0, to: 4, text: 'A narrow pipe and a wide pipe, each with a balloon tied at the bottom. Water is poured into both to the same height.' },
@@ -117,7 +121,9 @@ const liquidHeight: SceneDef = {
 const liquidSides: SceneDef = {
   title: 'Liquids press in all directions, and more when deeper',
   duration: 22,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.lab,
+  vivid: true,
   camera: { pos: [0, 6.6, 13.5], look: [-0.2, 3.4, 0] },
   captions: [
     { from: 0, to: 3.5, text: 'A bottle full of water stands on a tall stool. Holes at the same height, all round it, are closed with tape.' },
@@ -187,7 +193,9 @@ const liquidSides: SceneDef = {
 const dam: SceneDef = {
   title: 'Why the base of a dam is broad',
   duration: 12,
-  background: 0x0b1424,
+  background: 0x16215e,
+  backdrop: BACKDROPS.lab,
+  vivid: true,
   camera: { pos: [-0.5, 3.6, 8.8], look: [0, 2.2, 0] },
   captions: [
     { from: 0, to: 4, text: 'A dam holds back a lake. Water presses sideways on the dam wall.' },
