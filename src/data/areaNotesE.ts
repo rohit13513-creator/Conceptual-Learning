@@ -1,10 +1,43 @@
 import type { CTopic } from "./carbonNotesTypes";
 import { ex, more } from "./areaNotesA";
 
-// Class VIII Maths, Area. Competition Corner: the teacher's formulas, path formulas, key facts, units and examples 47 to 62, followed by
+// Class VIII Maths, Area. Practice examples 47 to 58, then the Competition Corner: the teacher's formulas, path formulas, key facts, units and examples 59 to 74, followed by
 // Pick's theorem, ratios of areas and a practice set. A step beyond the textbook. Same writing rules as areaNotesA.
 
 export const AREA_E: CTopic[] = [
+  {
+    id: "p1", category: "Practice examples", title: "Practice Examples", heading: "Seven Types of Questions, Easy to Hard",
+    sub: "The main types of questions on area, each with its method; examples 47 to 58.",
+    blocks: [
+      { t: "p", s: "**Practice examples:** the main types of questions on area, each with its method and examples from easy to hard." },
+      { t: "h", s: "Type 1: Rectangle and square" },
+      { t: "key", title: "Method", s: "Area = length × width; missing side = [area|known side]." },
+      ex("A rectangle has area 96 cm^{2} and length 12 cm. Find its width.", ["Width = [96|12]", "= 8 cm"], "8 cm"),
+      ex("A square has area 169 m^{2}. Find its side and perimeter.", ["Side = √169 = 13 m", "Perimeter = 4 × 13 = 52 m"], "Side 13 m, perimeter 52 m"),
+      { t: "h", s: "Type 2: Triangle" },
+      { t: "key", title: "Method", s: "Area = [1|2] × base × height; height = [2 × area|base]." },
+      ex("Find the area of a triangle with base 14 cm and height 9 cm.", ["[1|2] × 14 × 9", "= 63 cm^{2}"], "63 cm^{2}"),
+      ex("A triangle has area 54 cm^{2} and base 12 cm. Find its height.", ["Height = [2 × 54|12]", "= 9 cm"], "9 cm"),
+      { t: "h", s: "Type 3: Parallelogram" },
+      { t: "key", title: "Method", s: "Area = base × height." },
+      ex("Find the area of a parallelogram with base 15 cm and height 8 cm.", ["15 × 8", "= 120 cm^{2}"], "120 cm^{2}"),
+      ex("A parallelogram has area 72 cm^{2} and base 9 cm. Find its height.", ["Height = [72|9]", "= 8 cm"], "8 cm"),
+      { t: "h", s: "Type 4: Rhombus and kite" },
+      { t: "key", title: "Method", s: "Area = [1|2] × d_{1} × d_{2}." },
+      ex("Find the area of a rhombus with diagonals 18 cm and 14 cm.", ["[1|2] × 18 × 14", "= 126 cm^{2}"], "126 cm^{2}"),
+      { t: "h", s: "Type 5: Trapezium" },
+      { t: "key", title: "Method", s: "Area = [1|2] × h × (a + b)." },
+      ex("The parallel sides of a trapezium are 12 cm and 18 cm, and its height is 7 cm. Find its area.", ["[1|2] × 7 × 30", "= 105 cm^{2}"], "105 cm^{2}"),
+      ex("A trapezium has area 150 cm^{2}, height 10 cm and one parallel side 13 cm. Find the other.", ["[1|2] × 10 × (13 + b) = 150", "13 + b = 30", "b = 17 cm"], "17 cm"),
+      { t: "h", s: "Type 6: Paths" },
+      { t: "key", title: "Method", s: "Path area = outer area − inner area." },
+      ex("A lawn 20 m × 15 m has a 2 m wide path outside it. Find the area of the path.", ["Outer = 24 × 19 = 456 m^{2}", "Inner = 20 × 15 = 300 m^{2}", "Path = 456 − 300 = 156 m^{2}"], "156 m^{2}"),
+      { t: "h", s: "Type 7: Area units" },
+      { t: "key", title: "Method", s: "1 m^{2} = 10,000 cm^{2} and 1 hectare = 10,000 m^{2}." },
+      ex("Convert 2.5 hectares to m^{2}.", ["2.5 × 10,000", "= 25,000 m^{2}"], "25,000 m^{2}"),
+      ex("Convert 3.2 m^{2} to cm^{2}.", ["3.2 × 10,000", "= 32,000 cm^{2}"], "32,000 cm^{2}"),
+    ],
+  },
   {
     id: "q1", category: "Competition Corner", title: "Useful Formulas", heading: "Competition Corner: Formulas Worth Knowing",
     sub: "Often used in Olympiad and scholarship exams.",

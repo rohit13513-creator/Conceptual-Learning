@@ -129,9 +129,9 @@ if (six !== 'false,true,true,true,false,true') bad.push('six shapes: nets are ' 
 if (!ELEVEN.every(isCubeNet)) bad.push('a shape among the 11 is not a net');
 const netKind = (c: [number, number][]) => { const forms: string[] = []; for (let f = 0; f < 8; f++) { const m = c.map(([x, y]) => { let a = f & 1 ? -x : x, b = f & 2 ? -y : y; if (f & 4) [a, b] = [b, a]; return [a, b]; }); const mx = Math.min(...m.map((p) => p[0])), my = Math.min(...m.map((p) => p[1])); forms.push(m.map((p) => (p[0] - mx) + ':' + (p[1] - my)).sort().join()); } return forms.sort()[0]; };
 if (new Set(ELEVEN.map(netKind)).size !== 11) bad.push('the 11 nets are not all different');
-// solved example numbers 1 to 28, each once
+// solved example numbers 1 to 36, each once
 const numbers = topics.flatMap((t) => (t.blocks as any[]).filter((b) => b.t === 'ex' && /^Solved example/.test(b.title)).map((b) => Number(b.title.split(' ')[2]))).sort((a, b) => a - b);
-if (numbers.join() !== Array.from({ length: 28 }, (_, i) => i + 1).join()) bad.push('solved example numbers: ' + numbers.join());
+if (numbers.join() !== Array.from({ length: 36 }, (_, i) => i + 1).join()) bad.push('solved example numbers: ' + numbers.join());
 
 console.log('notes topics', topics.length, '| solved examples', topics.reduce((a, t) => a + t.blocks.filter((b: any) => b.t === 'ex').length, 0), '| diagrams used', used.size, 'of', Object.keys(DIAGRAMS).filter((k) => /^gt_/.test(k)).length);
 console.log('MCQ', GT8_MCQS.length, '(assertion-reason inside', arCount(GT8_MCQS) + ') | assertion set', GT8_ASSERTIONS.length);

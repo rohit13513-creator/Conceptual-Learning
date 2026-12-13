@@ -99,9 +99,9 @@ for (const [w, s] of all) {
 }
 
 
-// solved example numbers 1 to 57, each once
+// solved example numbers 1 to 70, each once
 const numbers = topics.flatMap((t) => (t.blocks as any[]).filter((b) => b.t === 'ex' && /^Solved example/.test(b.title)).map((b) => Number(b.title.split(' ')[2]))).sort((a, b) => a - b);
-if (numbers.join() !== Array.from({ length: 57 }, (_, i) => i + 1).join()) bad.push('solved example numbers: ' + numbers.join());
+if (numbers.join() !== Array.from({ length: 70 }, (_, i) => i + 1).join()) bad.push('solved example numbers: ' + numbers.join());
 
 console.log('notes topics', topics.length, '| solved examples', numbers.length, '| diagrams used', used.size, 'of', Object.keys(DIAGRAMS).filter((k) => /^ap_/.test(k)).length);
 console.log('MCQ', AP8_MCQS.length, '(assertion-reason inside', arCount(AP8_MCQS) + ') | assertion set', AP8_ASSERTIONS.length);

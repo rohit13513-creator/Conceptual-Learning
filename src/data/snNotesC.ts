@@ -35,7 +35,7 @@ export const SN_C: CTopic[] = [
     sub: "A place value system four thousand years old.",
     blocks: [
       { t: "ul", items: ["**Sexagesimal system:** a **base-60** system used in ancient Mesopotamia (also called the Babylonian number system).", "**Mesopotamia:** a region in western Asia, mostly present-day Iraq, where a civilisation flourished about 4000 years ago.", "Its landmark numbers are 1, 60, 60^{2} = 3600, 60^{3} = 216000, … .", "Its effect is still seen in time: 1 hour = 60 minutes, 1 minute = 60 seconds."] },
-      { t: "note", title: "Why 60?", s: "Possible reasons: a link with natural periods (a lunar month of about 30 days); ease of writing fractions; and their earlier landmark numbers 1, 10, 60, 600, 3600, 36000 being reduced to just the powers of 60." },
+      { t: "note", title: "Why 60?", s: "Possible causes: a link with natural periods (a lunar month of about 30 days); ease of writing fractions; and their earlier landmark numbers 1, 10, 60, 600, 3600, 36000 being reduced to just the powers of 60." },
       { t: "p", s: "Two symbols were used: a **wedge for 1** and a **corner wedge for 10**. With them, every number from 1 to 59 is written." },
       { t: "dia", id: "sn_meso_symbols" },
       { t: "key", title: "Rule of 60", s: "No power of 60 can appear 60 or more times; 60 of them are grouped into the next power of 60. For example, (1) × 3600 + (70) × 60 + 2 = (2) × 3600 + (10) × 60 + 2." },

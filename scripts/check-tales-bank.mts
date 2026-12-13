@@ -132,9 +132,9 @@ for (const g of [D.GRID_1, D.GRID_2]) {
 }
 const shares = D.VISITING.map((v, i) => D.PURCHASING[i] / v);
 if (D.DAYS[shares.indexOf(Math.max(...shares))] !== 'Thu') bad.push('largest share of buyers is not Thursday');
-// solved example numbers 1 to 57, each once
+// solved example numbers 1 to 67, each once
 const numbers = topics.flatMap((t) => (t.blocks as any[]).filter((b) => b.t === 'ex' && /^Solved example/.test(b.title)).map((b) => Number(b.title.split(' ')[2]))).sort((a, b) => a - b);
-if (numbers.join() !== Array.from({ length: 57 }, (_, i) => i + 1).join()) bad.push('solved example numbers: ' + numbers.join());
+if (numbers.join() !== Array.from({ length: 67 }, (_, i) => i + 1).join()) bad.push('solved example numbers: ' + numbers.join());
 
 console.log('notes topics', topics.length, '| solved examples', topics.reduce((a, t) => a + t.blocks.filter((b: any) => b.t === 'ex').length, 0), '| diagrams used', used.size, 'of', Object.keys(DIAGRAMS).filter((k) => /^td_/.test(k)).length);
 console.log('MCQ', TD8_MCQS.length, '(assertion-reason inside', arCount(TD8_MCQS) + ') | assertion set', TD8_ASSERTIONS.length);
