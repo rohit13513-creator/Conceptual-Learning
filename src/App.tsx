@@ -1215,6 +1215,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   // Active Roster table can get very long with many students -- collapsible so the admin can
   // hide it instead of scrolling past dozens of rows to reach the sections below.
   const [showRoster, setShowRoster] = useState(true);
+  // Text typed in the roster search box (or the student picked from the roster's Choose-a-student list).
+  const [rosterSearch, setRosterSearch] = useState('');
   // Which class-group sub-tables inside the roster/homework tables are expanded, keyed by
   // studentClass (e.g. "X"). Empty by default -- every class group starts collapsed, since with
   // three classes' worth of students/submissions loaded at once, an all-expanded view is just a
@@ -8273,7 +8275,11 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
                   {showRoster && (() => {
                     const CLASS_ORDER = ['X', 'IX', 'VIII', 'XI', 'XII'];
-                    const nonAdminUsers = adminUsers.filter(u => u.role !== 'admin');
+                    const byName = (a: any, b: any) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' }) || String(a.email || '').localeCompare(String(b.email || ''));
+                    // Everyone in the roster, A to Z by name (pending sign-ups are in the section above, as the count says).
+                    const rosterAll = adminUsers.filter(u => u.role !== 'admin' && u.status !== 'pending').sort(byName);
+                    const q = rosterSearch.trim().toLowerCase();
+                    const nonAdminUsers = q ? rosterAll.filter((u: any) => [u.name, u.email, u.phone, u.whatsappNumber].some((v: any) => String(v || '').toLowerCase().includes(q))) : rosterAll;
                     const classesPresent: string[] = Array.from(new Set(nonAdminUsers.map((u: any) => u.studentClass || 'Unspecified')));
                     const orderedClasses = [
                       ...CLASS_ORDER.filter(c => classesPresent.includes(c)),
@@ -8289,9 +8295,35 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
                     return (
                     <div className="mt-4 space-y-5">
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <select
+                          value={rosterAll.some((u: any) => u.email === rosterSearch) ? rosterSearch : ''}
+                          onChange={(e) => setRosterSearch(e.target.value)}
+                          className={`flex-1 min-w-0 px-3 py-2 rounded-lg border text-xs font-semibold ${isLightMode ? 'bg-white border-slate-300 text-slate-800' : 'bg-slate-950 border-slate-700 text-slate-100'}`}
+                          aria-label="Choose a student"
+                        >
+                          <option value="">Choose a student (A to Z)...</option>
+                          {rosterAll.map((u: any) => (
+                            <option key={u.email} value={u.email}>{u.name || u.email} ({u.studentClass ? 'Class ' + u.studentClass : 'No class'})</option>
+                          ))}
+                        </select>
+                        <input
+                          type="text"
+                          value={rosterSearch}
+                          onChange={(e) => setRosterSearch(e.target.value)}
+                          placeholder="Or type a name, e-mail or phone"
+                          className={`flex-1 min-w-0 px-3 py-2 rounded-lg border text-xs font-semibold ${isLightMode ? 'bg-white border-slate-300 text-slate-800 placeholder:text-slate-400' : 'bg-slate-950 border-slate-700 text-slate-100 placeholder:text-slate-500'}`}
+                        />
+                        {rosterSearch && (
+                          <button onClick={() => setRosterSearch('')} className={`px-3 py-2 rounded-lg border text-xs font-bold cursor-pointer ${isLightMode ? 'bg-slate-100 border-slate-300 text-slate-700' : 'bg-slate-950 border-slate-700 text-slate-300'}`}>Show all</button>
+                        )}
+                      </div>
+                      {q && nonAdminUsers.length === 0 && (
+                        <p className={`text-xs font-semibold ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>No student matches "{rosterSearch}".</p>
+                      )}
                       {orderedClasses.map((cls) => {
                         const group = nonAdminUsers.filter(u => (u.studentClass || 'Unspecified') === cls);
-                        const isCollapsed = !expandedRosterClasses.has(cls);
+                        const isCollapsed = q ? false : !expandedRosterClasses.has(cls);
                         return (
                           <div key={cls}>
                             <button
