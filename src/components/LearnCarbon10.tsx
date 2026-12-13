@@ -100,6 +100,7 @@ import { SN_D } from "../data/snNotesD";
 import { NP_TOPICS } from "../data/npNotesAll";
 import { PB_TOPICS } from "../data/pbNotesAll";
 import { AP_TOPICS } from "../data/apNotesAll";
+import { SQ_TOPICS } from "../data/sqNotesAll";
 import { PA_TOPICS } from "../data/paNotesAll";
 import { DM_TOPICS } from "../data/dmNotesAll";
 import type { CBlock } from "../data/carbonNotesTypes";
@@ -114,6 +115,7 @@ const CHAPTERS = {
   distribute8: { topics: DM_TOPICS, title: "We Distribute, Yet Things Multiply", mapId: "dm_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-We-Distribute-Yet-Things-Multiply-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-We-Distribute-Yet-Things-Multiply-Notes.pdf" },
   propa8: { topics: PA_TOPICS, title: "Proportional Reasoning-1", mapId: "pa_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Proportional-Reasoning-1-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Proportional-Reasoning-1-Notes.pdf" },
   algplay8: { topics: AP_TOPICS, title: "Algebra Play", mapId: "ap_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Algebra-Play-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Algebra-Play-Notes.pdf" },
+  sqc8: { topics: SQ_TOPICS, title: "A Square and a Cube", mapId: "sq_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Square-and-Cube-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Square-and-Cube-Notes.pdf" },
   propb8: { topics: PB_TOPICS, title: "Proportional Reasoning-2", mapId: "pb_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Proportional-Reasoning-2-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Proportional-Reasoning-2-Notes.pdf" },
   numplay8: { topics: NP_TOPICS, title: "Number Play", mapId: "np_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Number-Play-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Number-Play-Notes.pdf" },
   story8: { topics: [...SN_A, ...SN_B, ...SN_C, ...SN_D], title: "A Story of Numbers", mapId: "sn_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-A-Story-of-Numbers-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-A-Story-of-Numbers-Notes.pdf" },
@@ -278,7 +280,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "pressure8" | "keeptime8" | "earth8" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "pressure8" | "keeptime8" | "earth8" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
@@ -301,7 +303,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
 
       <aside className={`hidden md:flex md:w-80 shrink-0 flex-col overflow-y-auto select-none ${isLightMode ? "bg-white border-r border-slate-200" : "bg-[#0d1424] border-r border-[#1e293b]"}`}>
         <div className={`p-4 border-b ${isLightMode ? "border-slate-200" : "border-slate-800"}`}>
-          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "combine9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
+          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "combine9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
           {CH.pdfUrl && <DownloadNotesLink href={CH.pdfUrl} fileName={CH.pdfName} isLightMode={isLightMode} />}
         </div>
         <nav className="flex-1 p-2 space-y-1">

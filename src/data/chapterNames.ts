@@ -2,7 +2,7 @@
 // menu). The keys are the chapter values used in App.tsx; the names are the ones written in components/ChapterMenu.tsx.
 const NAMES: Record<string, Record<string, string>> = {
   '8th maths': {
-    quadrilaterals: 'Quadrilaterals', 'square-and-cube': 'Squares & Cubes', fractions: 'Fractions in Disguise',
+    quadrilaterals: 'Quadrilaterals', 'square-and-cube': 'A Square and a Cube', fractions: 'Fractions in Disguise',
     baudhayana: 'Baudhāyana-Pythagoras Theorem', area: 'Area', themes: 'Geometric Themes', tales: 'Dots and Lines', powerplay: 'Power Play', story: 'A Story of Numbers', numberplay: 'Number Play', 'propb': 'Proportional Reasoning-2', 'algplay': 'Algebra Play', 'propa': 'Proportional Reasoning-1', 'distribute': 'We Distribute, Yet Things Multiply',
   },
   '8th science': {

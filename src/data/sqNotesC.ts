@@ -1,0 +1,98 @@
+import type { CTopic } from "./carbonNotesTypes";
+import { exm } from "./dmNotesA";
+
+// A Square and a Cube, topics 18 to 22: Practice Examples (36 to 49), the Competition Corner (useful results, making squares and cubes,
+// worked examples 50 to 65) and the mind map.
+
+export const SQ_C: CTopic[] = [
+  {
+    id: "sq18", category: "Practice Examples", title: "Practice Examples", heading: "Six Types of Questions on Squares and Cubes",
+    sub: "Each type has its method and examples from easy to hard; examples 36 to 49.",
+    blocks: [
+      { t: "p", s: "These are the main types of questions on squares and cubes, each with its **method** and examples from easy to hard." },
+      { t: "h", s: "Type 1: Is it a perfect square?" },
+      { t: "note", title: "Method", s: "Check the units digit and the zeros at the end; then confirm by prime factorisation." },
+      exm(36, "Which of 1057, 23453, 7928, 1296 can be perfect squares?", ["1057 ends in 7, 23453 ends in 3, 7928 ends in 8, so they are not squares", "1296 = 2^{4} × 3^{4}, all primes in pairs"], "1296 = 36^{2} is a perfect square"),
+      exm(37, "Can 6250000 be a perfect square?", ["It ends in 4 zeros (even)", "625 = 25^{2}, so 6250000 = 2500^{2}"], "Yes"),
+      { t: "h", s: "Type 2: Square root by prime factorisation" },
+      { t: "note", title: "Method", s: "Write the prime factors, pair them, and take one factor from each pair." },
+      exm(38, "Find √5929.", ["5929 = 7 × 7 × 11 × 11", "One from each pair: 7 × 11"], "√5929 = 77"),
+      exm(39, "Find √7056.", ["7056 = 2^{4} × 3^{2} × 7^{2}", "The square root of 7056 is 2^{2} × 3 × 7"], "√7056 = 84"),
+      { t: "h", s: "Type 3: Smallest multiplier or divisor" },
+      { t: "note", title: "Method", s: "Find the unpaired (square) or incomplete-triplet (cube) primes; multiply by the missing primes or divide by the extra ones." },
+      exm(40, "Find the smallest number by which 1008 must be multiplied to get a perfect square.", ["1008 = 2^{4} × 3^{2} × 7", "7 is unpaired", "Multiply by 7: 1008 × 7 = 7056 = 84^{2}"], "7"),
+      exm(41, "Find the smallest number by which 2400 must be divided to get a perfect square.", ["2400 = 2^{5} × 3 × 5^{2}", "Extra primes: one 2 and one 3", "Divide by 6: [2400|6] = 400 = 20^{2}"], "6"),
+      exm(42, "Find the smallest number by which 1350 must be multiplied to get a perfect cube.", ["1350 = 2 × 3^{3} × 5^{2}", "Missing: 2^{2} and 5", "Multiply by 20: 1350 × 20 = 27000 = 30^{3}"], "20"),
+      { t: "h", s: "Type 4: Cube roots" },
+      { t: "note", title: "Method", s: "Group prime factors in triplets, or guess the root from the units digit and the leading digits." },
+      exm(43, "Find the cube root of 3375.", ["Units digit 5, so the root ends in 5", "3 thousands: 1^{3} = 1, 2^{3} = 8, so the tens digit is 1"], "15"),
+      exm(44, "Find the cube root of 13824.", ["Units digit 4, so the root ends in 4", "13 thousands lies between 2^{3} = 8 and 3^{3} = 27, so the tens digit is 2"], "24"),
+      exm(45, "Find the cube root of 46656 by prime factorisation.", ["46656 = 2^{6} × 3^{6}", "Cube root = 2^{2} × 3^{2}"], "36"),
+      { t: "h", s: "Type 5: Numbers between squares and sums of odd numbers" },
+      { t: "note", title: "Method", s: "There are 2n numbers between n^{2} and (n + 1)^{2}; the sum of the first n odd numbers is n^{2}." },
+      exm(46, "How many numbers lie between 22^{2} and 23^{2}?", ["n = 22", "2n = 44 numbers"], "44"),
+      exm(47, "Find 1 + 3 + 5 + ... + 51.", ["51 is the 26th odd number (2 × 26 − 1 = 51)", "Sum = 26^{2}"], "676"),
+      { t: "h", s: "Type 6: Estimating square roots" },
+      { t: "note", title: "Method", s: "Place the number between two consecutive perfect squares." },
+      exm(48, "Estimate √250.", ["15^{2} = 225 and 16^{2} = 256", "250 is close to 256"], "√250 is about 15.8"),
+      exm(49, "Between which two whole numbers does √500 lie?", ["22^{2} = 484 and 23^{2} = 529"], "Between 22 and 23 (about 22.4)"),
+    ],
+  },
+  {
+    id: "sq19", category: "Competition Corner", title: "Useful Results", heading: "Ten Results Often Used in Exams",
+    sub: "Quick results for competitive exams, and the two rules for making squares and cubes.",
+    blocks: [
+      { t: "ol", items: [
+        "**Square of a number ending in 5:** for (10a + 5)^{2}, write a × (a + 1) and put 25 after it, e.g. 75^{2} = (7 × 8) and 25 = 5625.",
+        "**Identities:** (a + b)^{2} = a^{2} + 2ab + b^{2} and (a − b)^{2} = a^{2} − 2ab + b^{2}, e.g. 101^{2} = 10000 + 200 + 1 = 10201.",
+        "**Pythagorean triplet:** for any m > 1, the numbers 2m, m^{2} − 1, m^{2} + 1 satisfy (2m)^{2} + (m^{2} − 1)^{2} = (m^{2} + 1)^{2}.",
+        "**Square roots of fractions:** the square root of [a|b] is [√a|√b], e.g. the square root of [9|16] is [3|4].",
+        "**Square roots of decimals:** the square of a decimal has twice as many decimal places, e.g. √0.0196 = 0.14.",
+        "**Cube roots of decimals:** the cube has three times as many decimal places, e.g. the cube root of 0.027 is 0.3.",
+        "**Number of factors:** if N = p^{a} × q^{b} × ..., it has (a + 1)(b + 1)... factors.",
+        "This number of factors is **odd only when N is a perfect square**.",
+        "**Digits of a square root:** a perfect square with d digits has a root with [d|2] digits (d even) or [d + 1|2] digits (d odd).",
+        "**Smallest and largest:** the smallest 4-digit square is 1024 = 32^{2}, and the largest is 9801 = 99^{2}.",
+      ] },
+      { t: "h", s: "Making squares and cubes" },
+      { t: "p", s: "To make a number a perfect square or cube, multiplying or dividing it so that its prime factors form complete pairs or triplets, follow two rules:" },
+      { t: "ol", items: [
+        "**Multiply by the missing primes**, so that every prime appears in pairs (square) or triplets (cube).",
+        "**Divide by the extra primes** that are not in complete pairs or triplets.",
+      ] },
+    ],
+  },
+  {
+    id: "sq20", category: "Competition Corner", title: "Worked Examples: Set 1", heading: "Dividing, Multiplying and Mental Squares",
+    sub: "Examples 50 to 57; each with its idea and a check.",
+    blocks: [
+      exm(50, "Find the smallest number by which 2352 must be divided to get a perfect square. Find the square root of the result.", ["Idea: a perfect square has all prime factors in pairs", "2352 = 2 × 2 × 2 × 2 × 3 × 7 × 7", "3 has no partner, so divide by 3: [2352|3] = 784", "The square root of 784 is 2 × 2 × 7 = 28", "Check: 28^{2} = 784"], "Divide by 3; the square root is 28"),
+      exm(51, "Find the smallest number by which 3087 must be multiplied to get a perfect cube.", ["Idea: a perfect cube has all prime factors in triplets", "3087 = 3 × 3 × 7 × 7 × 7", "7 forms a triplet, but 3 appears twice", "Multiply by 3: 3087 × 3 = 9261 = 21^{3}"], "Multiply by 3"),
+      exm(52, "Find 75^{2}, 85^{2} and 995^{2} mentally.", ["Idea: for (10a + 5)^{2}, write a(a + 1) and put 25 after it", "75^{2}: 7 × 8 = 56, then 25 gives 5625", "85^{2}: 8 × 9 = 72, then 25 gives 7225", "995^{2}: 99 × 100 = 9900, then 25 gives 990025", "Check: 75 × 75 = 5625"], "5625, 7225 and 990025"),
+      exm(53, "Find √0.0196 and the square root of [49|256].", ["Idea: the square root of [a|b] is [√a|√b]", "0.0196 = [196|10000], and √196 = 14, √10000 = 100", "√0.0196 = 0.14", "The square root of [49|256] = [7|16]", "Check: 0.14 × 0.14 = 0.0196"], "0.14 and [7|16]"),
+      exm(54, "Write a Pythagorean triplet whose smallest member is 12.", ["Idea: for m > 1, the triplet is 2m, m^{2} − 1, m^{2} + 1", "Take 2m = 12, so m = 6", "m^{2} − 1 = 35 and m^{2} + 1 = 37", "Check: 144 + 1225 = 1369 = 37^{2}"], "Triplet: 12, 35, 37"),
+      exm(55, "Find the least and the greatest 4-digit perfect squares.", ["Idea: find the first and last squares in the range 1000 to 9999", "31^{2} = 961 (3 digits) and 32^{2} = 1024", "99^{2} = 9801 and 100^{2} = 10000 (5 digits)"], "Least = 1024, greatest = 9801"),
+      exm(56, "Find the number of factors of 3600. Is 3600 a perfect square?", ["Idea: only squares have an odd number of factors", "3600 = 2^{4} × 3^{2} × 5^{2}", "Number of factors = (4 + 1)(2 + 1)(2 + 1) = 45", "45 is odd"], "45 factors, so 3600 is a perfect square (60^{2})"),
+      exm(57, "Find the smallest perfect square divisible by each of 6, 8 and 15.", ["Idea: take the LCM, then complete the prime pairs", "LCM of 6, 8, 15 = 120 = 2 × 2 × 2 × 3 × 5", "Unpaired primes: 2, 3, 5", "120 × 2 × 3 × 5 = 3600", "Check: 3600 is divisible by 6, 8 and 15"], "Smallest square = 3600 = 60^{2}"),
+    ],
+  },
+  {
+    id: "sq21", category: "Competition Corner", title: "Worked Examples: Set 2", heading: "Fields, Cubes, Soldiers and Odd Sums",
+    sub: "Examples 58 to 65; each with its idea and a check.",
+    blocks: [
+      exm(58, "A square field has area 1764 m^{2}. Find the cost of fencing it at ₹15 per metre.", ["Idea: side = √area; the fence is the perimeter", "1764 = 2^{2} × 3^{2} × 7^{2}, so side = 2 × 3 × 7 = 42 m", "Perimeter = 4 × 42 = 168 m", "Cost = 168 × 15", "Check: 42 × 42 = 1764"], "Cost = ₹2520"),
+      exm(59, "A cube has volume 2197 cm^{3}. Find its edge and total surface area.", ["Idea: edge = cube root of the volume; surface area = 6 × edge^{2}", "2197 = 13 × 13 × 13, so edge = 13 cm", "Surface area = 6 × 13^{2} = 1014 cm^{2}", "Check: 13^{3} = 2197"], "Edge = 13 cm, surface area = 1014 cm^{2}"),
+      exm(60, "1000 soldiers are to stand in a square formation. How many are left out of the largest square, and how many more are needed for the next square?", ["Idea: find the squares just below and just above 1000", "31^{2} = 961 and 32^{2} = 1024", "Left out = 1000 − 961 = 39", "More needed = 1024 − 1000 = 24", "Check: 961 + 39 = 1000"], "39 are left out; 24 more are needed"),
+      exm(61, "Find the cube root of −512 and of 0.027, and (1.2)^{3}.", ["Idea: the cube root of a negative number is negative", "(−8)^{3} = −512, so the cube root of −512 is −8", "0.3^{3} = 0.027, so the cube root of 0.027 is 0.3", "1.2 × 1.2 × 1.2 = 1.728", "Check: (−8) × (−8) × (−8) = −512"], "−8, 0.3 and 1.728"),
+      exm(62, "Find the cube roots of 5832 and 91125 by prime factorisation.", ["Idea: group prime factors in triplets", "5832 = 2^{3} × 3^{6} = 2^{3} × (3^{2})^{3}, so the cube root is 2 × 9 = 18", "91125 = 3^{6} × 5^{3} = (3^{2})^{3} × 5^{3}, so the cube root is 9 × 5 = 45", "Check: 18^{3} = 5832"], "18 and 45"),
+      exm(63, "Find the sum of the first 20 odd numbers, and the sum 21 + 23 + 25 + ... + 39.", ["Idea: sum of first n odd numbers = n^{2}", "1 + 3 + ... + 39 (20 odd numbers) = 20^{2} = 400", "1 + 3 + ... + 19 (10 odd numbers) = 10^{2} = 100", "21 + 23 + ... + 39 = 400 − 100 = 300", "Check: 21 + 39 = 60, and 10 pairs × 30 = 300"], "400, and 300"),
+      exm(64, "How many 4-digit numbers are perfect cubes?", ["Idea: find the first and last cubes from 1000 to 9999", "10^{3} = 1000 is the smallest 4-digit cube", "21^{3} = 9261 and 22^{3} = 10648 (5 digits)", "Cubes of 10 to 21", "Check: 21 − 10 + 1 = 12"], "12 four-digit cubes"),
+      exm(65, "Without calculating, find how many digits the square root of 1048576 has, given it is a perfect square.", ["Idea: an n-digit square (n odd) has [n + 1|2] digits in its root", "1048576 has 7 digits (odd)", "Digits in the root = [7 + 1|2] = 4", "Check: 1024^{2} = 1048576"], "4 digits (the root is 1024)"),
+    ],
+  },
+  {
+    id: "sq22", category: "Mind map", title: "Mind Map", heading: "The Whole Chapter",
+    sub: "One picture to revise from.",
+    blocks: [{ t: "mindmap" }],
+  },
+];

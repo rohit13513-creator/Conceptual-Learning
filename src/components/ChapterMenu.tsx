@@ -87,7 +87,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
         { grade: '8th', ...branch('c8', 'Class 8', [
           branch('c8>maths', 'Maths', [
             leaf('q', 'Quadrilaterals', m8('quadrilaterals')),
-            leaf('sc', 'Squares & Cubes', m8('square-and-cube')),
+            leaf('sc', 'A Square and a Cube', m8('square-and-cube')),
             leaf('fr', 'Fractions in Disguise', m8('fractions')),
             leaf('bp', 'Baudhāyana-Pythagoras Theorem', m8('baudhayana')),
             leaf('ar', 'Area', m8('area')),

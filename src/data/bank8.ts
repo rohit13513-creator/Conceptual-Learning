@@ -2,10 +2,9 @@
 // Loaded only when a student opens the question bank, solved questions or self assessment for this class,
 // so these question banks are no longer part of the download everyone waits for at log-in.
 import type { Bank, BankParams } from './bankTypes';
-import { MATHS8SC_ASSERTION_REASON, SCIENCE8IW_ASSERTION_REASON, SCIENCE8IV_ASSERTION_REASON, SCIENCE8H_ASSERTION_REASON, SCIENCE8M_ASSERTION_REASON, SCIENCE8EC_ASSERTION_REASON } from './ar8';
+import { SCIENCE8IW_ASSERTION_REASON, SCIENCE8IV_ASSERTION_REASON, SCIENCE8H_ASSERTION_REASON, SCIENCE8M_ASSERTION_REASON, SCIENCE8EC_ASSERTION_REASON } from './ar8';
 import { CLASS8_NCERT_SOLVED as CLASSVIII_NCERT_SOLVED, CLASS8_MCQS as CLASSVIII_MCQS, CLASS8_ASSERTIONS as CLASSVIII_ASSERTION_REASON, CLASS8_VERY_SHORT as CLASSVIII_VERY_SHORT, CLASS8_SHORT as CLASSVIII_SHORT, CLASS8_LONG as CLASSVIII_LONG, CLASS8_COMPETENCY as CLASSVIII_CASE_COMPETENCY, CLASS8_SELF_ASSESSMENT as CLASSVIII_SELF_ASSESSMENT } from './class8';
 import { MATHS8_SOLVED_QUESTIONS, MATHS8_MCQS, MATHS8_ASSERTION_REASON, MATHS8_VERY_SHORT, MATHS8_SHORT, MATHS8_LONG, MATHS8_COMPETENCY, MATHS8_SELF_ASSESSMENT } from './maths8';
-import { MATHS8SC_SOLVED_QUESTIONS, MATHS8SC_MCQS, MATHS8SC_VERY_SHORT, MATHS8SC_SHORT, MATHS8SC_LONG, MATHS8SC_COMPETENCY, MATHS8SC_SELF_ASSESSMENT } from './maths8SquareCube';
 import { SCIENCE8_SOLVED_QUESTIONS, SCIENCE8_MCQS, SCIENCE8_VERY_SHORT, SCIENCE8_SHORT, SCIENCE8_LONG, SCIENCE8_COMPETENCY, SCIENCE8_SELF_ASSESSMENT } from './science8';
 import { SCIENCE8IW_SOLVED_QUESTIONS, SCIENCE8IW_MCQS, SCIENCE8IW_VERY_SHORT, SCIENCE8IW_SHORT, SCIENCE8IW_LONG, SCIENCE8IW_COMPETENCY, SCIENCE8IW_SELF_ASSESSMENT } from './science8InvisibleWorld';
 import { SCIENCE8H_SOLVED_QUESTIONS, SCIENCE8H_MCQS, SCIENCE8H_VERY_SHORT, SCIENCE8H_SHORT, SCIENCE8H_LONG, SCIENCE8H_COMPETENCY, SCIENCE8H_SELF_ASSESSMENT } from './science8Health';
@@ -66,6 +65,13 @@ import { AP8_LONG } from './ap8_long';
 import { AP8_COMPETENCY } from './ap8_case';
 import { AP8_NCERT_SOLVED } from './ap8_ncert';
 import { AP8_SELF_ASSESSMENT } from './ap8_self';
+import { SQ8_MCQS } from './sq8_mcq';
+import { SQ8_ASSERTIONS } from './sq8_ar';
+import { SQ8_VERY_SHORT, SQ8_SHORT } from './sq8_short';
+import { SQ8_LONG } from './sq8_long';
+import { SQ8_COMPETENCY } from './sq8_case';
+import { SQ8_NCERT_SOLVED } from './sq8_ncert';
+import { SQ8_SELF_ASSESSMENT } from './sq8_self';
 import { PA8_MCQS } from './pa8_mcq';
 import { PA8_ASSERTIONS } from './pa8_ar';
 import { PA8_VERY_SHORT, PA8_SHORT } from './pa8_short';
@@ -265,13 +271,13 @@ export function getBank(p: BankParams): Bank {
     };
   } else if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'square-and-cube') {
     return {
-          ncert: MATHS8SC_SOLVED_QUESTIONS,
-          mcqs: MATHS8SC_MCQS,
-          veryshort: MATHS8SC_VERY_SHORT,
-          short: MATHS8SC_SHORT,
-          long: MATHS8SC_LONG,
-          assertion: MATHS8SC_ASSERTION_REASON,
-          competency: MATHS8SC_COMPETENCY,
+          ncert: SQ8_NCERT_SOLVED,
+          mcqs: SQ8_MCQS,
+          veryshort: SQ8_VERY_SHORT,
+          short: SQ8_SHORT,
+          long: SQ8_LONG,
+          assertion: SQ8_ASSERTIONS,
+          competency: SQ8_COMPETENCY,
     };
   } else if (preparingFor === '8th' && qbSubject === 'maths') {
     return {
@@ -430,7 +436,7 @@ export function getSelf(p: BankParams): any[] {
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'area') return AREA8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'baudhayana') return BP8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'fractions') return FD8_SELF_ASSESSMENT;
-  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'square-and-cube') return MATHS8SC_SELF_ASSESSMENT;
+  if (preparingFor === '8th' && qbSubject === 'maths' && mathsChapter8 === 'square-and-cube') return SQ8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'maths') return MATHS8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'our-home') return EH8_SELF_ASSESSMENT;
   if (preparingFor === '8th' && qbSubject === 'science' && scienceChapter8 === 'keeping-time') return KT8_SELF_ASSESSMENT;

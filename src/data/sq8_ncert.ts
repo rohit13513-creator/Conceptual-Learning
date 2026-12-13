@@ -1,0 +1,97 @@
+import type { NCERTSolvedQuestion } from "../types-custom";
+import { sq, cu, root, croot, pfs, mulBy } from "./sq8Util";
+
+// Solved textbook questions: Class VIII Maths (Ganita Prakash, Part I), Chapter 1 "A Square and a Cube". The questions inside the text
+// (page by page) and the "Figure it Out" sets, in the order of the book.
+
+let n = 0;
+const Q = (questionNumber: string, question: string, given: Record<string, string>, formulaUsed: string, derivationSteps: string[], finalAnswer: string, conceptualTip?: string, diagram?: string): NCERTSolvedQuestion => ({
+  id: ++n, questionNumber, question, given, formulaUsed, derivationSteps, finalAnswer, conceptualTip, diagram, grade: "8th",
+});
+
+export const SQ8_NCERT_SOLVED: NCERTSolvedQuestion[] = [
+  // ───────── the locker puzzle ─────────
+  Q("Page 2: Think 1", "Does every number have an even number of factors?", { "Example": "6 has 1, 2, 3, 6; 9 has 1, 3, 9" }, "Factors usually come in partner pairs.",
+    ["The factors of 6 are 1, 2, 3, 6: four factors, in pairs 1 × 6 and 2 × 3.", "The factors of 9 are 1, 3, 9: three factors, because 3 × 3 pairs a factor with itself.", "So a number has an odd number of factors when one pair has two equal partners."], "No, not every number has an even number of factors.", "Look for a factor that multiplies by itself to give the number.", "sq_pairs36"),
+  Q("Page 2: Think 2", "Can you use this insight to find more numbers with an odd number of factors?", { "Idea": "A pair of equal partners is counted once" }, "A number n × n has the factor n only once.",
+    ["If a number is n × n, its factor n has itself as partner, so n is counted once.", "All other factors still come in pairs.", "So the number of factors is odd. The numbers 1, 4, 9, 16, 25, ... are the squares."], "Yes, all square numbers have an odd number of factors.", "Odd number of factors is the mark of a square number.", "sq_pairs36"),
+  Q("Page 3", "Write the locker numbers that remain open.", { "Lockers": "1 to 100" }, "Open locker = odd number of toggles = odd number of factors = square.",
+    ["A locker stays open only when its number has an odd number of factors.", "Only squares have an odd number of factors.", "The squares up to 100 are 1^{2}, 2^{2}, ..., 10^{2}."], "1, 4, 9, 16, 25, 36, 49, 64, 81, 100", "Lockers numbered by the squares remain open.", "sq_locker"),
+  Q("Page 3: Passcode", "The passcode is the first five locker numbers touched exactly twice. Find them.", { "Condition": "Exactly 2 toggles" }, "Exactly two factors means a prime.",
+    ["A locker is touched once for each factor of its number.", "Exactly two factors, 1 and the number itself, means a prime number.", "The first five primes are 2, 3, 5, 7, 11."], "2-3-5-7-11", "Remember that 1 has only one factor, so it is not toggled twice."),
+  // ───────── square numbers ─────────
+  Q("Page 4", "Can we have a square of side √5 or 2.5 units? Find the area.", { "Sides": "√5 and 2.5 units" }, "Area = side × side",
+    ["For side √5, the area is √5 × √5 = 5 square units.", "For side 2.5, the area is 2.5 × 2.5 = 6.25 square units."], "Yes. The areas are 5 and 6.25 square units.", "A side need not be a whole number, but a perfect square needs a natural-number side."),
+  Q("Page 4", "Find the squares of the first 30 natural numbers.", { "Range": "1 to 30" }, "n^{2} = n × n",
+    ["1, 4, 9, 16, 25, 36, 49, 64, 81, 100.", "121, 144, 169, 196, 225, 256, 289, 324, 361, 400.", "441, 484, 529, 576, 625, 676, 729, 784, 841, 900."], "The squares are listed above.", "Learn the squares up to 30; they save time in every question of this chapter.", "sq_squares"),
+  Q("Page 4: Think", "What patterns do you notice in the units digits of the squares?", { "Squares": "1 to 30" }, "Units digit of n^{2} depends on the units digit of n",
+    ["All the squares end with 0, 1, 4, 5, 6 or 9.", "None ends with 2, 3, 7 or 8.", "The units digit of the number fixes the units digit of its square."], "A square ends in 0, 1, 4, 5, 6 or 9, never in 2, 3, 7 or 8.", "Use this to rule out numbers quickly.", "sq_units"),
+  Q("Page 5: Think", "Is a number always a square if it ends in 0, 1, 4, 5, 6 or 9?", { "Example": "16, 36, 26" }, "The units digit can only rule a number out.",
+    ["16 and 36 are squares and end in 6.", "26 ends in 6 but is not a square.", "So the units digit can tell when a number is not a square, but not when it is."], "No. For example 26 ends in 6 but is not a square.", "Always confirm with prime factors."),
+  Q("Page 5: Think", "Write 5 numbers whose units digit shows that they are not squares.", { "Rule": "Ending in 2, 3, 7 or 8" }, "Squares never end in 2, 3, 7 or 8.",
+    ["Choose numbers ending in 2, 3, 7 or 8.", "For example 12, 23, 37, 48, 2007."], "12, 23, 37, 48, 2007 (any five ending in 2, 3, 7 or 8).", "The reverse is not true: ending in 6 does not prove a square."),
+  Q("Page 5", "Which of the following have the digit 6 in the units place? (i) 38^{2} (ii) 34^{2} (iii) 46^{2} (iv) 56^{2} (v) 74^{2} (vi) 82^{2}", { "Numbers": "38, 34, 46, 56, 74, 82" }, "A square ends in 6 when the number ends in 4 or 6.",
+    ["34, 46, 56, 74 end in 4 or 6.", "38 and 82 end in 8 and 2, so their squares end in 4.", `Check: 34^{2} = ${sq(34)} and 74^{2} = ${sq(74)}.`], "(ii) 34^{2}, (iii) 46^{2}, (iv) 56^{2}, (v) 74^{2}", "Units digit 4 or 6 gives a square ending in 6.", "sq_units"),
+  Q("Page 5", "If a number contains 3 zeros at the end, how many zeros will its square have?", { "Zeros": "3" }, "Zeros double in the square.",
+    ["Take 2000. 2000^{2} = 4000000.", "The square has 6 zeros, twice 3."], "Six zeros.", "A square has an even number of zeros at the end."),
+  Q("Page 5", "What do you notice about the zeros at the end of a number and of its square? Can squares have an odd number of zeros?", { "Idea": "k zeros give 2k zeros" }, "Zeros in the square = 2 × zeros in the number",
+    ["A number with k zeros at the end has a square with 2k zeros.", "For example 40^{2} = 1600 and 700^{2} = 490000.", "So the number of zeros at the end of a square is always even."], "The zeros are doubled; yes, squares can only have an even number of zeros at the end.", "100 has two zeros and is a square; 10 has one zero and is not."),
+  Q("Page 5", "What can you say about the parity of a number and its square?", { "Examples": "6^{2} = 36, 7^{2} = 49" }, "Even × even is even; odd × odd is odd.",
+    ["6 is even and 36 is even.", "7 is odd and 49 is odd."], "The square of an even number is even, and the square of an odd number is odd.", "Parity is kept in squares and cubes."),
+  Q("Page 6", "Find the sum 1 + 3 + 5 + 7 + 9 + 11 + 13 without adding.", { "Numbers": "The first 7 odd numbers" }, "1 + 3 + ... + (2n − 1) = n^{2}",
+    ["Count the odd numbers: 1, 3, 5, 7, 9, 11, 13 are 7 numbers.", `The sum is 7^{2} = ${sq(7)}.`], `${sq(7)}`, "Count how many terms there are first; that count is n.", "sq_lshape"),
+  Q("Page 6", "Show that 25 is a perfect square by subtracting odd numbers one after another.", { "Number": "25" }, "Subtract 1, 3, 5, 7, ... until 0.",
+    ["25 − 1 = 24, 24 − 3 = 21, 21 − 5 = 16, 16 − 7 = 9, 9 − 9 = 0.", "0 is reached after 5 steps."], "25 = 5^{2}.", "If 0 is skipped, the number is not a perfect square."),
+  Q("Page 7", "Find how many numbers lie between two consecutive perfect squares. Do you notice a pattern?", { "Example": "4^{2} = 16 and 5^{2} = 25" }, "(n + 1)^{2} − n^{2} − 1 = 2n",
+    ["For consecutive squares p and q, there are q − p − 1 numbers between them.", "Between 16 and 25 there are 25 − 16 − 1 = 8 numbers, which is 2 × 4.", "In general there are 2n numbers between n^{2} and (n + 1)^{2}."], "There are 2n numbers between n^{2} and (n + 1)^{2}.", "The gap grows as n grows, so squares thin out.", "sq_between"),
+  // ───────── Figure it Out (squares) ─────────
+  Q("Figure it Out 1", "Which of the following numbers are not perfect squares? (i) 2032 (ii) 2048 (iii) 1027 (iv) 1089", { "Numbers": "2032, 2048, 1027, 1089" }, "Units digit test, then prime factors",
+    ["2032 ends in 2, 2048 ends in 8, 1027 ends in 7: none is a square.", "1089 = 3^{2} × 11^{2} = 33^{2}, so it is a square."], "(i) 2032, (ii) 2048 and (iii) 1027", "The units digit rules out three at once."),
+  Q("Figure it Out 2", "Which one among 64^{2}, 108^{2}, 292^{2}, 36^{2} has last digit 4?", { "Numbers": "64, 108, 292, 36" }, "A square ends in 4 when the number ends in 2 or 8.",
+    ["108 ends in 8 and 292 ends in 2, so their squares end in 4.", "64 and 36 end in 4 and 6, so their squares end in 6."], "108^{2} and 292^{2}", "Squares ending in 4 come from numbers ending in 2 or 8."),
+  Q("Figure it Out 3", "Given 125^{2} = 15625, what is the value of 126^{2}? (i) 15625 + 126 (ii) 15625 + 26^{2} (iii) 15625 + 253 (iv) 15625 + 251 (v) 15625 + 51^{2}", { "Given": "125^{2} = 15625" }, "(n + 1)^{2} = n^{2} + (2n + 1)",
+    ["126^{2} = 125^{2} + the 126th odd number.", "The 126th odd number is 2 × 126 − 1 = 251.", "126^{2} = 15625 + 251 = 15876."], "(iv) 15625 + 251", "The next square adds the next odd number."),
+  Q("Figure it Out 4", "Find the length of the side of a square whose area is 441 m^{2}.", { "Area": "441 m^{2}" }, "Side = square root of the area",
+    ["441 = 3 × 3 × 7 × 7.", "The square root is 3 × 7 = 21."], "21 m", "Pair the prime factors and take one from each pair."),
+  Q("Figure it Out 5", "Find the smallest square number that is divisible by each of 4, 9 and 10.", { "Numbers": "4, 9, 10" }, "LCM, then complete the pairs",
+    ["LCM of 4, 9, 10 = 180 = 2 × 2 × 3 × 3 × 5.", "The 5 is alone, so multiply by 5.", "180 × 5 = 900."], "900", "900 = 30^{2}."),
+  Q("Figure it Out 6", "Find the smallest number by which 9408 must be multiplied so that the product is a perfect square. Find the square root of the product.", { "Number": "9408" }, "Unpaired primes decide the multiplier",
+    [`9408 = ${pfs(9408)}.`, "2 and 7 are in pairs, but 3 is alone.", `Multiply by ${mulBy(9408, 2)}: 9408 × 3 = ${9408 * 3}.`, `√${9408 * 3} = ${root(9408 * 3)}.`], `Multiply by ${mulBy(9408, 2)}; the square root is ${root(9408 * 3)}.`, "Check: 168^{2} = 28224."),
+  Q("Figure it Out 7", "How many numbers lie between the squares of (i) 16 and 17 (ii) 99 and 100?", { "Pairs": "16 and 17; 99 and 100" }, "2n numbers between n^{2} and (n + 1)^{2}",
+    ["(i) 2 × 16 = 32.", "(ii) 2 × 99 = 198."], "(i) 32 (ii) 198", "The first lies between 256 and 289, the second between 9801 and 10000."),
+  Q("Figure it Out 8", "Fill in the missing numbers: 1^{2} + 2^{2} + 2^{2} = 3^{2}; 2^{2} + 3^{2} + 6^{2} = 7^{2}; 3^{2} + 4^{2} + 12^{2} = 13^{2}; 4^{2} + 5^{2} + 20^{2} = (__)^{2}; 9^{2} + 10^{2} + (__)^{2} = (__)^{2}", { "Rule": "n^{2} + (n + 1)^{2} + [n(n + 1)]^{2} = [n(n + 1) + 1]^{2}" }, "The third number is n(n + 1); the answer is one more",
+    ["For n = 4: 4 × 5 = 20, so the answer is 21 (16 + 25 + 400 = 441).", "For n = 9: 9 × 10 = 90, so the answer is 91 (81 + 100 + 8100 = 8281)."], "21; 90 and 91", "Spot the rule from the first lines."),
+  Q("Figure it Out 9", "How many tiny squares are there in the picture (9 rows and 9 columns of blocks, each block has 5 × 5 tiny squares)? Write the prime factorisation of the number.", { "Blocks": "9 × 9 = 81", "Each block": "5 × 5 = 25" }, "Total = blocks × tiny squares in a block",
+    ["81 × 25 = 2025.", "2025 = 3 × 3 × 3 × 3 × 5 × 5."], "2025 tiny squares; 2025 = 3^{4} × 5^{2}", "2025 = 45^{2}, a perfect square."),
+  // ───────── cubes ─────────
+  Q("Page 11", "How many cubes of side 1 cm make a cube of side 2 cm? Of side 3 cm?", { "Sides": "2 cm and 3 cm" }, "Number of unit cubes = n × n × n",
+    ["Side 2: 2 × 2 × 2 = 8 unit cubes.", "Side 3: 3 × 3 × 3 = 27 unit cubes."], "8 and 27", "Each layer is a square, and there are n layers.", "sq_cubes"),
+  Q("Page 12", "Is 9 a cube? Is any number from 10 to 26 a cube?", { "Cubes": "2^{3} = 8, 3^{3} = 27" }, "Cubes of consecutive numbers",
+    ["2 × 2 × 2 = 8 and 3 × 3 × 3 = 27.", "9 lies between 8 and 27, as does every number from 10 to 26."], "No, none of them is a perfect cube.", "Cubes are spread far apart."),
+  Q("Page 12", "How many unit cubes are in a cube with an edge length of 4 units?", { "Edge": "4 units" }, "n × n × n",
+    ["Each layer has 4 × 4 = 16 unit cubes.", "There are 4 layers, so 16 × 4 = 64."], "64 unit cubes", "4 × 4 × 4 = 64.", "sq_cubes"),
+  Q("Page 12", "Complete the table of the cubes of 1 to 20.", { "Range": "1 to 20" }, "n^{3} = n × n × n",
+    ["1, 8, 27, 64, 125, 216, 343, 512, 729, 1000.", `1331, 1728, 2197, 2744, 3375, 4096, 4913, 5832, 6859, 8000.`], "The cubes are listed above.", "Learn the cubes up to 10 or 15.", "sq_cdigits"),
+  Q("Page 13", "Can a cube end with exactly two zeros (00)? Explain.", { "Idea": "k zeros give 3k zeros" }, "Zeros of the cube = 3 × zeros of the number",
+    ["A number with k zeros at the end has a cube with 3k zeros at the end.", "So a cube has 0, 3, 6, ... zeros."], "No, a cube cannot end with exactly two zeros.", "Compare the squares, whose zeros are even."),
+  Q("Page 14", "Can you tell what the sum 91 + 93 + 95 + 97 + 99 + 101 + 103 + 105 + 107 + 109 is, without doing the calculation?", { "Numbers": "10 consecutive odd numbers from 91" }, "n^{3} is the sum of n consecutive odd numbers",
+    ["There are 10 numbers.", "For n = 10, the first odd number is 10^{2} − 10 + 1 = 91, which matches.", "So the sum is 10^{3}."], "10^{3} = 1000", "Check the first number with n^{2} − n + 1.", "sq_cubeodd"),
+  Q("Page 15", "Find the cube roots of (i) 64 (ii) 512 (iii) 729.", { "Numbers": "64, 512, 729" }, "Prime factors in triplets",
+    ["64 = 2^{6} = (2^{2})^{3}, so the cube root is 4.", "512 = 2^{9} = (2^{3})^{3}, so the cube root is 8.", "729 = 3^{6} = (3^{2})^{3}, so the cube root is 9."], "(i) 4 (ii) 8 (iii) 9", "Divide each exponent by 3."),
+  // ───────── Figure it Out (cubes) ─────────
+  Q("Figure it Out 1 (cubes)", "Find the cube roots of 27000 and 10648.", { "Numbers": "27000, 10648" }, "Prime factors in triplets",
+    ["27000 = 2^{3} × 3^{3} × 5^{3}, so the cube root is 2 × 3 × 5 = 30.", "10648 = 2^{3} × 11^{3}, so the cube root is 2 × 11 = 22."], "30 and 22", "Check: 30^{3} = 27000."),
+  Q("Figure it Out 2 (cubes)", "What number will you multiply by 1323 to make it a cube number?", { "Number": "1323" }, "Make each prime appear in triplets",
+    [`1323 = ${pfs(1323)}.`, "3 forms a triplet, but 7 appears only twice.", `Multiply by ${mulBy(1323, 3)}: ${1323 * 7} = ${croot(1323 * 7)}^{3}.`], `${mulBy(1323, 3)}`, "Check: 9261 = 21^{3}."),
+  Q("Figure it Out 3 (cubes)", "State true or false. Explain: (i) The cube of any odd number is even. (ii) There is no perfect cube that ends with 8. (iii) The cube of a 2-digit number may be a 3-digit number. (iv) The cube of a 2-digit number may have seven or more digits. (v) Cube numbers have an odd number of factors.", { "Statements": "(i) to (v)" }, "Use the patterns of cubes",
+    ["(i) False: odd × odd × odd is odd, e.g. 3^{3} = 27.", "(ii) False: 2^{3} = 8 and 12^{3} = 1728 end in 8.", "(iii) False: 10^{3} = 1000 already has 4 digits.", "(iv) False: 99^{3} = 970299 has only 6 digits.", "(v) False: 8 has 4 factors; only cubes that are also squares, like 64, have an odd number."], "All five statements are false.", "Give an example for every False."),
+  Q("Figure it Out 4 (cubes)", "You are told that 1331 is a perfect cube. Can you guess its cube root without factorisation? Guess the cube roots of 4913, 12167 and 32768.", { "Numbers": "1331, 4913, 12167, 32768" }, "Units digit and leading digits",
+    ["1331 ends in 1, so the root ends in 1; the left part 1 gives 11.", "4913 ends in 3, so the root ends in 7; the left part 4 gives tens digit 1: 17.", "12167 ends in 7, so the root ends in 3; the left part 12 is between 2^{3} and 3^{3}: 23.", "32768 ends in 8, so the root ends in 2; the left part 32 is between 3^{3} and 4^{3}: 32."], "11, 17, 23 and 32", "Check by cubing the guess."),
+  Q("Figure it Out 5 (cubes)", "Which is the greatest? (i) 67^{3} − 66^{3} (ii) 43^{3} − 42^{3} (iii) 67^{2} − 66^{2} (iv) 43^{2} − 42^{2}", { "Differences": "Consecutive cubes and squares" }, "(n + 1)^{3} − n^{3} = 3n^{2} + 3n + 1; (n + 1)^{2} − n^{2} = 2n + 1",
+    ["(iii) 67^{2} − 66^{2} = 133 and (iv) 43^{2} − 42^{2} = 85.", "(i) 67^{3} − 66^{3} = 3 × 66^{2} + 3 × 66 + 1 = 13267 and (ii) 43^{3} − 42^{3} = 5419."], "(i) 67^{3} − 66^{3} is the greatest.", "The difference of cubes is much larger and grows with n."),
+  Q("Taxicab", "Write 4104 and 13832 as sums of two cubes in two ways.", { "Numbers": "4104, 13832" }, "Taxicab numbers",
+    ["4104 = 2^{3} + 16^{3} = 8 + 4096 and 4104 = 9^{3} + 15^{3} = 729 + 3375.", "13832 = 2^{3} + 24^{3} = 8 + 13824 and 13832 = 18^{3} + 20^{3} = 5832 + 8000."], "Both are sums of two cubes in two ways.", "1729 is the smallest such number."),
+  Q("Square Pairs", "Arrange the numbers 1 to 17 in a row so that every two neighbours add up to a square.", { "Numbers": "1 to 17" }, "Possible sums are 4, 9, 16, 25",
+    ["16 can pair only with 9, and 17 only with 8, so they stand at the two ends.", "Each next number is forced: 16, 9, 7, 2, 14, 11, 5, 4, 12, 13, 3, 6, 10, 15, 1, 8, 17."], "16, 9, 7, 2, 14, 11, 5, 4, 12, 13, 3, 6, 10, 15, 1, 8, 17", "The answer is unique apart from writing it backwards."),
+];
+void [cu];
