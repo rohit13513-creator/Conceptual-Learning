@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
+import type { M9NewKey } from '../data/m9Chapters';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 
 // The top menus Notes, NCERT Solved, Question Bank and Self assessment all share this tree:
@@ -7,7 +8,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 // chapter's notes screen (mode 'notes') or the solved / question bank / self assessment screen (mode 'practice').
 type M8 = 'quadrilaterals' | 'square-and-cube' | 'fractions' | 'baudhayana' | 'area' | 'themes' | 'tales' | 'powerplay' | 'story' | 'numberplay' | 'distribute' | 'propa' | 'propb' | 'algplay';
 type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces' | 'pressure' | 'keeping-time' | 'our-home' | 'light';
-type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine';
+type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine' | M9NewKey;
 type P9 = 'motion' | 'forces' | 'energy' | 'sound';
 type C9 = 'atom' | 'bond';
 type B9 = 'cell' | 'tissues' | 'diversity' | 'reproduction';
@@ -129,6 +130,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
         ]) },
         { grade: '9th', ...branch('c9', 'Class 9', [
           branch('c9>maths', 'Maths', [
+            leaf('wn', 'The World of Numbers', m9('numbers')),
             leaf('ci', 'Circles', m9('circles')),
             leaf('pr', 'Propositions & Converses', m9('propositions')),
             leaf('li', 'Two Variables, One Line', m9('linear')),
