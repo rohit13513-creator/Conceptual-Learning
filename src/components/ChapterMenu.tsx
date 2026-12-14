@@ -133,6 +133,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             leaf('wn', 'The World of Numbers', m9('numbers')),
             leaf('ai', 'Exploring Algebraic Identities', m9('algebra')),
             leaf('lp', 'Introduction to Linear Polynomials', m9('linpoly')),
+            leaf('ms', 'Measuring Space: Perimeter and Area', m9('measure')),
             leaf('ci', 'Circles', m9('circles')),
             leaf('pr', 'Propositions & Converses', m9('propositions')),
             leaf('li', 'Two Variables, One Line', m9('linear')),
