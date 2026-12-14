@@ -87,6 +87,18 @@ export const MOCK_TESTS: MockTest[] = [
     keyFile: "mock-x-maths-2-key.pdf",
     solutionsFile: "mock-x-maths-2-solutions.pdf",
   },
+  {
+    id: "x-physics-1",
+    classLabel: "X",
+    number: 5,
+    title: "Physics Mock Test",
+    subject: "Physics: complete syllabus",
+    date: "2026-12-13",
+    durationMinutes: 60,
+    maxMarks: 40,
+    paperFile: "mock-x-physics-1-paper.pdf",
+    solutionsFile: "mock-x-physics-1-solutions.pdf",
+  },
 ];
 
 export const findMockTest = (id: string): MockTest | undefined => MOCK_TESTS.find((t) => t.id === id);
