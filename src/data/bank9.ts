@@ -114,6 +114,13 @@ import { SV9_LONG } from './sv9_long';
 import { SV9_COMPETENCY } from './sv9_case';
 import { SV9_NCERT_SOLVED } from './sv9_ncert';
 import { SV9_SELF_ASSESSMENT } from './sv9_self';
+import { PM9_MCQS } from './pm9_mcq';
+import { PM9_ASSERTIONS } from './pm9_ar';
+import { PM9_VERY_SHORT, PM9_SHORT } from './pm9_short';
+import { PM9_LONG } from './pm9_long';
+import { PM9_COMPETENCY } from './pm9_case';
+import { PM9_NCERT_SOLVED } from './pm9_ncert';
+import { PM9_SELF_ASSESSMENT } from './pm9_self';
 import { ATOM9_MCQS } from './atom9_mcq';
 import { ATOM9_ASSERTIONS } from './atom9_ar';
 import { ATOM9_VERY_SHORT, ATOM9_SHORT } from './atom9_short';
@@ -159,6 +166,17 @@ export function getBank(p: BankParams): Bank {
           long: ATOM9_LONG,
           assertion: ATOM9_ASSERTIONS,
           competency: ATOM9_COMPETENCY,
+    };
+  }
+  if (preparingFor === '9th' && qbSubject === 'maths' && mathsChapter9 === 'probability') {
+    return {
+          ncert: PM9_NCERT_SOLVED,
+          mcqs: PM9_MCQS,
+          veryshort: PM9_VERY_SHORT,
+          short: PM9_SHORT,
+          long: PM9_LONG,
+          assertion: PM9_ASSERTIONS,
+          competency: PM9_COMPETENCY,
     };
   }
   if (preparingFor === '9th' && qbSubject === 'maths' && mathsChapter9 === 'surfaces') {
@@ -396,6 +414,6 @@ export function getSelf(p: BankParams): any[] {
   const { qbSubject, physicsChapter9, bioChapter9, mathsChapter9 } = p;
   if (qbSubject === 'chemistry') return p.chemChapter9 === 'bond' ? BOND9_SELF_ASSESSMENT : ATOM9_SELF_ASSESSMENT;
   // Class IX Maths: both chapters have a self assessment (Circles: 100 questions, Propositions and Converses: 50).
-  if (qbSubject === 'maths') return mathsChapter9 === 'surfaces' ? SV9_SELF_ASSESSMENT : mathsChapter9 === 'sequences' ? SG9_SELF_ASSESSMENT : mathsChapter9 === 'orient' ? OR9_SELF_ASSESSMENT : mathsChapter9 === 'measure' ? MS9_SELF_ASSESSMENT : mathsChapter9 === 'linpoly' ? LP9_SELF_ASSESSMENT : mathsChapter9 === 'algebra' ? AI9_SELF_ASSESSMENT : mathsChapter9 === 'numbers' ? WN9_SELF_ASSESSMENT : mathsChapter9 === 'combine' ? QC9_SELF_ASSESSMENT : mathsChapter9 === 'quadrilaterals' ? QUAD9_SELF_ASSESSMENT : mathsChapter9 === 'algorithms' ? AL9_SELF_ASSESSMENT : mathsChapter9 === 'linear' ? LIN9_SELF_ASSESSMENT : mathsChapter9 === 'propositions' ? PROPS9_SELF_ASSESSMENT : CIRCLES9_SELF_ASSESSMENT;
+  if (qbSubject === 'maths') return mathsChapter9 === 'probability' ? PM9_SELF_ASSESSMENT : mathsChapter9 === 'surfaces' ? SV9_SELF_ASSESSMENT : mathsChapter9 === 'sequences' ? SG9_SELF_ASSESSMENT : mathsChapter9 === 'orient' ? OR9_SELF_ASSESSMENT : mathsChapter9 === 'measure' ? MS9_SELF_ASSESSMENT : mathsChapter9 === 'linpoly' ? LP9_SELF_ASSESSMENT : mathsChapter9 === 'algebra' ? AI9_SELF_ASSESSMENT : mathsChapter9 === 'numbers' ? WN9_SELF_ASSESSMENT : mathsChapter9 === 'combine' ? QC9_SELF_ASSESSMENT : mathsChapter9 === 'quadrilaterals' ? QUAD9_SELF_ASSESSMENT : mathsChapter9 === 'algorithms' ? AL9_SELF_ASSESSMENT : mathsChapter9 === 'linear' ? LIN9_SELF_ASSESSMENT : mathsChapter9 === 'propositions' ? PROPS9_SELF_ASSESSMENT : CIRCLES9_SELF_ASSESSMENT;
   return (qbSubject === 'physics' ? (physicsChapter9 === 'sound' ? [...SOUND9_SELF_ASSESSMENT, ...SOUND9_SELF_MORE] : physicsChapter9 === 'energy' ? ENERGY9_SELF_ASSESSMENT : physicsChapter9 === 'forces' ? FORCES9_SELF_ASSESSMENT : PHYSICS9_SELF_ASSESSMENT) : qbSubject === 'foundations' ? FOUNDATIONS9_SELF_ASSESSMENT : bioChapter9 === 'reproduction' ? REPRO9_SELF_ASSESSMENT : bioChapter9 === 'diversity' ? DIVERSITY9_SELF_ASSESSMENT : bioChapter9 === 'tissues' ? TISSUES9_SELF_ASSESSMENT : BIOLOGY9_SELF_ASSESSMENT);
 }

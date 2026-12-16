@@ -137,6 +137,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             leaf('oy', 'Orienting Yourself: The Use of Coordinates', m9('orient')),
             leaf('sg', 'Predicting What Comes Next: Sequences and Progressions', m9('sequences')),
             leaf('sv', 'Math of Space: Surface Area and Volume', m9('surfaces')),
+            leaf('pm', 'The Mathematics of Maybe: Introduction to Probability', m9('probability')),
             leaf('ci', 'Circles', m9('circles')),
             leaf('pr', 'Propositions & Converses', m9('propositions')),
             leaf('li', 'Two Variables, One Line', m9('linear')),
