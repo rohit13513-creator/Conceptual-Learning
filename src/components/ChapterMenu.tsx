@@ -135,6 +135,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             leaf('lp', 'Introduction to Linear Polynomials', m9('linpoly')),
             leaf('ms', 'Measuring Space: Perimeter and Area', m9('measure')),
             leaf('oy', 'Orienting Yourself: The Use of Coordinates', m9('orient')),
+            leaf('sg', 'Predicting What Comes Next: Sequences and Progressions', m9('sequences')),
             leaf('ci', 'Circles', m9('circles')),
             leaf('pr', 'Propositions & Converses', m9('propositions')),
             leaf('li', 'Two Variables, One Line', m9('linear')),
