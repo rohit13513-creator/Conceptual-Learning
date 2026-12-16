@@ -119,6 +119,7 @@ import { LP_TOPICS } from "../data/lpNotesAll";
 import { MS_TOPICS } from "../data/msNotesAll";
 import { OR_TOPICS } from "../data/orNotesAll";
 import { SG_TOPICS } from "../data/sgNotesAll";
+import { SV_TOPICS } from "../data/svNotesAll";
 import { SQ_TOPICS } from "../data/sqNotesAll";
 import { QD_TOPICS } from "../data/qdNotesAll";
 import { PA_TOPICS } from "../data/paNotesAll";
@@ -153,6 +154,7 @@ const CHAPTERS = {
   measure9: { topics: MS_TOPICS, title: "Measuring Space: Perimeter and Area", mapId: "ms_mindmap", pdfUrl: "/download/downloads/Class-9-Maths-Measuring-Space-Notes.pdf" as string | undefined, pdfName: "Class-9-Maths-Measuring-Space-Notes.pdf" },
   orient9: { topics: OR_TOPICS, title: "Orienting Yourself: The Use of Coordinates", mapId: "or_mindmap", pdfUrl: "/download/downloads/Class-9-Maths-Coordinates-Notes.pdf" as string | undefined, pdfName: "Class-9-Maths-Coordinates-Notes.pdf" },
   seq9: { topics: SG_TOPICS, title: "Predicting What Comes Next: Sequences and Progressions", mapId: "sg_mindmap", pdfUrl: "/download/downloads/Class-9-Maths-Sequences-Notes.pdf" as string | undefined, pdfName: "Class-9-Maths-Sequences-Notes.pdf" },
+  sv9: { topics: SV_TOPICS, title: "Math of Space: Surface Area and Volume", mapId: "sv_mindmap", pdfUrl: "/download/downloads/Class-9-Maths-Surface-Area-Volume-Notes.pdf" as string | undefined, pdfName: "Class-9-Maths-Surface-Area-Volume-Notes.pdf" },
   combine9: { topics: [...QC_A, ...QC_B, ...QC_C, ...QC_D], title: "How Quantities Combine: Understanding Data", mapId: "qc_mindmap", pdfUrl: "/download/downloads/Class-9-Maths-How-Quantities-Combine-Notes.pdf" as string | undefined, pdfName: "Class-9-Maths-How-Quantities-Combine-Notes.pdf" },
   atom9: { topics: [...ATOM_A, ...ATOM_B, ...ATOM_C, ...ATOM_D], title: "Journey Inside the Atom", mapId: "at_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Journey-Inside-the-Atom-Notes.pdf" },
   bond9: { topics: [...BOND_A, ...BOND_B, ...BOND_C, ...BOND_D], title: "Atomic Foundations of Matter", mapId: "mf_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Atomic-Foundations-of-Matter-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Atomic-Foundations-of-Matter-Notes.pdf" },
@@ -313,7 +315,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" | "sv9" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
@@ -336,7 +338,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
 
       <aside className={`hidden md:flex md:w-80 shrink-0 flex-col overflow-y-auto select-none ${isLightMode ? "bg-white border-r border-slate-200" : "bg-[#0d1424] border-r border-[#1e293b]"}`}>
         <div className={`p-4 border-b ${isLightMode ? "border-slate-200" : "border-slate-800"}`}>
-          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
+          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "sv9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
           {CH.pdfUrl && <DownloadNotesLink href={CH.pdfUrl} fileName={CH.pdfName} isLightMode={isLightMode} />}
         </div>
         <nav className="flex-1 p-2 space-y-1">
