@@ -5,7 +5,7 @@ import { box, INK, GREY, GREEN, LGREEN, BLUE, LBLUE, ORANGE, LORANGE, RED, LRED,
 
 interface Axes { X: (t: number) => number; Y: (v: number) => number }
 /** axes with ticks and names; the names sit outside the plotting area */
-function axes(sb: SceneBuilder, ox: number, oy: number, w: number, h: number, tMax: number, vMax: number, tStep: number, vStep: number, tName: string, vName: string): Axes {
+export function axes(sb: SceneBuilder, ox: number, oy: number, w: number, h: number, tMax: number, vMax: number, tStep: number, vStep: number, tName: string, vName: string): Axes {
   const X = (t: number) => ox + (t / tMax) * w, Y = (v: number) => oy - (v / vMax) * h;
   sb.line(ox, oy, ox + w + 8, oy); sb.line(ox, oy, ox, oy - h - 8);
   for (let t = 0; t <= tMax + 1e-9; t += tStep) { sb.line(X(t), oy, X(t), oy + 4); sb.text(X(t), oy + 18, String(t), { size: 11 }); }
@@ -14,7 +14,7 @@ function axes(sb: SceneBuilder, ox: number, oy: number, w: number, h: number, tM
   sb.text(ox - 40, oy - h - 20, vName, { size: 12, anchor: "start" });
   return { X, Y };
 }
-function path(sb: SceneBuilder, A: Axes, pts: [number, number][], col: string, dots = true) {
+export function path(sb: SceneBuilder, A: Axes, pts: [number, number][], col: string, dots = true) {
   const p: Pt[] = pts.map(([t, v]) => [A.X(t), A.Y(v)]);
   for (let i = 0; i + 1 < p.length; i++) sb.line(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], { stroke: col, sw: 2.4, decor: true });
   if (dots) p.forEach((q) => sb.circle(q[0], q[1], 3.4, { fill: col }));

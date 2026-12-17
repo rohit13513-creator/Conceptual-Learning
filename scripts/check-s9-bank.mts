@@ -35,7 +35,7 @@ const sum = (schemes: string[]) => schemes.reduce((a, s) => a + parseFloat((s.ma
 LONG.forEach((q) => { const tot = sum(q.markingScheme); if (Math.abs(tot - 5) > 1e-9) bad.push('long ' + q.id + ' marks add to ' + tot); });
 SH.forEach((q) => { const tot = sum(q.keyPoints); if (Math.abs(tot - 3) > 1e-9) bad.push('3-mark ' + q.id + ' marks add to ' + tot); });
 VS.forEach((q) => { if (q.keyPoints.length !== 2) bad.push('2-mark ' + q.id + ' has ' + q.keyPoints.length + ' key points'); });
-CASE.forEach((c) => { const m = c.subQuestions.map((x) => x.marks).join(''); if (m !== '112') bad.push('competency ' + c.id + ' marks ' + m); });
+CASE.forEach((c) => { const m = c.subQuestions.map((x) => x.marks).join(''); if (m !== '112' && m !== '1111') bad.push('competency ' + c.id + ' marks ' + m); });
 
 
 // every string, with a label

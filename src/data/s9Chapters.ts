@@ -9,6 +9,7 @@ export const S9: Record<string, S9Info | undefined> = {
   'chemistry:mixtures': { name: 'Exploring Mixtures and their Separation', topic: 'mixtures and separation', notesKey: 'mix9', self: 100, minutes: 60 },
   'foundations:earth': { name: 'Earth as a System: Energy, Matter and Life', topic: 'Earth system', notesKey: 'earth9', self: 100, minutes: 60 },
   'physics:motion': { name: 'Describing Motion Around Us', topic: 'motion', notesKey: 'motion9', self: 100, minutes: 60 },
+  'physics:forces': { name: 'How Forces Affect Motion', topic: 'forces', notesKey: 'forces9', self: 100, minutes: 60 },
 };
 
 export type S9Picks = Record<S9Subject, string>;

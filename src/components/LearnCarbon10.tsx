@@ -102,6 +102,8 @@ import { MIX_A } from "../data/mixNotesA";
 import { MIX_B } from "../data/mixNotesB";
 import { EARTH_A } from "../data/earthNotesA";
 import { EARTH_B } from "../data/earthNotesB";
+import { FORCES_A } from "../data/forcesNotesA";
+import { FORCES_B } from "../data/forcesNotesB";
 import { MOTION_A } from "../data/motionNotesA";
 import { MOTION_B } from "../data/motionNotesB";
 import { QC_A } from "../data/qcNotesA";
@@ -137,6 +139,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  forces9: { topics: [...FORCES_A, ...FORCES_B], title: "How Forces Affect Motion", mapId: "forces_mindmap", pdfUrl: "/download/downloads/Class-9-Physics-How-Forces-Affect-Motion-Notes.pdf" as string | undefined, pdfName: "Class-9-Physics-How-Forces-Affect-Motion-Notes.pdf" },
   motion9: { topics: [...MOTION_A, ...MOTION_B], title: "Describing Motion Around Us", mapId: "motion_mindmap", pdfUrl: "/download/downloads/Class-9-Physics-Describing-Motion-Notes.pdf" as string | undefined, pdfName: "Class-9-Physics-Describing-Motion-Notes.pdf" },
   earth9: { topics: [...EARTH_A, ...EARTH_B], title: "Earth as a System: Energy, Matter and Life", mapId: "earth_mindmap", pdfUrl: "/download/downloads/Class-9-Science-Earth-as-a-System-Notes.pdf" as string | undefined, pdfName: "Class-9-Science-Earth-as-a-System-Notes.pdf" },
   mix9: { topics: [...MIX_A, ...MIX_B], title: "Exploring Mixtures and their Separation", mapId: "mx_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Exploring-Mixtures-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Exploring-Mixtures-Notes.pdf" },
@@ -189,6 +192,7 @@ const CHAPTERS = {
 };
 
 const ICONS: Record<string, React.ElementType> = {
+  "Balanced forces": ListChecks, Friction: Network, "First law": ShieldCheck, "Second law": Sigma, "Third law": Recycle, Systems: Network,
   "Distance and speed": ListChecks, Acceleration: Zap, Graphs: Network, Equations: Sigma, "Circular motion": Recycle, "Motion": Zap,
   Spheres: Network, "Solar energy": Sun, Atmosphere: Atom, Winds: Network, "Ocean currents": Droplets, Cycles: Recycle, "Human impact": Leaf,
   Solutions: Beaker, Homogeneous: FlaskConical, Heterogeneous: Beaker, Colloids: Droplets, "Choosing a method": ListChecks, Numericals: Sigma, Differences: ListChecks, "Important facts": ShieldCheck,
