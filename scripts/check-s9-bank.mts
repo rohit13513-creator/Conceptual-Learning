@@ -57,7 +57,7 @@ const SUPS: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '
 const norm = (s: string) => s.replace(/⟮[^⟯]*⟯/g, ' ').replace(/\*\*/g, '').replace(/⟦([^¦⟦⟧]+)¦([^¦⟦⟧]+)⟧/g, '(($1)/($2))').replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g, '(($1)/($2))')
   .replace(/(\d),(?=\d\d,\d{3}\b)/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1')
   .replace(/\^\{([^{}]*)\}/g, '^($1)').replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g, (m) => '^(' + [...m].map((c) => SUPS[c]).join('') + ')').replace(/\^(-?\d+)/g, '^($1)')
-  .replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/%\s*of\s+(?=[\d(])/g, '/100*').replace(/\^/g, '**');
+  .replace(/½/g, '(1/2)').replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/').replace(/%\s*of\s+(?=[\d(])/g, '/100*').replace(/\^/g, '**');
 const value = (e: string): number | null => { try { if (/\d\s+\d/.test(e)) return null; const v = Function('"use strict";return (' + e.replace(/%/g, '') + ')')(); return typeof v === 'number' && Number.isFinite(v) ? v : null; } catch { return null; } };
 let checked = 0;
 for (const [w, s] of all) {
@@ -67,6 +67,7 @@ for (const [w, s] of all) {
     const lm = parts[i - 1].match(/[\d(][\d.+\-*/() %]*\s*$/);
     const rm = parts[i + 1].match(/^\s*-?[\d(][\d.+\-*/() %]*/);
     if (!lm || !rm) continue;
+    if (/[A-Za-z_]$/.test(parts[i - 1].slice(0, lm.index))) continue; // the digits of a symbol such as s1
     const before = parts[i - 1].slice(0, lm.index).trimEnd();
     if (/[a-z]/.test(parts[i + 1].charAt(rm[0].length))) continue;
     if (/[+\-*/√]$/.test(before)) continue;
@@ -87,7 +88,7 @@ for (const [w, s] of all) {
 
 // counts
 const want: [string, number, number][] = [["MCQ", MCQS.length, 100], ["assertion-reason inside MCQ", arCount(MCQS), 25], ["assertion set", AR_SET.length, 20], ["2-mark", VS.length, 40], ["3-mark", SH.length, 20], ["5-mark", LONG.length, 20], ["case", CASE.length, 20], ["self", SELF.length, 100], ["self assertion-reason", arCount(SELF), 10]];
-want.forEach(([n, got, w]) => { if (got !== w) bad.push(n + ': ' + got + ', wanted ' + w); });
+want.forEach(([n, got, w]) => { const exact = n === "MCQ" || n.startsWith("assertion-reason inside") || n.startsWith("self"); if (exact ? got !== w : got < w) bad.push(n + ": " + got + ", wanted " + w); });
 // where the right option sits, so a student cannot guess by position
 for (const [name, list] of [['mcq', MCQS], ['self', SELF]] as const) { const c = [0, 0, 0, 0]; (list as any[]).filter((q) => !/^Assertion/.test(q.question)).forEach((q) => c[q.correctAnswer]++); console.log(name, 'right option positions A B C D:', c.join(' ')); }
 

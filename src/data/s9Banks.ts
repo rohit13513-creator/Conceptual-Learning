@@ -16,8 +16,17 @@ import { EARTH9_COMPETENCY } from './earth9_case';
 import { EARTH9_NCERT_SOLVED } from './earth9_ncert';
 import { EARTH9_SELF_ASSESSMENT } from './earth9_self';
 
+import { MOTION9_MCQS } from './motion9_mcq';
+import { MOTION9_ASSERTIONS } from './motion9_ar';
+import { MOTION9_VERY_SHORT, MOTION9_SHORT } from './motion9_short';
+import { MOTION9_LONG } from './motion9_long';
+import { MOTION9_COMPETENCY } from './motion9_case';
+import { MOTION9_NCERT_SOLVED } from './motion9_ncert';
+import { MOTION9_SELF_ASSESSMENT } from './motion9_self';
+
 /** keyed "subject:chapter" */
 export const S9_BANKS: Record<string, (Bank & { self: any[] }) | undefined> = {
   'chemistry:mixtures': { ncert: MIX9_NCERT_SOLVED, mcqs: MIX9_MCQS, veryshort: MIX9_VERY_SHORT, short: MIX9_SHORT, long: MIX9_LONG, assertion: MIX9_ASSERTIONS, competency: MIX9_COMPETENCY, self: MIX9_SELF_ASSESSMENT },
   'foundations:earth': { ncert: EARTH9_NCERT_SOLVED, mcqs: EARTH9_MCQS, veryshort: EARTH9_VERY_SHORT, short: EARTH9_SHORT, long: EARTH9_LONG, assertion: EARTH9_ASSERTIONS, competency: EARTH9_COMPETENCY, self: EARTH9_SELF_ASSESSMENT },
+  'physics:motion': { ncert: MOTION9_NCERT_SOLVED, mcqs: MOTION9_MCQS, veryshort: MOTION9_VERY_SHORT, short: MOTION9_SHORT, long: MOTION9_LONG, assertion: MOTION9_ASSERTIONS, competency: MOTION9_COMPETENCY, self: MOTION9_SELF_ASSESSMENT },
 };
