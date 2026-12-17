@@ -13,7 +13,10 @@ export const MS_A: CTopic[] = [
     id: "ms1", category: "Perimeter", title: "Perimeter of a Shape", heading: "The Distance Once Round the Border",
     sub: "Perimeter of a square, an equilateral triangle and a rectangle; the stagger on a race track.",
     blocks: [
-      { t: "ul", items: ["**Perimeter:** the total length around the border of a shape, as walked once round by a tiny insect that never turns back.", "**Stagger:** the distance between the starting points of adjacent lanes on a race track. Runners in the outer lanes start ahead because their bends are longer."] },
+      { t: "p", s: "**Perimeter:** the total length around the border of a shape." },
+      { t: "p", s: "**For example:** picture a tiny insect walking once round the edge of a shape, without turning back, till it reaches the point where it started. The distance it has walked is the perimeter." },
+      { t: "p", s: "**Stagger:** the distance between the starting points of adjacent lanes on a race track." },
+      { t: "p", s: "**For example:** in a race, the runners in the outer lanes start ahead because their bends are longer." },
       { t: "table", head: ["Shape", "Perimeter", "Note"], rows: [["Square of side a", "4a", "ratio of perimeter to side is always 4 : 1"], ["Equilateral triangle of side a", "3a", "ratio is always 3 : 1"], ["Rectangle of sides a and b", "2(a + b)", "the square is the case a = b"]] },
       { t: "dia", id: "ms_perim" },
       { t: "key", title: "Remember", s: "Only the outer border is counted. Dotted lines inside a figure are not part of its perimeter." },

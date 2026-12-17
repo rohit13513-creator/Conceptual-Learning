@@ -12,7 +12,8 @@ export const PM_A: CTopic[] = [
     id: "pm1", category: "Probability", title: "What is Probability?", heading: "Chance, Randomness and the Probability Scale",
     sub: "Random events, subjective judgement, experiments, the scale from 0 to 1 and Exercise Set 7.1.",
     blocks: [
-      { t: "p", s: "**Probability:** a measurement of how likely an event is to happen, just as length or area measure physical quantities." },
+      { t: "p", s: "**Probability:** a measurement of how likely an event is to happen." },
+      { t: "p", s: "**For comparison:** just as length and area measure physical quantities, probability measures likelihood." },
       { t: "ul", items: ["**Random event:** its possible outcomes are known, but the actual outcome cannot be told in advance (rain or no rain today; win, draw or lose in a hockey match; a slip picked in a lucky draw).", "**Subjective probability:** a personal judgement of likelihood from how a person reads the evidence, such as 'the sun is shining, so rain is unlikely'.", "**Randomness:** all possible outcomes are known, but the outcome of a single try cannot be predicted.", "**Random experiment (trial):** an action that can be repeated, where each repetition may give a different result, such as tossing a coin or rolling a die."] },
       { t: "key", title: "Q1. Why a coin toss is fair in cricket", s: "Neither captain can predict or control the result, and each team has the same chance, [1|2], of winning the toss." },
       { t: "p", s: "**Why rain is random:** rain depends on temperature, humidity, wind and pressure and is very sensitive to them. It cannot be predicted with certainty, but its probability can be estimated from data and patterns." },

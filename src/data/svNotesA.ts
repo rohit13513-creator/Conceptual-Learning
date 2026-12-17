@@ -37,7 +37,8 @@ export const SV_A: CTopic[] = [
     sub: "Right and oblique cylinders, cross-sections, the curved surface as a rectangle.",
     blocks: [
       { t: "p", s: "**Right circular cylinder:** a cylinder with circular cross-sections whose axis is perpendicular to its circular base; when the axis is slanted it is an **oblique cylinder**." },
-      { t: "p", s: "**Cross-section:** the shape got by taking an extremely thin slice of a solid. A cylinder cut parallel to its base gives a circle; cut parallel to its axis it gives a rectangle, like an MRI scan." },
+      { t: "p", s: "**Cross-section:** the shape got by taking an extremely thin slice of a solid. A cylinder cut parallel to its base gives a circle; cut parallel to its axis it gives a rectangle." },
+      { t: "p", s: "**For example:** an MRI scan shows thin slices of the body, so each picture is a cross-section." },
       { t: "dia", id: "sv_cylinder" },
       { t: "eq", lines: ["CSA = 2πrh", "TSA (closed at both ends) = 2πrh + 2πr^{2} = 2πr(h + r)", "Open at one end (tumbler) = 2πrh + πr^{2} = πr(2h + r)", "Volume = πr^{2}h"] },
       { t: "key", title: "Picture it", s: "A cylinder is like a stack of thin circular khakhras: volume = cross-sectional area × height." },
