@@ -70,6 +70,7 @@ for (const [w, s] of all) {
     if (/[A-Za-z_]$/.test(parts[i - 1].slice(0, lm.index))) continue; // the digits of a symbol such as s1
     const before = parts[i - 1].slice(0, lm.index).trimEnd();
     if (/[a-z]/.test(parts[i + 1].charAt(rm[0].length))) continue;
+    if (/[+\-*/]\s*$/.test(rm[0]) && /[A-Z]/.test(parts[i + 1].charAt(rm[0].length))) continue; // "= 30 × L" has an unknown in it
     if (/[+\-*/√]$/.test(before)) continue;
     let L = lm[0].trim(), R = rm[0].trim().replace(/[+\-*/(. ]+$/, '');
     if (!/[\d)%]\s*(\*\*|[+\-*/])\s*[\d(]/.test(L) && !/[\d)%]\s*(\*\*|[+\-*/])\s*[\d(]/.test(R)) continue;
