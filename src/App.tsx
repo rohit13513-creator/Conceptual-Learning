@@ -3155,7 +3155,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   const [chemChapter10, setChemChapter10] = useState<'reactions' | 'carbon' | 'acids' | 'metals'>('reactions');
   // Class X Physics has two chapters (Light, Electricity) -- tracked whenever preparingFor === '10th' && qbSubject === 'physics'.
   const [physicsChapter10, setPhysicsChapter10] = useState<'light' | 'electricity' | 'magnetic'>('light');
-  const [bioChapter9, setBioChapter9] = useState<'cell' | 'tissues' | 'diversity' | 'reproduction'>('cell');
+  const [bioChapter9, setBioChapter9] = useState<'cell' | 'tissues' | 'diversity' | 'reproduction' | 'food'>('cell');
   // Class IX Chemistry has two chapters (Journey Inside the Atom, Atomic Foundations of Matter).
   const [chemChapter9, setChemChapter9] = useState<'atom' | 'bond' | 'mixtures'>('atom');
   // Class IX General Science: which chapter is open whenever qbSubject === 'foundations'.
@@ -6048,6 +6048,9 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
             {/* Accordion Questions List */}
             <div className="space-y-4">
+              {activeQuestions.ncert.length === 0 && (
+                <p className="text-sm font-semibold text-slate-400">The solved textbook questions for this chapter will be added soon. Please use the other sections for now.</p>
+              )}
               {activeQuestions.ncert.filter(q => {
                 const query = searchQuery.toLowerCase();
                 return (

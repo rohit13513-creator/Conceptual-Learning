@@ -20,7 +20,7 @@ const NAMES: Record<string, Record<string, string>> = {
   '9th physics': { motion: 'Motion', forces: 'Forces', energy: 'Work & Energy', sound: 'Sound' },
   '9th foundations': { foundations: 'Foundations of Science', earth: 'Earth as a System' },
   '9th chemistry': { mixtures: 'Exploring Mixtures and their Separation', atom: 'Journey Inside the Atom', bond: 'Atomic Foundations of Matter' },
-  '9th biology': { cell: 'Cell', tissues: 'Tissues', diversity: 'Diversity', reproduction: 'Reproduction' },
+  '9th biology': { cell: 'Cell', tissues: 'Tissues', diversity: 'Diversity', reproduction: 'Reproduction', food: 'Food Resources' },
   '10th physics': { light: 'Light', electricity: 'Electricity', magnetic: 'Magnetic Effects' },
   '10th chemistry': { reactions: 'Chemical Reactions', acids: 'Acids, Bases & Salts', metals: 'Metals & Non-metals', carbon: 'Carbon & its Compounds' },
   '10th biology': {

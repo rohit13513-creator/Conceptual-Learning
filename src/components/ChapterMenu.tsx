@@ -11,7 +11,7 @@ type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter'
 type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine' | M9NewKey;
 type P9 = 'motion' | 'forces' | 'energy' | 'sound';
 type C9 = 'atom' | 'bond' | 'mixtures';
-type B9 = 'cell' | 'tissues' | 'diversity' | 'reproduction';
+type B9 = 'cell' | 'tissues' | 'diversity' | 'reproduction' | 'food';
 type P10 = 'light' | 'electricity' | 'magnetic';
 type C10 = 'reactions' | 'carbon' | 'acids' | 'metals';
 type B10 = 'life-processes' | 'control-coordination' | 'reproduction' | 'heredity' | 'environment';
@@ -163,6 +163,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
               leaf('ti', 'Tissues', b9('tissues')),
               leaf('di', 'Diversity', b9('diversity')),
               leaf('re', 'Reproduction', b9('reproduction')),
+              leaf('fr', 'Food Resources', b9('food')),
             ]),
             branch('c9>science>general', 'General Science', [
               leaf('fs', 'Foundations of Science', () => { setPreparingFor('9th'); setQbSubject('foundations'); setGenChapter9('foundations'); changeView(dest('foundationsNotes9')); }),
