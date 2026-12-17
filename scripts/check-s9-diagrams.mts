@@ -10,8 +10,7 @@ import { FORCES_DIAGRAMS } from '../src/data/forcesDiagrams.ts';
 import { ENERGY_DIAGRAMS } from '../src/data/energyDiagrams.ts';
 import { SOUND_DIAGRAMS } from '../src/data/soundDiagrams.ts';
 import { FOUNDATIONS_DIAGRAMS } from '../src/data/foundationsDiagrams.ts';
-import { FOOD_DIAGRAMS } from '../src/data/foodDiagrams.ts';
-const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS, ...EARTH_DIAGRAMS, ...MOTION_DIAGRAMS, ...FORCES_DIAGRAMS, ...ENERGY_DIAGRAMS, ...SOUND_DIAGRAMS, ...FOUNDATIONS_DIAGRAMS, ...FOOD_DIAGRAMS };
+const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS, ...EARTH_DIAGRAMS, ...MOTION_DIAGRAMS, ...FORCES_DIAGRAMS, ...ENERGY_DIAGRAMS, ...SOUND_DIAGRAMS, ...FOUNDATIONS_DIAGRAMS };
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function txt(it: any) {
   let shift = 0; let kids = '';

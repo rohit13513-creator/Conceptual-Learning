@@ -13,7 +13,6 @@ export const S9: Record<string, S9Info | undefined> = {
   'physics:energy': { name: 'Work, Energy and Simple Machines', topic: 'work and energy', notesKey: 'energy9', self: 100, minutes: 60 },
   'physics:sound': { name: 'Sound Waves: Characteristics and Applications', topic: 'sound', notesKey: 'sound9', self: 100, minutes: 60 },
   'foundations:foundations': { name: 'Exploration: Entering the World of Secondary Science', topic: 'science', notesKey: 'foundations9', self: 100, minutes: 60 },
-  'biology:food': { name: 'Improvement in Food Resources', topic: 'food resources', notesKey: 'food9', self: 100, minutes: 60 },
 };
 
 export type S9Picks = Record<S9Subject, string>;
