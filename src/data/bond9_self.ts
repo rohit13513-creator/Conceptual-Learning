@@ -1,7 +1,8 @@
 import type { QuizQuestion } from "../types-custom";
 import { mc, ar } from "./atom9Util";
+import { selfTo100 } from "./selfTo100";
 
-// Class IX Chemistry, Atomic Foundations of Matter: self assessment of 80 questions in 50 minutes, 20 of them assertion-reason.
+// Class IX Chemistry, Atomic Foundations of Matter: self assessment of 100 questions in 60 minutes, 10 of them assertion-reason.
 // All are different from the multiple-choice question bank. A diagram is attached only where it does not give the answer away.
 
 const S: QuizQuestion[] = [
@@ -99,4 +100,37 @@ const S: QuizQuestion[] = [
   ar("A compound can be formed only when atoms share electrons.", "Atoms combine to become stable.", 3, "Atoms may also transfer electrons."),
 ];
 
-export const BOND9_SELF_ASSESSMENT: QuizQuestion[] = S.map((q, i) => ({ ...q, id: i + 1 }));
+// thirty more, so that there are 90 multiple-choice and 10 assertion-reason questions
+const MORE: QuizQuestion[] = [
+  mc("Which of these is a compound?", "Ammonia", ["Oxygen","Sulphur","Copper"], "It is made of nitrogen and hydrogen."),
+  mc("The smallest particle of a substance that can exist freely and shows its properties is a", "molecule", ["nucleus","electron","shell"], "Molecules exist on their own."),
+  mc("The law of conservation of mass is linked with", "Lavoisier", ["Bohr","Chadwick","Thomson"], "He weighed substances before and after reactions."),
+  mc("Which scientist stated that a compound always has its elements in a fixed ratio by mass?", "Proust", ["Rutherford","Mendel","Newton"], "A compound always has the same ratio by mass."),
+  mc("The mass of hydrogen in 9 g of water is", "1 g", ["8 g","2 g","9 g"], "Hydrogen to oxygen is 1 to 8 by mass."),
+  mc("The mass of carbon in 44 g of carbon dioxide is", "12 g", ["32 g","22 g","44 g"], "Carbon to oxygen is 12 to 32."),
+  mc("100 g of calcium carbonate gives 56 g of quicklime. The carbon dioxide formed is", "44 g", ["56 g","156 g","100 g"], "Total mass is unchanged: 100 − 56 = 44."),
+  mc("According to Dalton, atoms of different elements", "have different masses and properties", ["are all alike","can be created in reactions","have no mass"], "This is one of his postulates."),
+  mc("Which molecule contains a double bond?", "O2", ["H2","N2","Cl2"], "Two oxygen atoms share two pairs."),
+  mc("Which molecule contains a triple bond?", "N2", ["O2","H2","HCl"], "Two nitrogen atoms share three pairs."),
+  mc("The number of electrons shared in a single covalent bond is", "2", ["1","4","6"], "One pair."),
+  mc("How does a neutral atom become a cation?", "It loses electrons", ["It gains electrons","It gains protons","It shares a pair"], "It is left with a positive charge."),
+  mc("An anion is formed when an atom", "gains electrons", ["loses electrons","loses neutrons","shares a pair"], "It gets a negative charge."),
+  mc("Which of these is a covalent compound?", "CH4", ["NaCl","MgO","CaCl2"], "Carbon shares electrons with hydrogen."),
+  mc("The formula of magnesium chloride is", "MgCl2", ["MgCl","Mg2Cl","MgCl3"], "Magnesium has valency 2 and chlorine 1."),
+  mc("The formula of aluminium oxide is", "Al2O3", ["AlO","Al3O2","AlO3"], "Cross the valencies 3 and 2."),
+  mc("The formula of calcium hydroxide is", "Ca(OH)2", ["CaOH","Ca2OH","CaOH2"], "Two hydroxide ions balance one calcium ion."),
+  mc("The formula of sodium carbonate is", "Na2CO3", ["NaCO3","Na(CO3)2","Na2C"], "Two sodium ions balance one carbonate ion."),
+  mc("The formula of ammonium sulphate is", "(NH4)2SO4", ["NH4SO4","NH4(SO4)2","(NH3)2SO4"], "Two ammonium ions balance one sulphate ion."),
+  mc("The name of Na2O is", "sodium oxide", ["sodium hydroxide","sodium peroxide","disodium hydride"], "Metal name, then oxide."),
+  mc("The name of PCl3 is", "phosphorus trichloride", ["phosphorus chloride","potassium chloride","phosphorus tetrachloride"], "Three chlorine atoms: tri."),
+  mc("The molecular mass of water is", "18 u", ["17 u","16 u","20 u"], "2 × 1 + 16 = 18."),
+  mc("The molecular mass of carbon dioxide is", "44 u", ["28 u","32 u","12 u"], "12 + 2 × 16 = 44."),
+  mc("The molecular mass of ammonia is", "17 u", ["15 u","18 u","14 u"], "14 + 3 × 1 = 17."),
+  mc("The formula unit mass of sodium chloride is", "58.5 u", ["23 u","35.5 u","81.5 u"], "23 + 35.5 = 58.5."),
+  mc("The formula unit mass of calcium carbonate is", "100 u", ["68 u","84 u","116 u"], "40 + 12 + 3 × 16 = 100."),
+  mc("Ionic compounds conduct electricity when they are", "molten or dissolved in water", ["solid and dry","frozen","powdered"], "The ions are then free to move."),
+  mc("Covalent compounds generally have", "low melting and boiling points", ["very high melting points","free ions","metallic shine"], "The forces between molecules are weak."),
+  mc("The valency of the sulphate ion is", "2", ["1","3","4"], "Its charge is 2−."),
+  mc("The valency of the ammonium ion is", "1", ["2","3","4"], "Its charge is 1+."),
+];
+export const BOND9_SELF_ASSESSMENT: QuizQuestion[] = selfTo100(S, MORE);

@@ -1,7 +1,8 @@
 import type { QuizQuestion } from "../types-custom";
 import { mc, ar } from "./atom9Util";
+import { selfTo100 } from "./selfTo100";
 
-// Class IX Chemistry, Journey Inside the Atom: self assessment of 80 questions in 50 minutes, 20 of them assertion-reason.
+// Class IX Chemistry, Journey Inside the Atom: self assessment of 100 questions in 60 minutes, 10 of them assertion-reason.
 // All are different from the multiple-choice question bank. A diagram is attached only where it does not give the answer away.
 
 const S: QuizQuestion[] = [
@@ -108,4 +109,37 @@ const S: QuizQuestion[] = [
 ];
 
 // the helpers number the questions across files, so number this test from 1
-export const ATOM9_SELF_ASSESSMENT: QuizQuestion[] = S.map((q, i) => ({ ...q, id: i + 1 }));
+// thirty more, so that there are 90 multiple-choice and 10 assertion-reason questions
+const MORE: QuizQuestion[] = [
+  mc("Cathode rays travel from the", "cathode to the anode", ["anode to the cathode","nucleus to the shell","anode to the gas outside"], "They start at the negative electrode."),
+  mc("A nucleus with 11 protons has a charge of", "+11", ["−11","+22","0"], "Each proton carries one unit of positive charge."),
+  mc("An alpha particle carries a charge of", "+2", ["−1","+1","0"], "It is a helium nucleus with two protons."),
+  mc("Gold was chosen for Rutherford’s foil because it can be", "beaten into a very thin sheet", ["melted very easily","seen through like glass","made radioactive"], "A very thin foil lets alpha particles pass."),
+  mc("Thomson’s model could not explain", "the results of the gold foil experiment", ["that atoms are neutral","that atoms contain electrons","that atoms have mass"], "Some alpha particles bounced back."),
+  mc("In Bohr’s model, an electron moving in a fixed shell", "does not lose energy", ["falls into the nucleus at once","loses its charge","becomes a proton"], "Each shell has a fixed energy."),
+  mc("The shell called K has n equal to", "1", ["2","3","4"], "K is the first shell."),
+  mc("Electrons in shells farther from the nucleus have", "more energy", ["less energy","no energy","the same energy as inner ones"], "Energy rises with distance from the nucleus."),
+  mc("The largest number of electrons the M shell can hold is", "18", ["8","2","32"], "2n^2 with n = 3 gives 18."),
+  mc("The electronic configuration of sodium (atomic number 11) is", "2, 8, 1", ["2, 9","8, 2, 1","2, 8, 2"], "2 in K, 8 in L and 1 in M."),
+  mc("The electronic configuration of chlorine (atomic number 17) is", "2, 8, 7", ["2, 7, 8","2, 8, 6, 1","8, 8, 1"], "17 = 2 + 8 + 7."),
+  mc("An atom with configuration 2, 8, 5 has how many valence electrons?", "5", ["2","8","15"], "Valence electrons are in the outermost shell."),
+  mc("The valency of magnesium (2, 8, 2) is", "2", ["1","6","8"], "It gives away two electrons."),
+  mc("The valency of oxygen (2, 6) is", "2", ["6","8","1"], "It needs two electrons."),
+  mc("The valency of a noble gas is", "zero", ["one","eight","two"], "Its outer shell is already stable."),
+  mc("An atom has mass number 27 and atomic number 13. Its neutrons number", "14", ["13","27","40"], "27 − 13 = 14."),
+  mc("A particle with 12 protons and 10 electrons is", "Mg^{2+}", ["Mg","Mg^{2-}","Ne"], "Two electrons fewer than protons."),
+  mc("A particle with 17 protons and 18 electrons is", "Cl^{-}", ["Cl^{+}","Cl","Ar"], "One extra electron."),
+  mc("How many neutrons does protium have?", "0", ["1","2","3"], "Protium is ⟮1¦1⟯H."),
+  mc("The number of isotopes of hydrogen met in this chapter is", "three", ["one","two","five"], "Protium, deuterium and tritium."),
+  mc("Which isotope is used to find the age of very old remains?", "carbon-14", ["carbon-12","cobalt-60","uranium-235"], "It decays at a known rate."),
+  mc("Which isotope is used in the treatment of cancer?", "cobalt-60", ["carbon-12","hydrogen-1","oxygen-16"], "Its radiation destroys cancer cells."),
+  mc("Which isotope is used as fuel in a nuclear reactor?", "uranium-235", ["carbon-14","iodine-131","cobalt-60"], "It releases large energy when it splits."),
+  mc("Which isotope helps in the treatment of goitre?", "iodine-131", ["uranium-235","carbon-14","chlorine-35"], "The thyroid gland takes up iodine."),
+  mc("⟮40¦18⟯Ar and ⟮40¦20⟯Ca are", "isobars", ["isotopes","isotones","the same element"], "Same mass number, different atomic numbers."),
+  mc("The average atomic mass of chlorine is", "35.5 u", ["35 u","37 u","36 u"], "Chlorine-35 and chlorine-37 occur about 3 to 1."),
+  mc("An atom is electrically neutral because it has", "equal numbers of protons and electrons", ["no charged particles","only neutrons","equal protons and neutrons"], "The two charges cancel."),
+  mc("Which two particles have nearly the same mass?", "proton and neutron", ["proton and electron","neutron and electron","electron and alpha particle"], "Each is about 1 u."),
+  mc("The particle with the smallest mass among these is the", "electron", ["proton","neutron","alpha particle"], "It is about ⟦1¦2000⟧ of a proton, and so the lightest."),
+  mc("The number of protons in an atom is called its", "atomic number", ["mass number","valency","neutron number"], "It identifies the element."),
+];
+export const ATOM9_SELF_ASSESSMENT: QuizQuestion[] = selfTo100(S, MORE);

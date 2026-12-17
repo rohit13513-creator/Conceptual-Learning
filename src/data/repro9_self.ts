@@ -1,7 +1,8 @@
 import type { QuizQuestion } from "../types-custom";
 import { mc, ar } from "./atom9Util";
+import { selfTo100 } from "./selfTo100";
 
-// Class IX Biology, Reproduction: How Life Continues: self assessment of 80 questions in 50 minutes, 20 of them assertion-reason.
+// Class IX Biology, Reproduction: How Life Continues: self assessment of 100 questions in 60 minutes, 10 of them assertion-reason.
 // All are different from the multiple-choice question bank. A diagram is attached only where it does not give the answer away.
 
 const S: QuizQuestion[] = [
@@ -98,4 +99,37 @@ const R: QuizQuestion[] = [
   ar("Surgical sterilisation is a method of contraception.", "It protects against all sexually transmitted infections.", 2, "It gives no protection against infections."),
 ];
 
-export const REPRO9_SELF_ASSESSMENT: QuizQuestion[] = [...S, ...R].map((x, i) => ({ ...x, id: i + 1 }));
+// thirty more, so that there are 90 multiple-choice and 10 assertion-reason questions
+const MORE: QuizQuestion[] = [
+  mc("Offspring produced by asexual reproduction are usually", "almost identical to the parent", ["very different from the parent","a mix of two parents","of a new species"], "Only one parent passes on its DNA."),
+  mc("Which method of reproduction is usual in Amoeba?", "binary fission", ["budding","spore formation","grafting"], "One cell splits into two."),
+  mc("The malarial parasite can divide into many cells at once by", "multiple fission", ["layering","fragmentation","pollination"], "Many daughter cells form together."),
+  mc("A small outgrowth that grows into a new Hydra is a", "bud", ["spore","seed","zygote"], "This is budding."),
+  mc("Planaria can grow into new worms from cut pieces. This is", "regeneration", ["pollination","metamorphosis","implantation"], "Missing parts grow again."),
+  mc("A thread of Spirogyra breaking into pieces that grow is", "fragmentation", ["budding","multiple fission","grafting"], "Each piece becomes a new thread."),
+  mc("Bread mould spreads mainly by", "spores", ["seeds","buds","runners"], "Spores are tiny and tough."),
+  mc("A potato tuber gives new plants from its", "eyes", ["skin alone","flowers","root hairs"], "The eyes are buds on a stem."),
+  mc("Bryophyllum can produce new plants from buds on its", "leaves", ["petals","seeds","anthers"], "Buds form along the leaf edge."),
+  mc("In grafting, the rooted plant that receives the cutting is the", "stock", ["scion","stigma","zygote"], "The scion is fixed on the stock."),
+  mc("Which part of a flower carries the male gametes?", "stamen", ["pistil","sepal","ovule"], "It has an anther and a filament."),
+  mc("Pollen grains are formed in the", "anther", ["stigma","ovary","style"], "The anther is the top of the stamen."),
+  mc("The transfer of pollen from an anther to a stigma is", "pollination", ["fertilisation","germination","implantation"], "Fertilisation happens later."),
+  mc("The male gamete reaches the ovule through the", "pollen tube", ["filament","sepal","petal"], "The tube grows down the style."),
+  mc("After fertilisation, the ovule becomes the", "seed", ["fruit","flower","stigma"], "The embryo lies inside it."),
+  mc("After fertilisation, the ovary becomes the", "fruit", ["seed","leaf","anther"], "It protects the seeds."),
+  mc("Cells formed by meiosis have", "half the number of chromosomes", ["double the number","the same number","no chromosomes"], "Gametes are formed this way."),
+  mc("A normal human body cell has how many chromosomes?", "46", ["23","44","92"], "They form 23 pairs."),
+  mc("Fertilisation in frogs is usually", "external", ["internal","by budding","by pollination"], "Eggs and sperm meet in water."),
+  mc("The change of a caterpillar into a butterfly is called", "metamorphosis", ["regeneration","ovulation","fragmentation"], "The body form changes greatly."),
+  mc("The testes produce", "sperm and testosterone", ["ova and oestrogen","insulin","only urine"], "They are the male reproductive organs."),
+  mc("An ovum is released from the", "ovary", ["uterus","cervix","vagina"], "This release is ovulation."),
+  mc("In humans, fertilisation usually takes place in the", "fallopian tube", ["uterus","ovary","vagina"], "The sperm meets the ovum there."),
+  mc("The embryo gets implanted in the wall of the", "uterus", ["ovary","fallopian tube","urethra"], "It develops there."),
+  mc("Food and oxygen pass from the mother to the foetus through the", "placenta", ["cervix","ovary","sperm duct"], "The umbilical cord joins it to the foetus."),
+  mc("A menstrual cycle usually lasts about", "28 days", ["7 days","90 days","280 days"], "It varies from person to person."),
+  mc("The sex of a child is decided by", "the sex chromosome carried by the sperm", ["the food of the mother","the sex chromosome of the ovum","the age of the parents"], "The sperm carries X or Y."),
+  mc("Which method also protects against sexually transmitted infections?", "condom", ["oral pill","copper T","surgery"], "It is a barrier."),
+  mc("Plants are bred by crossing in order to", "combine useful characters", ["stop all seeds","remove all variation","make flowers colourless"], "Good traits of two plants are joined."),
+  mc("Variation in offspring is helpful because it", "helps some of them survive a change", ["makes all of them alike","stops reproduction","removes all genes"], "Different individuals cope differently."),
+];
+export const REPRO9_SELF_ASSESSMENT: QuizQuestion[] = selfTo100([...S, ...R], MORE);
