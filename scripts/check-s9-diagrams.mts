@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import sharp from 'sharp';
 import { checkScene, parseMarkup } from '../src/components/sceneKit.ts';
 import { MIX_DIAGRAMS } from '../src/data/mixDiagrams.ts';
-const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS };
+import { EARTH_DIAGRAMS } from '../src/data/earthDiagrams.ts';
+const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS, ...EARTH_DIAGRAMS };
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function txt(it: any) {
   let shift = 0; let kids = '';

@@ -18,7 +18,7 @@ const NAMES: Record<string, Record<string, string>> = {
     quadrilaterals: 'Quadrilaterals', combine: 'How Quantities Combine', numbers: 'The World of Numbers', algebra: 'Exploring Algebraic Identities', linpoly: 'Introduction to Linear Polynomials', measure: 'Measuring Space: Perimeter and Area', orient: 'Orienting Yourself: The Use of Coordinates', sequences: 'Predicting What Comes Next: Sequences and Progressions', surfaces: 'Math of Space: Surface Area and Volume', probability: 'The Mathematics of Maybe: Introduction to Probability',
   },
   '9th physics': { motion: 'Motion', forces: 'Forces', energy: 'Work & Energy', sound: 'Sound' },
-  '9th foundations': { foundations: 'Foundations of Science' },
+  '9th foundations': { foundations: 'Foundations of Science', earth: 'Earth as a System' },
   '9th chemistry': { mixtures: 'Exploring Mixtures and their Separation', atom: 'Journey Inside the Atom', bond: 'Atomic Foundations of Matter' },
   '9th biology': { cell: 'Cell', tissues: 'Tissues', diversity: 'Diversity', reproduction: 'Reproduction' },
   '10th physics': { light: 'Light', electricity: 'Electricity', magnetic: 'Magnetic Effects' },

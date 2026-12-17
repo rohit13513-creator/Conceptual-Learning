@@ -7,6 +7,7 @@ export interface S9Info { name: string; topic: string; notesKey: string; self: n
 /** keyed "subject:chapter", the chapter being the value App.tsx holds for that subject */
 export const S9: Record<string, S9Info | undefined> = {
   'chemistry:mixtures': { name: 'Exploring Mixtures and their Separation', topic: 'mixtures and separation', notesKey: 'mix9', self: 100, minutes: 60 },
+  'foundations:earth': { name: 'Earth as a System: Energy, Matter and Life', topic: 'Earth system', notesKey: 'earth9', self: 100, minutes: 60 },
 };
 
 export type S9Picks = Record<S9Subject, string>;

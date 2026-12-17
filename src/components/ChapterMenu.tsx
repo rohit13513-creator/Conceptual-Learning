@@ -166,6 +166,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             ]),
             branch('c9>science>general', 'General Science', [
               leaf('fs', 'Foundations of Science', () => { setPreparingFor('9th'); setQbSubject('foundations'); setGenChapter9('foundations'); changeView(dest('foundationsNotes9')); }),
+              leaf('es', 'Earth as a System', () => { setPreparingFor('9th'); setQbSubject('foundations'); setGenChapter9('earth'); changeView(dest('foundationsNotes9')); }),
             ]),
           ]),
         ]) },

@@ -8,7 +8,16 @@ import { MIX9_COMPETENCY } from './mix9_case';
 import { MIX9_NCERT_SOLVED } from './mix9_ncert';
 import { MIX9_SELF_ASSESSMENT } from './mix9_self';
 
+import { EARTH9_MCQS } from './earth9_mcq';
+import { EARTH9_ASSERTIONS } from './earth9_ar';
+import { EARTH9_VERY_SHORT, EARTH9_SHORT } from './earth9_short';
+import { EARTH9_LONG } from './earth9_long';
+import { EARTH9_COMPETENCY } from './earth9_case';
+import { EARTH9_NCERT_SOLVED } from './earth9_ncert';
+import { EARTH9_SELF_ASSESSMENT } from './earth9_self';
+
 /** keyed "subject:chapter" */
 export const S9_BANKS: Record<string, (Bank & { self: any[] }) | undefined> = {
   'chemistry:mixtures': { ncert: MIX9_NCERT_SOLVED, mcqs: MIX9_MCQS, veryshort: MIX9_VERY_SHORT, short: MIX9_SHORT, long: MIX9_LONG, assertion: MIX9_ASSERTIONS, competency: MIX9_COMPETENCY, self: MIX9_SELF_ASSESSMENT },
+  'foundations:earth': { ncert: EARTH9_NCERT_SOLVED, mcqs: EARTH9_MCQS, veryshort: EARTH9_VERY_SHORT, short: EARTH9_SHORT, long: EARTH9_LONG, assertion: EARTH9_ASSERTIONS, competency: EARTH9_COMPETENCY, self: EARTH9_SELF_ASSESSMENT },
 };
