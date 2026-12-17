@@ -98,6 +98,8 @@ import { REPRO_A } from "../data/reproNotesA";
 import { REPRO_B } from "../data/reproNotesB";
 import { REPRO_C } from "../data/reproNotesC";
 import { REPRO_D } from "../data/reproNotesD";
+import { MIX_A } from "../data/mixNotesA";
+import { MIX_B } from "../data/mixNotesB";
 import { QC_A } from "../data/qcNotesA";
 import { QC_B } from "../data/qcNotesB";
 import { QC_C } from "../data/qcNotesC";
@@ -131,6 +133,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  mix9: { topics: [...MIX_A, ...MIX_B], title: "Exploring Mixtures and their Separation", mapId: "mx_mindmap", pdfUrl: "/download/downloads/Class-9-Chemistry-Exploring-Mixtures-Notes.pdf" as string | undefined, pdfName: "Class-9-Chemistry-Exploring-Mixtures-Notes.pdf" },
   earth8: { topics: [...EH_A, ...EH_B, ...EH_C], title: "Our Home: Earth, a Unique Life Sustaining Planet", mapId: "eh_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Our-Home-Earth-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Our-Home-Earth-Notes.pdf" },
   keeptime8: { topics: [...KT_A, ...KT_B, ...KT_C], title: "Keeping Time with the Skies", mapId: "kt_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Keeping-Time-with-the-Skies-Notes.pdf" },
   iv8: { topics: [...IV_A, ...IV_B], title: "The Invisible Living World: Beyond Our Naked Eye", mapId: "iv_mindmap", pdfUrl: "/download/downloads/Class-8-Science-Invisible-Living-World-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-Invisible-Living-World-Notes.pdf" },
@@ -180,6 +183,7 @@ const CHAPTERS = {
 };
 
 const ICONS: Record<string, React.ElementType> = {
+  Solutions: Beaker, Homogeneous: FlaskConical, Heterogeneous: Beaker, Colloids: Droplets, "Choosing a method": ListChecks, Numericals: Sigma, Differences: ListChecks, "Important facts": ShieldCheck,
   "Paper folding": ListChecks, "Exponential form": ListChecks, "Laws of exponents": ShieldCheck, "Zero and negative": ListChecks, "Power lines": Network, Combinations: Network, "Powers of 10": ListChecks, "Standard form": ListChecks, Estimation: Brain, Growth: Sprout, "Large numbers": ListChecks, "Number game": Trophy,
   Average: Sigma, "Combining groups": Network, "Weighted mean": ListChecks, "Stacked charts": ListChecks,
   Carbon: Atom, Bonding: Atom, Allotropes: Atom, Hydrocarbons: FlaskConical, "Series and naming": ListChecks, "Classes of compounds": Beaker,

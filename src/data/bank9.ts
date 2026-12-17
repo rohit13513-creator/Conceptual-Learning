@@ -135,6 +135,7 @@ import { BOND9_LONG } from './bond9_long';
 import { BOND9_COMPETENCY } from './bond9_case';
 import { BOND9_NCERT_SOLVED } from './bond9_ncert';
 import { BOND9_SELF_ASSESSMENT } from './bond9_self';
+import { S9_BANKS } from './s9Banks';
 import { REPRO9_MCQS } from './repro9_mcq';
 import { REPRO9_ASSERTIONS } from './repro9_ar';
 import { REPRO9_VERY_SHORT, REPRO9_SHORT } from './repro9_short';
@@ -143,9 +144,15 @@ import { REPRO9_COMPETENCY } from './repro9_case';
 import { REPRO9_NCERT_SOLVED } from './repro9_ncert';
 import { REPRO9_SELF_ASSESSMENT } from './repro9_self';
 
+// which chapter is open in a Class IX Science subject, as "subject:chapter"
+const s9Key = (p: BankParams) => `${p.qbSubject}:${p.qbSubject === 'physics' ? p.physicsChapter9 : p.qbSubject === 'chemistry' ? p.chemChapter9 : p.qbSubject === 'biology' ? p.bioChapter9 : p.genChapter9}`;
+
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, physicsChapter9, bioChapter9, mathsChapter9 } = p;
-  // Class IX Chemistry has one chapter so far: Journey Inside the Atom.
+  // the Class IX Science chapters on the newest pattern
+  const s9 = preparingFor === '9th' ? S9_BANKS[s9Key(p)] : undefined;
+  if (s9) return s9;
+  // the older Class IX Chemistry chapters
   if (preparingFor === '9th' && qbSubject === 'chemistry' && p.chemChapter9 === 'bond') {
     return {
       ncert: BOND9_NCERT_SOLVED,
@@ -412,6 +419,8 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { qbSubject, physicsChapter9, bioChapter9, mathsChapter9 } = p;
+  const s9 = S9_BANKS[s9Key(p)];
+  if (s9) return s9.self;
   if (qbSubject === 'chemistry') return p.chemChapter9 === 'bond' ? BOND9_SELF_ASSESSMENT : ATOM9_SELF_ASSESSMENT;
   // Class IX Maths: both chapters have a self assessment (Circles: 100 questions, Propositions and Converses: 50).
   if (qbSubject === 'maths') return mathsChapter9 === 'probability' ? PM9_SELF_ASSESSMENT : mathsChapter9 === 'surfaces' ? SV9_SELF_ASSESSMENT : mathsChapter9 === 'sequences' ? SG9_SELF_ASSESSMENT : mathsChapter9 === 'orient' ? OR9_SELF_ASSESSMENT : mathsChapter9 === 'measure' ? MS9_SELF_ASSESSMENT : mathsChapter9 === 'linpoly' ? LP9_SELF_ASSESSMENT : mathsChapter9 === 'algebra' ? AI9_SELF_ASSESSMENT : mathsChapter9 === 'numbers' ? WN9_SELF_ASSESSMENT : mathsChapter9 === 'combine' ? QC9_SELF_ASSESSMENT : mathsChapter9 === 'quadrilaterals' ? QUAD9_SELF_ASSESSMENT : mathsChapter9 === 'algorithms' ? AL9_SELF_ASSESSMENT : mathsChapter9 === 'linear' ? LIN9_SELF_ASSESSMENT : mathsChapter9 === 'propositions' ? PROPS9_SELF_ASSESSMENT : CIRCLES9_SELF_ASSESSMENT;

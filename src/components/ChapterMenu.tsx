@@ -10,7 +10,7 @@ type M8 = 'quadrilaterals' | 'square-and-cube' | 'fractions' | 'baudhayana' | 'a
 type S8 = 'investigative-world' | 'invisible-living-world' | 'health' | 'matter' | 'elements-compounds' | 'harmony' | 'solutions' | 'emheat' | 'forces' | 'pressure' | 'keeping-time' | 'our-home' | 'light';
 type M9 = 'circles' | 'propositions' | 'linear' | 'algorithms' | 'quadrilaterals' | 'combine' | M9NewKey;
 type P9 = 'motion' | 'forces' | 'energy' | 'sound';
-type C9 = 'atom' | 'bond';
+type C9 = 'atom' | 'bond' | 'mixtures';
 type B9 = 'cell' | 'tissues' | 'diversity' | 'reproduction';
 type P10 = 'light' | 'electricity' | 'magnetic';
 type C10 = 'reactions' | 'carbon' | 'acids' | 'metals';
@@ -26,6 +26,7 @@ export type NotesMenuActions = {
   setPhysicsChapter9: (v: P9) => void;
   setChemChapter9: (v: C9) => void;
   setBioChapter9: (v: B9) => void;
+  setGenChapter9: (v: 'foundations' | 'earth') => void;
   setPhysicsChapter10: (v: P10) => void;
   setChemChapter10: (v: C10) => void;
   setBioChapter10: (v: B10) => void;
@@ -50,7 +51,7 @@ type Props = {
 };
 
 export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 'ncert', actions, isLightMode, activeView, activeViews, isClassExempt, studentTrack, openMenu, setOpenMenu }: Props) {
-  const { setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 } = actions;
+  const { setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 } = actions;
   // which branch is open (a path such as 'c10>science>physics')
   const [notesPath, setNotesPath] = useState('');
   const notes = mode === 'notes';
@@ -153,6 +154,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
               leaf('so', 'Sound', p9('sound')),
             ]),
             branch('c9>science>chemistry', 'Chemistry', [
+              leaf('mx', 'Mixtures and their Separation', c9('mixtures')),
               leaf('at', 'Journey Inside the Atom', c9('atom')),
               leaf('bo', 'Atomic Foundations of Matter', c9('bond')),
             ]),
@@ -163,7 +165,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
               leaf('re', 'Reproduction', b9('reproduction')),
             ]),
             branch('c9>science>general', 'General Science', [
-              leaf('fs', 'Foundations of Science', () => { setPreparingFor('9th'); setQbSubject('foundations'); changeView(dest('foundationsNotes9')); }),
+              leaf('fs', 'Foundations of Science', () => { setPreparingFor('9th'); setQbSubject('foundations'); setGenChapter9('foundations'); changeView(dest('foundationsNotes9')); }),
             ]),
           ]),
         ]) },
