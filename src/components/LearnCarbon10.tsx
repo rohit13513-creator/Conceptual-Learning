@@ -102,6 +102,8 @@ import { MIX_A } from "../data/mixNotesA";
 import { MIX_B } from "../data/mixNotesB";
 import { EARTH_A } from "../data/earthNotesA";
 import { EARTH_B } from "../data/earthNotesB";
+import { DIVER_A } from "../data/diverNotesA";
+import { DIVER_B } from "../data/diverNotesB";
 import { TISSUE_A } from "../data/tissueNotesA";
 import { TISSUE_B } from "../data/tissueNotesB";
 import { CELL_A } from "../data/cellNotesA";
@@ -149,6 +151,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  diver9: { topics: [...DIVER_A, ...DIVER_B], title: "Patterns in Life: Diversity and Classification", mapId: "diver_mindmap", pdfUrl: "/download/downloads/Class-9-Biology-Diversity-Notes.pdf" as string | undefined, pdfName: "Class-9-Biology-Diversity-Notes.pdf" },
   tissue9: { topics: [...TISSUE_A, ...TISSUE_B], title: "Tissues in Action", mapId: "tissue_mindmap", pdfUrl: "/download/downloads/Class-9-Biology-Tissues-Notes.pdf" as string | undefined, pdfName: "Class-9-Biology-Tissues-Notes.pdf" },
   cell9: { topics: [...CELL_A, ...CELL_B], title: "Cell: The Building Block of Life", mapId: "cell_mindmap", pdfUrl: "/download/downloads/Class-9-Biology-Cell-Notes.pdf" as string | undefined, pdfName: "Class-9-Biology-Cell-Notes.pdf" },
   foundations9: { topics: [...FOUNDATIONS_A, ...FOUNDATIONS_B], title: "Exploration: Entering the World of Secondary Science", mapId: "foundations_mindmap", pdfUrl: "/download/downloads/Class-9-Science-Exploration-Notes.pdf" as string | undefined, pdfName: "Class-9-Science-Exploration-Notes.pdf" },
@@ -237,7 +240,8 @@ const ICONS: Record<string, React.ElementType> = {
   "Early models": Atom, "Gold foil experiment": Zap, "Bohr’s model": Atom, "Subatomic particles": Atom, "Symbols and numbers": ListChecks, "Electrons in shells": Network, Valency: FlaskConical, "Isotopes and isobars": Atom,
   "Elements and compounds": Atom, "Laws of combination": ListChecks, "Covalent bond": Network, "Lewis structures": Atom, "Names and formulae": ListChecks, "Ionic bond": Zap, "Molecular mass": ListChecks,
   Basics: Sprout, "DNA and variation": Dna, "Asexual reproduction": Sprout, "Vegetative propagation": Leaf, "Sexual reproduction": Network, "Flowering plants": Flower2, Animals: Bug, "Human reproduction": Users, "Reproductive health": ShieldCheck,
-  Microscope: FlaskConical, "Cell theory": Brain, "Cell membrane": Droplets, "Cell wall": ShieldCheck, "Cell types": Dna, Organelles: Network, "Cell division": Recycle, Meristems: Sprout, "Simple tissues": Leaf, Protection: ShieldCheck, Conduction: Droplets, Epithelium: Users, Connective: Network, Muscles: Zap, Nerves: Brain, Skeleton: Users, Totipotency: Flower2,
+  Microscope: FlaskConical, "Cell theory": Brain, "Cell membrane": Droplets, "Cell wall": ShieldCheck, "Cell types": Dna, Organelles: Network, "Cell division": Recycle, Meristems: Sprout, "Simple tissues": Leaf, Protection: ShieldCheck, Conduction: Droplets, Epithelium: Users, Connective: Network, Muscles: Zap, Nerves: Brain, Skeleton: Users, Totipotency: Flower2,
+  Classification: Network, "Five kingdoms": Dna, Plants: Leaf, Naming: Sigma, Threats: ShieldCheck,
 };
 
 // formulas get subscripts automatically; **bold** makes bold text; _{..} and ^{..} give subscripts and superscripts

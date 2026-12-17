@@ -72,10 +72,19 @@ import { TISSUE9_COMPETENCY } from './tissue9_case';
 import { TISSUE9_NCERT_SOLVED } from './tissue9_ncert';
 import { TISSUE9_SELF_ASSESSMENT } from './tissue9_self';
 
+import { DIVER9_MCQS } from './diver9_mcq';
+import { DIVER9_ASSERTIONS } from './diver9_ar';
+import { DIVER9_VERY_SHORT, DIVER9_SHORT } from './diver9_short';
+import { DIVER9_LONG } from './diver9_long';
+import { DIVER9_COMPETENCY } from './diver9_case';
+import { DIVER9_NCERT_SOLVED } from './diver9_ncert';
+import { DIVER9_SELF_ASSESSMENT } from './diver9_self';
+
 /** keyed "subject:chapter" */
 export const S9_BANKS: Record<string, (Bank & { self: any[] }) | undefined> = {
   'chemistry:mixtures': { ncert: MIX9_NCERT_SOLVED, mcqs: MIX9_MCQS, veryshort: MIX9_VERY_SHORT, short: MIX9_SHORT, long: MIX9_LONG, assertion: MIX9_ASSERTIONS, competency: MIX9_COMPETENCY, self: MIX9_SELF_ASSESSMENT },
   'foundations:earth': { ncert: EARTH9_NCERT_SOLVED, mcqs: EARTH9_MCQS, veryshort: EARTH9_VERY_SHORT, short: EARTH9_SHORT, long: EARTH9_LONG, assertion: EARTH9_ASSERTIONS, competency: EARTH9_COMPETENCY, self: EARTH9_SELF_ASSESSMENT },
+  'biology:diversity': { ncert: DIVER9_NCERT_SOLVED, mcqs: DIVER9_MCQS, veryshort: DIVER9_VERY_SHORT, short: DIVER9_SHORT, long: DIVER9_LONG, assertion: DIVER9_ASSERTIONS, competency: DIVER9_COMPETENCY, self: DIVER9_SELF_ASSESSMENT },
   'biology:tissues': { ncert: TISSUE9_NCERT_SOLVED, mcqs: TISSUE9_MCQS, veryshort: TISSUE9_VERY_SHORT, short: TISSUE9_SHORT, long: TISSUE9_LONG, assertion: TISSUE9_ASSERTIONS, competency: TISSUE9_COMPETENCY, self: TISSUE9_SELF_ASSESSMENT },
   'biology:cell': { ncert: CELL9_NCERT_SOLVED, mcqs: CELL9_MCQS, veryshort: CELL9_VERY_SHORT, short: CELL9_SHORT, long: CELL9_LONG, assertion: CELL9_ASSERTIONS, competency: CELL9_COMPETENCY, self: CELL9_SELF_ASSESSMENT },
   'foundations:foundations': { ncert: FOUNDATIONS9_NCERT_SOLVED, mcqs: FOUNDATIONS9_MCQS, veryshort: FOUNDATIONS9_VERY_SHORT, short: FOUNDATIONS9_SHORT, long: FOUNDATIONS9_LONG, assertion: FOUNDATIONS9_ASSERTIONS, competency: FOUNDATIONS9_COMPETENCY, self: FOUNDATIONS9_SELF_ASSESSMENT },

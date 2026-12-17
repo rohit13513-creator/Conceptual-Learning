@@ -1,5 +1,6 @@
 import { SceneBuilder, type Scene, type Pt } from "../components/sceneKit";
 import { box, INK, GREY, GREEN, LGREEN, BLUE, LBLUE, ORANGE, LORANGE, RED, LRED, PURPLE, LPURPLE, TEAL, LTEAL, LYELLOW } from "./harmKit";
+import { SOUND_PDF_DIAGRAMS } from "./soundPdfDiagrams";
 
 // Pictures for Class IX "Sound Waves". Wave graphs are computed from a sine so that wavelength and amplitude are true.
 
@@ -134,5 +135,6 @@ function mindMap(): Scene {
 }
 
 export const SOUND_DIAGRAMS: Record<string, () => Scene> = {
+  ...SOUND_PDF_DIAGRAMS,
   sound_belljar: bellJar, sound_wave: compWave, sound_kinds: kinds, sound_graph: graph, sound_compare: compare, sound_echo: echo, sound_sonar: sonar, sound_mindmap: mindMap,
 };
