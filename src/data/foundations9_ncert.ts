@@ -1,0 +1,21 @@
+import { FOUNDATIONS9_NCERT_SOLVED as OLD } from "./foundations9_practice";
+
+// The earlier solved textbook questions of the first chapter (Pause and Ponder and the Examples), followed by the rest:
+// Activity 1.1 and the textbook's Threads of Curiosity, Meet a Scientist and Ready to Go Beyond boxes.
+
+const item = (questionNumber: string, question: string, formulaUsed: string, derivationSteps: string[], finalAnswer: string, conceptualTip: string) =>
+  ({ questionNumber, question, given: {} as Record<string, string>, formulaUsed, derivationSteps, finalAnswer, conceptualTip });
+
+const MORE = [
+  item("Activity 1.1", "You ride a bicycle from school to home and want to model the time taken. What details would you keep and what would you ignore?", "A model keeps only what matters for the question", ["Keep the distance, the average speed and the time spent waiting at signals.", "Ignore the colour of the bicycle, your clothes and small bumps."], "Time = ⟦distance¦average speed⟧, plus waiting time.", "Ignoring small details makes the model easy to use and still useful."),
+  item("Meet a Scientist: Meghnad Saha", "How did Meghnad Saha simplify the study of light from stars, and what did it explain?", "Simplification in a model", ["He did not model every atom or movement inside a star.", "He treated the matter as a hot gas and looked at temperature, pressure and how atoms form ions."], "It explained how the colour of a star is linked to its temperature.", "A good simplification can reveal a deep pattern."),
+  item("Threads of Curiosity (speed of light)", "Why is the speed of light denoted by c?", "Symbols often come from history", ["The letter comes from the Latin word celeritas, meaning speed.", "Its value is fixed at exactly 299792458 m s⁻¹."], "c stands for celeritas.", "Symbols are agreed internationally."),
+  item("Threads of Curiosity (kilogram)", "Why is the same kilogram used everywhere?", "Agreed standard units", ["Measurements are based on international standards, not local objects or opinions.", "So results can be compared and trade is fair."], "So that a kilogram means the same amount everywhere.", "This is why science uses SI units."),
+  item("Ready to Go Beyond (aircraft fuel)", "A flight needed 22300 kg of fuel but ran short because of a unit mix-up. What went wrong?", "Mass = volume × density, in matching units", ["The ground crew used the density in pounds per litre.", "They took it to be kilograms per litre.", "About 15000 litres less fuel was loaded."], "Mixed units. The aircraft had to glide to an emergency landing.", "Always write the unit with every number."),
+  item("Ready to Go Beyond (weather)", "Why do weather forecasts sometimes go wrong?", "Small differences grow with time", ["Weather depends on temperature, pressure, humidity and wind.", "Very small differences in conditions can grow into very different results."], "Forecasts are reliable for hours or a few days and less certain further ahead.", "Uncertainty does not make a forecast a guess."),
+  item("Threads of Curiosity (eclipse)", "Is food harmful if eaten during an eclipse?", "Test a claim with evidence", ["An eclipse is a play of shadows.", "No important physical change happens to the food.", "Food does not spoil just by being in a shadow."], "No. No physical, chemical or biological mechanism supports the claim.", "Ask what exactly would change, and check it."),
+  item("Ready to Go Beyond (rice)", "How much rice would feed a family of four for a month?", "Estimation", ["An adult needs about 2000 to 2500 kcal a day.", "100 g of uncooked rice gives about 350 kcal, so one adult needs about 600 to 700 g.", "Four people need about 2.5 kg a day."], "About 75 kg a month", "The aim is a sensible size, not an exact number."),
+  item("Ready to Go Beyond (mask)", "How does a face mask work, and which branches of science are needed to explain it?", "Science connects its branches", ["Physics explains particle motion and electrostatic attraction.", "Chemistry explains the polymer fibres and biology the size of viruses.", "Mathematics models the airflow and filtration."], "Physics, chemistry, biology and mathematics together.", "Real problems rarely belong to one subject."),
+];
+
+export const FOUNDATIONS9_NCERT_SOLVED = [...OLD, ...MORE.map((q, i) => ({ id: OLD.length + i + 1, ...q }))];

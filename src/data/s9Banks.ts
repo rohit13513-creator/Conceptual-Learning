@@ -48,10 +48,19 @@ import { SOUND9_COMPETENCY } from './sound9_case';
 import { SOUND9_NCERT_SOLVED } from './sound9_ncert';
 import { SOUND9_SELF_ASSESSMENT } from './sound9_self';
 
+import { FOUNDATIONS9_MCQS } from './foundations9_mcq';
+import { FOUNDATIONS9_ASSERTIONS } from './foundations9_ar';
+import { FOUNDATIONS9_VERY_SHORT, FOUNDATIONS9_SHORT } from './foundations9_short';
+import { FOUNDATIONS9_LONG } from './foundations9_long';
+import { FOUNDATIONS9_COMPETENCY } from './foundations9_case';
+import { FOUNDATIONS9_NCERT_SOLVED } from './foundations9_ncert';
+import { FOUNDATIONS9_SELF_ASSESSMENT } from './foundations9_self';
+
 /** keyed "subject:chapter" */
 export const S9_BANKS: Record<string, (Bank & { self: any[] }) | undefined> = {
   'chemistry:mixtures': { ncert: MIX9_NCERT_SOLVED, mcqs: MIX9_MCQS, veryshort: MIX9_VERY_SHORT, short: MIX9_SHORT, long: MIX9_LONG, assertion: MIX9_ASSERTIONS, competency: MIX9_COMPETENCY, self: MIX9_SELF_ASSESSMENT },
   'foundations:earth': { ncert: EARTH9_NCERT_SOLVED, mcqs: EARTH9_MCQS, veryshort: EARTH9_VERY_SHORT, short: EARTH9_SHORT, long: EARTH9_LONG, assertion: EARTH9_ASSERTIONS, competency: EARTH9_COMPETENCY, self: EARTH9_SELF_ASSESSMENT },
+  'foundations:foundations': { ncert: FOUNDATIONS9_NCERT_SOLVED, mcqs: FOUNDATIONS9_MCQS, veryshort: FOUNDATIONS9_VERY_SHORT, short: FOUNDATIONS9_SHORT, long: FOUNDATIONS9_LONG, assertion: FOUNDATIONS9_ASSERTIONS, competency: FOUNDATIONS9_COMPETENCY, self: FOUNDATIONS9_SELF_ASSESSMENT },
   'physics:sound': { ncert: SOUND9_NCERT_SOLVED, mcqs: SOUND9_MCQS, veryshort: SOUND9_VERY_SHORT, short: SOUND9_SHORT, long: SOUND9_LONG, assertion: SOUND9_ASSERTIONS, competency: SOUND9_COMPETENCY, self: SOUND9_SELF_ASSESSMENT },
   'physics:energy': { ncert: ENERGY9_NCERT_SOLVED, mcqs: ENERGY9_MCQS, veryshort: ENERGY9_VERY_SHORT, short: ENERGY9_SHORT, long: ENERGY9_LONG, assertion: ENERGY9_ASSERTIONS, competency: ENERGY9_COMPETENCY, self: ENERGY9_SELF_ASSESSMENT },
   'physics:forces': { ncert: FORCES9_NCERT_SOLVED, mcqs: FORCES9_MCQS, veryshort: FORCES9_VERY_SHORT, short: FORCES9_SHORT, long: FORCES9_LONG, assertion: FORCES9_ASSERTIONS, competency: FORCES9_COMPETENCY, self: FORCES9_SELF_ASSESSMENT },
