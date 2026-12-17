@@ -4036,6 +4036,15 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
             <span>Download NCERT</span>
           </button>)}
 
+          {/* Tab: Syllabus -- the same public pages anybody can read at /syllabus */}
+          <a
+            href="/syllabus"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${isLightMode ? 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50' : 'text-slate-400 hover:text-slate-200'}`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Syllabus</span>
+          </a>
+
           {/* Tab: Forum */}
           <button
             onClick={() => { changeView('forum'); setOpenMenu(null); }}

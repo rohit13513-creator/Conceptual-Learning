@@ -214,9 +214,19 @@ export async function sitemapResponse(source: ForumSource, isTeacher: (email: st
   return { status: 200, body: sitemapXml(toPublicThreads(rows.slice(0, SITEMAP_MAX), replies, isTeacher)) };
 }
 
+// The public syllabus pages (src/data/syllabus), listed so search engines find each one.
+export const SYLLABUS_PATHS: string[] = [
+  "/syllabus",
+  ...[6, 7, 8, 9, 10, 11, 12].map((c) => `/syllabus/class-${c}/cbse`),
+  "/syllabus/sainik-school/class-6",
+  "/syllabus/rms/class-6",
+  ...["sof-imo", "sof-nso"].flatMap((e) => [6, 7, 8, 9, 10, 11, 12].map((c) => `/syllabus/${e}/class-${c}`)),
+  "/syllabus/ioqm",
+];
+
 export function sitemapXml(threads: PublicThread[]): string {
   const latest = (t: PublicThread) => [t.createdAt, ...t.answers.map((a) => a.createdAt), ...t.followUps.map((a) => a.createdAt)].sort().pop() as string;
   const url = (path: string, priority: string, lastmod?: string) => `  <url>\n    <loc>${esc(SITE + path)}</loc>${lastmod ? `\n    <lastmod>${new Date(lastmod).toISOString().slice(0, 10)}</lastmod>` : ""}\n    <priority>${priority}</priority>\n  </url>`;
   const newest = threads.map(latest).reduce<string | undefined>((a, b) => (a === undefined || b > a ? b : a), undefined);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url("/", "1.0"), url("/forum", "0.9", newest), ...threads.map((t) => url(t.path, "0.7", latest(t)))].join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url("/", "1.0"), url("/forum", "0.9", newest), ...SYLLABUS_PATHS.map((p) => url(p, "0.8")),...threads.map((t) => url(t.path, "0.7", latest(t)))].join("\n")}\n</urlset>\n`;
 }

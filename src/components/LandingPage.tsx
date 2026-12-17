@@ -131,25 +131,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
 
   const headerEl = (
     <header className={`sticky top-0 z-30 backdrop-blur-md border-b ${light ? 'bg-white/80 border-slate-200' : 'bg-[#060b14]/80 border-slate-800'}`}>
-      <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center gap-2.5 sm:gap-3.5">
-        <img src="/favicon.svg" alt="Conceptual Learning Online" className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl shadow-lg shadow-cyan-500/25 shrink-0" />
-        <button onClick={() => setShowAbout(false)} aria-label="Conceptual Learning Online home" className="text-left cursor-pointer leading-none">
-          <span className={`block whitespace-nowrap font-black tracking-tight text-[17px] sm:text-2xl xl:text-3xl leading-tight ${heading}`}>Conceptual Learning</span>
-          <span className="block font-black uppercase text-[10px] sm:text-sm tracking-[0.35em] sm:tracking-[0.45em] bg-gradient-to-r from-cyan-400 to-teal-300 bg-clip-text text-transparent mt-0.5">Online</span>
+      <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-3 sm:py-4 flex items-center gap-1.5 sm:gap-3.5">
+        <img src="/favicon.svg" alt="Conceptual Learning Online" className="w-9 h-9 sm:w-14 sm:h-14 rounded-2xl shadow-lg shadow-cyan-500/25 shrink-0" />
+        <button onClick={() => setShowAbout(false)} aria-label="Conceptual Learning Online home" className="min-w-0 text-left cursor-pointer leading-none">
+          <span className={`block sm:whitespace-nowrap font-black tracking-tight text-[14px] sm:text-2xl xl:text-3xl leading-tight ${heading}`}>Conceptual Learning</span>
+          <span className="block font-black uppercase text-[10px] sm:text-sm tracking-[0.3em] sm:tracking-[0.45em] bg-gradient-to-r from-cyan-400 to-teal-300 bg-clip-text text-transparent mt-0.5">Online</span>
         </button>
         <div className="flex-1" />
         <a href="#how" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("how")?.scrollIntoView(), 60); }} className={navLink}>How we work</a>
         <a href="#results" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("results")?.scrollIntoView(), 60); }} className={navLink}>Results</a>
         <a href="#portal" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("portal")?.scrollIntoView(), 60); }} className={navLink}>Portal</a>
+        <a href="/syllabus" className={navLink}>Syllabus</a>
         <a href="/forum" className={navLink}>Forum</a>
         <button onClick={() => setShowAbout(true)} className={navLink}>About Us</button>
         <a href="#join" onClick={() => { setShowAbout(false); setTimeout(() => document.getElementById("join")?.scrollIntoView(), 60); }} className={navLink}>Contact</a>
-        <button onClick={onToggleTheme} aria-label="Toggle light or dark mode" className={`p-2 rounded-lg cursor-pointer ${light ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-800'}`}>
+        <button onClick={onToggleTheme} aria-label="Toggle light or dark mode" className={`shrink-0 p-1.5 sm:p-2 rounded-lg cursor-pointer ${light ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-800'}`}>
           {light ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
         </button>
-        <button onClick={onLogin} className={`px-3 py-2 rounded-lg text-xs font-black cursor-pointer whitespace-nowrap ${light ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-200 hover:bg-slate-800'}`}>Log In</button>
-        <button onClick={onRegister} className="px-3.5 py-2 rounded-lg text-xs font-black bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:brightness-110 cursor-pointer shadow-md shadow-cyan-500/20">Register</button>
+        <button onClick={onLogin} className={`shrink-0 px-2 sm:px-3 py-2 rounded-lg text-xs font-black cursor-pointer whitespace-nowrap ${light ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-200 hover:bg-slate-800'}`}>Log In</button>
+        <button onClick={onRegister} className="shrink-0 px-2.5 sm:px-3.5 py-2 rounded-lg text-xs font-black bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:brightness-110 cursor-pointer shadow-md shadow-cyan-500/20">Register</button>
       </div>
+      {/* The title-bar links are hidden on phones and tablets, so Syllabus gets its own strip there. */}
+      <a href="/syllabus" className={`lg:hidden flex items-center justify-center gap-1.5 py-2 text-xs font-black border-t ${light ? 'border-slate-200 text-cyan-800 bg-cyan-50' : 'border-slate-800 text-cyan-300 bg-cyan-500/10'}`}>
+        <BookOpen className="w-3.5 h-3.5" /> Syllabus: Class 6 to 12 and entrance exams <ChevronRight className="w-3.5 h-3.5" />
+      </a>
     </header>
   );
 
@@ -353,6 +358,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
           <div className="flex items-center justify-center gap-4 mb-2">
             <button onClick={() => { setShowAbout(true); window.scrollTo({ top: 0 }); }} className="font-bold text-cyan-400 hover:text-cyan-300 cursor-pointer">About Us</button>
             <a href="#join" className="font-bold text-cyan-400 hover:text-cyan-300">Contact</a>
+            <a href="/syllabus" className="font-bold text-cyan-400 hover:text-cyan-300">Syllabus</a>
             <a href="/forum" className="font-bold text-cyan-400 hover:text-cyan-300">Learners Adda Forum</a>
           </div>
           &copy; {new Date().getFullYear()} Conceptual Learning Online

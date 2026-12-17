@@ -17,8 +17,10 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 // 1. The public set: the page that loads first, and the portal shell that contains the log-in screen,
 //    with everything either of them loads immediately (static imports).
 // The portal shell is the chunk named "App" (src/App.tsx), which the page loads when someone logs in.
-const roots = Object.keys(manifest).filter((k) => manifest[k].isEntry || manifest[k].name === "App");
+// "SyllabusPage" is the public syllabus (/syllabus): it is meant to be read without logging in.
+const roots = Object.keys(manifest).filter((k) => manifest[k].isEntry || manifest[k].name === "App" || manifest[k].name === "SyllabusPage");
 if (!roots.some((k) => manifest[k].name === "App")) throw new Error("the App chunk was not found in the manifest");
+if (!roots.some((k) => manifest[k].name === "SyllabusPage")) throw new Error("the public syllabus chunk was not found in the manifest");
 const publicKeys = new Set();
 const walk = (key) => {
   if (!manifest[key] || publicKeys.has(key)) return;

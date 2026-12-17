@@ -1,7 +1,7 @@
 // Checks the public Learners Adda pages (publicForum.ts): only approved posts, names with icons and no profile links, no e-mail addresses or phone numbers,
 // nothing a user writes can become part of the page's code, and the data search engines read is correct. Run: npx tsx scripts/test-public-forum.mts
 import { readFileSync } from "node:fs";
-import { toPublicThreads, listPage, questionPage, sitemapXml, publicName, initials, redact, slugify, SITE, forumResponse, sitemapResponse, everyRow, PER_PAGE } from "../publicForum.ts";
+import { toPublicThreads, listPage, questionPage, sitemapXml, publicName, initials, redact, slugify, SITE, forumResponse, sitemapResponse, everyRow, PER_PAGE, SYLLABUS_PATHS } from "../publicForum.ts";
 import type { ForumSource } from "../publicForum.ts";
 import { indexNowMessage, tellSearchEngines, INDEXNOW_KEY, INDEXNOW_URL } from "../indexNow.ts";
 
@@ -57,7 +57,7 @@ const ld = JSON.parse(questionPage(sleep, threads).match(/ld\+json">([\s\S]*?)<\
 check(ld.answerCount === 2 && ld.acceptedAnswer.text.includes("pineal") && ld.suggestedAnswer.length === 1 && ld.acceptedAnswer.url.endsWith("#answer-1") && ld.suggestedAnswer[0].url.endsWith("#answer-2"), "question and answers described for search engines");
 check(threads.find((x) => x.id === "2")!.imageUrl && !threads.find((x) => x.id === "4")!.imageUrl, "only pictures from the forum's own store");
 const map = sitemapXml(threads);
-check((map.match(/<loc>/g) || []).length === 5 && map.includes(`<loc>${SITE}/forum</loc>`) && map.includes(SITE + sleep.path) && map.includes("<lastmod>2026-11-14</lastmod>"), "sitemap lists the home page, the forum and each question");
+check((map.match(/<loc>/g) || []).length === 5 + SYLLABUS_PATHS.length && map.includes(`<loc>${SITE}/syllabus/class-6/cbse</loc>`) && map.includes(`<loc>${SITE}/forum</loc>`) && map.includes(SITE + sleep.path) && map.includes("<lastmod>2026-11-14</lastmod>"), "sitemap lists the home page, the forum, the syllabus pages and each question");
 check(publicName("  rohan  gupta ", false) === "Rohan Gupta" && publicName("Hirday arora", false) === "Hirday Arora" && publicName("12345", false) === "A student" && publicName("", false) === "A student" && publicName("me@x.com", false) === "A student" && publicName("Conceptual Learning Online (Admin)", true) === "Conceptual Learning Online" && publicName("???", true) === "Conceptual Learning Online" && initials("Rahul Kumar Singh") === "RS" && initials("Vatsal") === "V", "names and initials");
 check(redact("ring +91 98765-43210 now") === "ring [removed] now" && redact("the answer is 1234567 and 3.14159265358979") === "the answer is 1234567 and 3.14159265358979" && redact("a @ b.com") === "[removed]", "redaction leaves ordinary numbers");
 check(slugify("√2 + ?") === "2" && slugify("???") === "question" && slugify("x".repeat(200)).length === 70, "slugs");
@@ -86,7 +86,7 @@ const old = await forumResponse(source, isT, { id: uuid(0), slug: oldest.locatio
 check(old.status === 200 && old.body.includes("answer 0") && old.body.includes("answer 2600") && old.body.includes("More questions"), "the oldest question, with every answer");
 check((await forumResponse(source, isT, { id: "not-a-real-id" })).status === 404 && (await forumResponse(source, isT, { id: uuid(999999) })).status === 404, "unknown questions");
 const big = await sitemapResponse(source, isT);
-check(big.status === 200 && (big.body.match(/<loc>/g) || []).length === COUNT + 2, "the site map lists every question: " + (big.body.match(/<loc>/g) || []).length);
+check(big.status === 200 && (big.body.match(/<loc>/g) || []).length === COUNT + 2 + SYLLABUS_PATHS.length, "the site map lists every question: " + (big.body.match(/<loc>/g) || []).length);
 check(largest <= 100, "questions are asked for in small groups: " + largest);
 check((await everyRow(async (from) => (from < 7 ? [from, from + 1, from + 2].slice(0, 7 - from) : []))).length === 7, "every row is collected even when fewer arrive than asked for");
 

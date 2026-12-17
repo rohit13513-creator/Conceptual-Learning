@@ -42,6 +42,14 @@ const App = lazy(() =>
   }),
 );
 
+// The public syllabus pages (/syllabus...): their own code file, open to everybody.
+const SyllabusPage = lazy(() =>
+  import('./components/SyllabusPage').catch((error) => {
+    if (reloadOnce()) return new Promise<never>(() => {});
+    throw error;
+  }),
+);
+
 type BoundaryProps = {children: ReactNode};
 class PortalErrorBoundary extends Component<BoundaryProps, {failed: boolean}> {
   declare props: BoundaryProps;
@@ -74,14 +82,26 @@ function Root() {
     try { return localStorage.getItem('theme') === 'light'; } catch { return false; }
   });
 
+  const toggle = () => {
+    const next = !light;
+    setLight(next);
+    document.documentElement.classList.toggle('light', next);
+    document.body.classList.toggle('light', next);
+    try { localStorage.setItem('theme', next ? 'light' : 'dark'); } catch { /* storage unavailable */ }
+  };
+
+  // Checked before the login state: a logged-in student sees the same public syllabus.
+  if (/^\/syllabus(\/|$)/.test(window.location.pathname)) {
+    return (
+      <PortalErrorBoundary>
+        <Suspense fallback={<div style={{minHeight: '100vh', background: light ? '#f8fafc' : '#060b14'}} />}>
+          <SyllabusPage isLightMode={light} onToggleTheme={toggle} />
+        </Suspense>
+      </PortalErrorBoundary>
+    );
+  }
+
   if (!needsPortal && !authTab) {
-    const toggle = () => {
-      const next = !light;
-      setLight(next);
-      document.documentElement.classList.toggle('light', next);
-      document.body.classList.toggle('light', next);
-      try { localStorage.setItem('theme', next ? 'light' : 'dark'); } catch { /* storage unavailable */ }
-    };
     return <LandingPage isLightMode={light} onToggleTheme={toggle} onLogin={() => setAuthTab('login')} onRegister={() => setAuthTab('register')} />;
   }
 

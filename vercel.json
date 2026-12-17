@@ -15,6 +15,14 @@
       "destination": "/api/index"
     },
     {
+      "source": "/syllabus",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/syllabus/:path*",
+      "destination": "/index.html"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/index"
     },
