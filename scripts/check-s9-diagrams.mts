@@ -5,12 +5,14 @@ import sharp from 'sharp';
 import { checkScene, parseMarkup } from '../src/components/sceneKit.ts';
 import { MIX_DIAGRAMS } from '../src/data/mixDiagrams.ts';
 import { EARTH_DIAGRAMS } from '../src/data/earthDiagrams.ts';
+import { TISSUE_DIAGRAMS } from '../src/data/tissueDiagrams.ts';
+import { CELL_DIAGRAMS } from '../src/data/cellDiagrams.ts';
 import { MOTION_DIAGRAMS } from '../src/data/motionDiagrams.ts';
 import { FORCES_DIAGRAMS } from '../src/data/forcesDiagrams.ts';
 import { ENERGY_DIAGRAMS } from '../src/data/energyDiagrams.ts';
 import { SOUND_DIAGRAMS } from '../src/data/soundDiagrams.ts';
 import { FOUNDATIONS_DIAGRAMS } from '../src/data/foundationsDiagrams.ts';
-const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS, ...EARTH_DIAGRAMS, ...MOTION_DIAGRAMS, ...FORCES_DIAGRAMS, ...ENERGY_DIAGRAMS, ...SOUND_DIAGRAMS, ...FOUNDATIONS_DIAGRAMS };
+const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS, ...EARTH_DIAGRAMS, ...TISSUE_DIAGRAMS, ...CELL_DIAGRAMS, ...MOTION_DIAGRAMS, ...FORCES_DIAGRAMS, ...ENERGY_DIAGRAMS, ...SOUND_DIAGRAMS, ...FOUNDATIONS_DIAGRAMS };
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function txt(it: any) {
   let shift = 0; let kids = '';

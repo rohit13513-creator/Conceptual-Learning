@@ -56,10 +56,28 @@ import { FOUNDATIONS9_COMPETENCY } from './foundations9_case';
 import { FOUNDATIONS9_NCERT_SOLVED } from './foundations9_ncert';
 import { FOUNDATIONS9_SELF_ASSESSMENT } from './foundations9_self';
 
+import { CELL9_MCQS } from './cell9_mcq';
+import { CELL9_ASSERTIONS } from './cell9_ar';
+import { CELL9_VERY_SHORT, CELL9_SHORT } from './cell9_short';
+import { CELL9_LONG } from './cell9_long';
+import { CELL9_COMPETENCY } from './cell9_case';
+import { CELL9_NCERT_SOLVED } from './cell9_ncert';
+import { CELL9_SELF_ASSESSMENT } from './cell9_self';
+
+import { TISSUE9_MCQS } from './tissue9_mcq';
+import { TISSUE9_ASSERTIONS } from './tissue9_ar';
+import { TISSUE9_VERY_SHORT, TISSUE9_SHORT } from './tissue9_short';
+import { TISSUE9_LONG } from './tissue9_long';
+import { TISSUE9_COMPETENCY } from './tissue9_case';
+import { TISSUE9_NCERT_SOLVED } from './tissue9_ncert';
+import { TISSUE9_SELF_ASSESSMENT } from './tissue9_self';
+
 /** keyed "subject:chapter" */
 export const S9_BANKS: Record<string, (Bank & { self: any[] }) | undefined> = {
   'chemistry:mixtures': { ncert: MIX9_NCERT_SOLVED, mcqs: MIX9_MCQS, veryshort: MIX9_VERY_SHORT, short: MIX9_SHORT, long: MIX9_LONG, assertion: MIX9_ASSERTIONS, competency: MIX9_COMPETENCY, self: MIX9_SELF_ASSESSMENT },
   'foundations:earth': { ncert: EARTH9_NCERT_SOLVED, mcqs: EARTH9_MCQS, veryshort: EARTH9_VERY_SHORT, short: EARTH9_SHORT, long: EARTH9_LONG, assertion: EARTH9_ASSERTIONS, competency: EARTH9_COMPETENCY, self: EARTH9_SELF_ASSESSMENT },
+  'biology:tissues': { ncert: TISSUE9_NCERT_SOLVED, mcqs: TISSUE9_MCQS, veryshort: TISSUE9_VERY_SHORT, short: TISSUE9_SHORT, long: TISSUE9_LONG, assertion: TISSUE9_ASSERTIONS, competency: TISSUE9_COMPETENCY, self: TISSUE9_SELF_ASSESSMENT },
+  'biology:cell': { ncert: CELL9_NCERT_SOLVED, mcqs: CELL9_MCQS, veryshort: CELL9_VERY_SHORT, short: CELL9_SHORT, long: CELL9_LONG, assertion: CELL9_ASSERTIONS, competency: CELL9_COMPETENCY, self: CELL9_SELF_ASSESSMENT },
   'foundations:foundations': { ncert: FOUNDATIONS9_NCERT_SOLVED, mcqs: FOUNDATIONS9_MCQS, veryshort: FOUNDATIONS9_VERY_SHORT, short: FOUNDATIONS9_SHORT, long: FOUNDATIONS9_LONG, assertion: FOUNDATIONS9_ASSERTIONS, competency: FOUNDATIONS9_COMPETENCY, self: FOUNDATIONS9_SELF_ASSESSMENT },
   'physics:sound': { ncert: SOUND9_NCERT_SOLVED, mcqs: SOUND9_MCQS, veryshort: SOUND9_VERY_SHORT, short: SOUND9_SHORT, long: SOUND9_LONG, assertion: SOUND9_ASSERTIONS, competency: SOUND9_COMPETENCY, self: SOUND9_SELF_ASSESSMENT },
   'physics:energy': { ncert: ENERGY9_NCERT_SOLVED, mcqs: ENERGY9_MCQS, veryshort: ENERGY9_VERY_SHORT, short: ENERGY9_SHORT, long: ENERGY9_LONG, assertion: ENERGY9_ASSERTIONS, competency: ENERGY9_COMPETENCY, self: ENERGY9_SELF_ASSESSMENT },
