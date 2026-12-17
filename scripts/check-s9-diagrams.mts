@@ -8,7 +8,8 @@ import { EARTH_DIAGRAMS } from '../src/data/earthDiagrams.ts';
 import { MOTION_DIAGRAMS } from '../src/data/motionDiagrams.ts';
 import { FORCES_DIAGRAMS } from '../src/data/forcesDiagrams.ts';
 import { ENERGY_DIAGRAMS } from '../src/data/energyDiagrams.ts';
-const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS, ...EARTH_DIAGRAMS, ...MOTION_DIAGRAMS, ...FORCES_DIAGRAMS, ...ENERGY_DIAGRAMS };
+import { SOUND_DIAGRAMS } from '../src/data/soundDiagrams.ts';
+const S9_ALL: Record<string, () => any> = { ...MIX_DIAGRAMS, ...EARTH_DIAGRAMS, ...MOTION_DIAGRAMS, ...FORCES_DIAGRAMS, ...ENERGY_DIAGRAMS, ...SOUND_DIAGRAMS };
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function txt(it: any) {
   let shift = 0; let kids = '';

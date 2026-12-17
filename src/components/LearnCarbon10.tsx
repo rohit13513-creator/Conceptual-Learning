@@ -102,6 +102,8 @@ import { MIX_A } from "../data/mixNotesA";
 import { MIX_B } from "../data/mixNotesB";
 import { EARTH_A } from "../data/earthNotesA";
 import { EARTH_B } from "../data/earthNotesB";
+import { SOUND_A } from "../data/soundNotesA";
+import { SOUND_B } from "../data/soundNotesB";
 import { ENERGY_A } from "../data/energyNotesA";
 import { ENERGY_B } from "../data/energyNotesB";
 import { FORCES_A } from "../data/forcesNotesA";
@@ -141,6 +143,7 @@ import type { CBlock } from "../data/carbonNotesTypes";
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
 
 const CHAPTERS = {
+  sound9: { topics: [...SOUND_A, ...SOUND_B], title: "Sound Waves: Characteristics and Applications", mapId: "sound_mindmap", pdfUrl: "/download/downloads/Class-9-Physics-Sound-Notes.pdf" as string | undefined, pdfName: "Class-9-Physics-Sound-Notes.pdf" },
   energy9: { topics: [...ENERGY_A, ...ENERGY_B], title: "Work, Energy and Simple Machines", mapId: "energy_mindmap", pdfUrl: "/download/downloads/Class-9-Physics-Work-Energy-Simple-Machines-Notes.pdf" as string | undefined, pdfName: "Class-9-Physics-Work-Energy-Simple-Machines-Notes.pdf" },
   forces9: { topics: [...FORCES_A, ...FORCES_B], title: "How Forces Affect Motion", mapId: "forces_mindmap", pdfUrl: "/download/downloads/Class-9-Physics-How-Forces-Affect-Motion-Notes.pdf" as string | undefined, pdfName: "Class-9-Physics-How-Forces-Affect-Motion-Notes.pdf" },
   motion9: { topics: [...MOTION_A, ...MOTION_B], title: "Describing Motion Around Us", mapId: "motion_mindmap", pdfUrl: "/download/downloads/Class-9-Physics-Describing-Motion-Notes.pdf" as string | undefined, pdfName: "Class-9-Physics-Describing-Motion-Notes.pdf" },
@@ -196,6 +199,7 @@ const CHAPTERS = {
 
 const ICONS: Record<string, React.ElementType> = {
   Work: Sigma, Energy: Sun, "Kinetic energy": Zap, "Potential energy": Zap, Power: Zap, "Simple machines": Network,
+  Propagation: Network, "Sound waves": Zap, Characteristics: Sigma, Speed: Zap, Hearing: ListChecks, Reflection: Network,
   "Balanced forces": ListChecks, Friction: Network, "First law": ShieldCheck, "Second law": Sigma, "Third law": Recycle, Systems: Network,
   "Distance and speed": ListChecks, Acceleration: Zap, Graphs: Network, Equations: Sigma, "Circular motion": Recycle, "Motion": Zap,
   Spheres: Network, "Solar energy": Sun, Atmosphere: Atom, Winds: Network, "Ocean currents": Droplets, Cycles: Recycle, "Human impact": Leaf,

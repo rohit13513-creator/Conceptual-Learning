@@ -11,6 +11,7 @@ export const S9: Record<string, S9Info | undefined> = {
   'physics:motion': { name: 'Describing Motion Around Us', topic: 'motion', notesKey: 'motion9', self: 100, minutes: 60 },
   'physics:forces': { name: 'How Forces Affect Motion', topic: 'forces', notesKey: 'forces9', self: 100, minutes: 60 },
   'physics:energy': { name: 'Work, Energy and Simple Machines', topic: 'work and energy', notesKey: 'energy9', self: 100, minutes: 60 },
+  'physics:sound': { name: 'Sound Waves: Characteristics and Applications', topic: 'sound', notesKey: 'sound9', self: 100, minutes: 60 },
 };
 
 export type S9Picks = Record<S9Subject, string>;

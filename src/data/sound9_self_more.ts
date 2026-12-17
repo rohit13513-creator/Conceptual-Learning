@@ -43,7 +43,7 @@ export const SOUND9_SELF_MORE: QuizQuestion[] = [
     "An echo is heard separately, so the gap must be at least 0.1 s. In reverberation the reflected sounds arrive very close together."),
   q("The Whispering Gallery of Gol Gumbaz is famous because:", "a whisper is heard many times across the dome as it reflects again and again", ["sound cannot reflect inside it", "it uses ultrasound", "it makes no echoes at all"],
     "It is a good example of repeated reflection of sound."),
-  q("A ship sends ultrasound into seawater and the echo from the sea bed returns after 1.2 s. If the speed of sound in seawater is 1530 m/s, the depth is:", "918 m", ["1836 m", "459 m", "1275 m"],
+  q("A ship sends ultrasound into seawater and the echo from the sea bed returns after 1.2 s. If the speed of sound in seawater is 1530 m s⁻¹, the depth is:", "918 m", ["1836 m", "459 m", "1275 m"],
     "The one-way time is 1.2 ÷ 2 = 0.6 s. Depth = 1530 × 0.6 = 918 m."),
   q("Infrasonic waves are used to:", "detect earthquakes and volcanic eruptions", ["clean delicate machine parts", "break kidney stones", "weld plastics together"],
     "Infrasound travels far through air and the Earth, so it helps in detecting earthquakes, volcanic eruptions and severe storms."),
