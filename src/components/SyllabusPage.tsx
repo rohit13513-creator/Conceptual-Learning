@@ -102,7 +102,7 @@ const SyllabusPage: React.FC<Props> = ({ isLightMode: light, onToggleTheme }) =>
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
           <a href="/" className="flex items-center gap-2.5 min-w-0">
             <img src="/favicon.svg" alt="" className="w-10 h-10 rounded-xl shrink-0" />
-            <span className={`font-black tracking-tight leading-tight text-[14px] sm:text-xl ${heading}`}>Conceptual Learning</span>
+            <span className={`font-black tracking-tight leading-tight text-[14px] sm:text-xl xl:text-2xl ${heading}`}>Conceptual Learning</span>
           </a>
           <div className="flex-1" />
           <button onClick={onToggleTheme} aria-label="Toggle light or dark mode" className={`p-2 rounded-lg cursor-pointer ${light ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-800'}`}>
@@ -133,15 +133,19 @@ const SyllabusPage: React.FC<Props> = ({ isLightMode: light, onToggleTheme }) =>
             </div>
             <div className="space-y-3">
               <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><GraduationCap className="w-4 h-4" /> School classes</h2>
-              {options(view.schools, 'grid-cols-2 sm:grid-cols-4')}
+              {options(view.schools, 'grid-cols-2 sm:grid-cols-4 xl:grid-cols-7')}
             </div>
             <div className="space-y-3">
-              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><Trophy className="w-4 h-4" /> School level entrance and competitive exams</h2>
-              {options(view.exams, 'sm:grid-cols-2')}
+              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><Trophy className="w-4 h-4" /> School entrance exams (Class 6 and Class 9)</h2>
+              {options(view.entrance, 'sm:grid-cols-2 lg:grid-cols-3')}
             </div>
             <div className="space-y-3">
-              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><Trophy className="w-4 h-4" /> After Class 12: entrance exams</h2>
-              {options(view.after12, 'sm:grid-cols-2')}
+              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><Trophy className="w-4 h-4" /> Olympiads and competitive exams for school students</h2>
+              {options(view.olympiads, 'sm:grid-cols-2 lg:grid-cols-3')}
+            </div>
+            <div className="space-y-3">
+              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><GraduationCap className="w-4 h-4" /> After Class 12: entrance exams</h2>
+              {options(view.after12, 'sm:grid-cols-2 lg:grid-cols-3')}
             </div>
           </>
         )}

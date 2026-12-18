@@ -11,7 +11,7 @@ const walk = (p: string) => {
   const v = resolveSyllabus(p);
   if (v.kind === "home") {
     if (p !== "/syllabus") bad("falls back to the home page: " + p);
-    [...v.schools, ...v.exams, ...v.after12].forEach((o) => walk(o.path));
+    [...v.schools, ...v.entrance, ...v.olympiads, ...v.after12].forEach((o) => walk(o.path));
   }
   if (v.kind === "menu") v.options.forEach((o) => walk(o.path));
   if (v.kind === "page") {

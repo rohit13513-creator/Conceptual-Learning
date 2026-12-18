@@ -8,16 +8,19 @@ import type { SylPage } from './types';
 export interface SylOption { label: string; sub: string; path: string }
 export interface SylCrumb { label: string; path: string }
 export type SylView =
-  | { kind: 'home'; schools: SylOption[]; exams: SylOption[]; after12: SylOption[] }
+  | { kind: 'home'; schools: SylOption[]; entrance: SylOption[]; olympiads: SylOption[]; after12: SylOption[] }
   | { kind: 'menu'; title: string; hint: string; options: SylOption[]; crumbs: SylCrumb[] }
   | { kind: 'page'; page: SylPage; crumbs: SylCrumb[] };
 
 const SCHOOL: Record<number, SylPage> = { 6: CLASS6, 7: CLASS7, 8: CLASS8, 9: CLASS9, 10: CLASS10, 11: CLASS11, 12: CLASS12 };
 const HOME: SylCrumb = { label: 'Syllabus', path: '/syllabus' };
 
-const EXAMS: SylOption[] = [
+const ENTRANCE: SylOption[] = [
   { label: 'Sainik School', sub: 'Class 6 and Class 9 entrance', path: '/syllabus/sainik-school' },
   { label: 'RMS', sub: 'Rashtriya Military School, Class 6 and Class 9 entrance', path: '/syllabus/rms' },
+];
+
+const OLYMPIADS: SylOption[] = [
   { label: 'SOF IMO', sub: 'Mathematics Olympiad, Classes 6 to 12', path: '/syllabus/sof-imo' },
   { label: 'SOF NSO', sub: 'Science Olympiad, Classes 6 to 12', path: '/syllabus/sof-nso' },
   { label: 'IOQM', sub: 'Indian Olympiad Qualifier in Mathematics', path: '/syllabus/ioqm' },
@@ -38,7 +41,8 @@ export function resolveSyllabus(pathname: string): SylView {
   const home: SylView = {
     kind: 'home',
     schools: Object.keys(SCHOOL).map((c) => ({ label: `Class ${c}`, sub: 'CBSE Board', path: `/syllabus/class-${c}` })),
-    exams: EXAMS,
+    entrance: ENTRANCE,
+    olympiads: OLYMPIADS,
     after12: Object.values(AFTER12).map((x) => x.option),
   };
   if (!first || parts.length > 2) return home;
