@@ -227,6 +227,9 @@ export const SYLLABUS_PATHS: string[] = [
   "/syllabus/jee-main",
   "/syllabus/neet-ug",
   "/syllabus/bitsat",
+  "/syllabus/cuet-ug",
+  "/syllabus/clat",
+  "/syllabus/nda",
 ];
 
 export function sitemapXml(threads: PublicThread[]): string {

@@ -2,7 +2,7 @@ import { CLASS6, CLASS7, CLASS8 } from './class6to8';
 import { CLASS9, CLASS10 } from './class9to10';
 import { CLASS11, CLASS12 } from './class11to12';
 import { IOQM, RMS6, RMS9, SAINIK6, SAINIK9, SOF_CLASSES, sofImoPage, sofNsoPage } from './exams';
-import { BITSAT, JEE_MAIN, NEET_UG } from './after12';
+import { BITSAT, CLAT_UG, CUET_UG, JEE_MAIN, NDA, NEET_UG } from './after12';
 import type { SylPage } from './types';
 
 export interface SylOption { label: string; sub: string; path: string }
@@ -27,6 +27,9 @@ const AFTER12: Record<string, { option: SylOption; page: SylPage }> = {
   'jee-main': { option: { label: 'JEE Main', sub: 'Engineering and architecture, B.E., B.Tech., B.Arch.', path: '/syllabus/jee-main' }, page: JEE_MAIN },
   'neet-ug': { option: { label: 'NEET UG', sub: 'Medical entrance', path: '/syllabus/neet-ug' }, page: NEET_UG },
   bitsat: { option: { label: 'BITSAT', sub: 'BITS Pilani admission test', path: '/syllabus/bitsat' }, page: BITSAT },
+  'cuet-ug': { option: { label: 'CUET UG', sub: 'Central and other universities, undergraduate', path: '/syllabus/cuet-ug' }, page: CUET_UG },
+  clat: { option: { label: 'CLAT UG', sub: 'Law, National Law Universities', path: '/syllabus/clat' }, page: CLAT_UG },
+  nda: { option: { label: 'NDA and NA', sub: 'National Defence Academy and Naval Academy', path: '/syllabus/nda' }, page: NDA },
 };
 
 export function resolveSyllabus(pathname: string): SylView {
