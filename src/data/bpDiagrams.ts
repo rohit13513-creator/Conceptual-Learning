@@ -134,6 +134,46 @@ function rearrange(): Scene {
   return sb.build();
 }
 
+// ── the theorem's proof: two squares, two cuts, two turns ──
+const PF_A: P = [225, 310], PF_B: P = [335, 310], PF_P: P = [385, 310], PF_C: P = [495, 310];
+const PF_D: P = [225, 200], PF_E: P = [335, 200], PF_G: P = [335, 150], PF_F: P = [495, 150], PF_H: P = [335, 40];
+function proofNames(sb: SceneBuilder, names: [string, P, number, number][]) {
+  names.forEach(([n, p, dx, dy]) => { sb.circle(p[0], p[1], 3, { fill: INK, stroke: INK }); sb.text(p[0] + dx, p[1] + dy, n, { size: 15 }); });
+}
+const PF_BASE: [string, P, number, number][] = [['A', PF_A, -14, 8], ['B', PF_B, 0, 20], ['C', PF_C, 14, 8], ['D', PF_D, -14, 0], ['E', PF_E, 14, 10], ['F', PF_F, 14, 0], ['G', PF_G, -14, 0]];
+
+function proofJoin(): Scene {
+  const sb = new SceneBuilder(720, 380, 'Squares of sides a and b placed side by side');
+  shape(sb, [PF_A, PF_B, PF_E, PF_D], A); shape(sb, [PF_B, PF_C, PF_F, PF_G], B);
+  sb.text(280, 258, 'a²', { size: 22 }); sb.text(415, 232, 'b²', { size: 22 });
+  sb.text(280, 186, 'a', { size: 16 }); sb.text(207, 258, 'a', { size: 16 }); sb.text(415, 136, 'b', { size: 16 }); sb.text(513, 232, 'b', { size: 16 });
+  proofNames(sb, [...PF_BASE, ['P', PF_P, 0, 20]]);
+  sb.arrow(290, 350, 227, 350, { stroke: GREY }); sb.arrow(320, 350, 383, 350, { stroke: GREY }); sb.text(305, 350, 'b', { size: 15 });
+  sb.arrow(432, 350, 387, 350, { stroke: GREY }); sb.arrow(448, 350, 493, 350, { stroke: GREY }); sb.text(440, 350, 'a', { size: 15 });
+  return sb.build();
+}
+
+function proofCut(): Scene {
+  const sb = new SceneBuilder(720, 360, 'Cut off triangle 1 and triangle 2 along DP and PF');
+  shape(sb, [PF_D, PF_E, PF_G, PF_F, PF_P], '#fef9c3'); shape(sb, [PF_D, PF_A, PF_P], A); shape(sb, [PF_P, PF_C, PF_F], B);
+  sb.text(262, 280, '1', { size: 22 }); sb.text(458, 266, '2', { size: 22 });
+  sb.text(318, 244, 'c', { size: 17, fill: RED }); sb.text(428, 214, 'c', { size: 17, fill: RED });
+  sb.text(207, 258, 'a', { size: 16 }); sb.text(513, 232, 'b', { size: 16 });
+  proofNames(sb, [...PF_BASE, ['P', PF_P, 0, 20]]);
+  return sb.build();
+}
+
+function proofMove(): Scene {
+  const sb = new SceneBuilder(720, 360, 'The same three pieces form the square DPFH');
+  sb.line(PF_D[0], PF_D[1], PF_A[0], PF_A[1], { stroke: GREY, sw: 1.4, dash: '5 4' }); sb.line(PF_A[0], PF_A[1], PF_C[0], PF_C[1], { stroke: GREY, sw: 1.4, dash: '5 4' }); sb.line(PF_C[0], PF_C[1], PF_F[0], PF_F[1], { stroke: GREY, sw: 1.4, dash: '5 4' });
+  shape(sb, [PF_D, PF_E, PF_G, PF_F, PF_P], '#fef9c3'); shape(sb, [PF_D, PF_E, PF_H], A); shape(sb, [PF_H, PF_G, PF_F], B);
+  sb.poly([PF_D, PF_P, PF_F, PF_H], { stroke: RED, sw: 3.4 });
+  sb.text(306, 162, '1', { size: 22 }); sb.text(378, 120, '2', { size: 22 });
+  sb.text(262, 112, 'c', { size: 17, fill: RED }); sb.text(430, 84, 'c', { size: 17, fill: RED }); sb.text(460, 244, 'c', { size: 17, fill: RED }); sb.text(292, 268, 'c', { size: 17, fill: RED });
+  proofNames(sb, [['D', PF_D, -14, 0], ['E', PF_E, 14, 10], ['F', PF_F, 14, 0], ['G', PF_G, -14, 0], ['H', PF_H, 0, -16], ['P', PF_P, 0, 20]]);
+  return sb.build();
+}
+
 // ── 9. four triangles in a square ──
 function fourTriangles(): Scene {
   const sb = new SceneBuilder(720, 320, "Four right triangles in a square of side a + b");
@@ -375,6 +415,9 @@ export const BP_DIAGRAMS: Record<string, () => Scene> = {
   bp_345: squares345,
   bp_rearrange: rearrange,
   bp_four: fourTriangles,
+  bp_proof_join: proofJoin,
+  bp_proof_cut: proofCut,
+  bp_proof_move: proofMove,
   bp_odd: oddSquares,
   bp_scaled: scaled,
   bp_ladder: ladder,

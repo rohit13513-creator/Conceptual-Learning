@@ -432,3 +432,55 @@ export const triCentral = (o: { a?: number; b?: number; c?: number; ang?: [strin
     caption: o.cap,
   };
 };
+
+// ── Construction figures (units are centimetres) ──
+const ARC = "#64748b";
+const cons = (o: { pts: Record<string, [number, number]>; segs: NonNullable<GeoSpec["segs"]>; cap: string } & Partial<GeoSpec>): GeoSpec => {
+  const { cap, ...rest } = o;
+  return { noMain: true, w: 280, h: 210, scale: 34, caption: cap, ...rest };
+};
+const arcAt = (c: [number, number], r: number, a1: number, a2: number) => ({ c, r, a1, a2, color: ARC });
+
+export const sssFig = (): GeoSpec => cons({
+  pts: { Q: [-3, -1.6], R: [3, -1.6], P: [0.75, 1.71] },
+  segs: [{ p: ["Q", "R"], bold: true, label: "6 cm" }, { p: ["Q", "P"], bold: true, label: "5 cm" }, { p: ["R", "P"], bold: true, label: "4 cm" }],
+  arcs: [arcAt([-3, -1.6], 5, 31, 52), arcAt([3, -1.6], 4, 113, 136)],
+  labelAway: "R",
+  cap: "SSS: the two arcs cross at P",
+});
+
+export const sasFig = (): GeoSpec => cons({
+  h: 240,
+  pts: { X: [-2.5, -2.3], Y: [2.5, -2.3], Z: [1.74, 1.94], _r: [2.45, 2.65] },
+  segs: [{ p: ["X", "Y"], bold: true, label: "5 cm" }, { p: ["Z", "_r"] }, { p: ["X", "Z"], bold: true, label: "6 cm" }, { p: ["Y", "Z"], bold: true }],
+  arcs: [arcAt([-2.5, -2.3], 6, 36, 54)],
+  angs: [{ at: "X", from: "Y", to: "Z", label: "45°" }],
+  cap: "SAS: the arc cuts the 45° ray at Z",
+});
+
+export const asaFig = (): GeoSpec => cons({
+  h: 240,
+  pts: { L: [-3, -2.3], M: [3, -2.3], N: [1.73, 2.43], _u: [2.3, 3.0], _v: [1.55, 3.11] },
+  segs: [{ p: ["L", "M"], bold: true, label: "6 cm" }, { p: ["N", "_u"] }, { p: ["N", "_v"] }, { p: ["L", "N"], bold: true }, { p: ["M", "N"], bold: true }],
+  angs: [{ at: "L", from: "M", to: "N", label: "45°" }, { at: "M", from: "L", to: "N", label: "75°" }],
+  cap: "ASA: the two rays meet at N",
+});
+
+export const rhsFig = (): GeoSpec => cons({
+  h: 220,
+  pts: { B: [-2, -1.8], C: [2, -1.8], A: [-2, 1.2], _x: [-2, 2.2] },
+  segs: [{ p: ["B", "C"], bold: true, label: "4 cm" }, { p: ["A", "_x"] }, { p: ["B", "A"], bold: true }, { p: ["A", "C"], bold: true, label: "5 cm" }],
+  arcs: [arcAt([2, -1.8], 5, 132, 154)],
+  rights: [["C", "B", "A"]],
+  cap: "RHS: the arc cuts the ray BX at A",
+});
+
+export const perpBisectorFig = (): GeoSpec => cons({
+  h: 250, scale: 40,
+  pts: { A: [-2, 0], B: [2, 0], M: [0, 0], P: [0, 2.24], Q: [0, -2.24], _t: [0, 2.8], _b: [0, -2.8] },
+  segs: [{ p: ["A", "B"], bold: true }, { p: ["_t", "_b"], dash: true, color: "#ea580c" }],
+  arcs: [arcAt([-2, 0], 3, 40, 56), arcAt([-2, 0], 3, 304, 320), arcAt([2, 0], 3, 124, 140), arcAt([2, 0], 3, 220, 236)],
+  rights: [["B", "M", "P"]],
+  labelAway: "M",
+  cap: "PQ is the perpendicular bisector of AB",
+});
