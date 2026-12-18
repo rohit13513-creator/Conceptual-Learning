@@ -1,13 +1,14 @@
 import { CLASS6, CLASS7, CLASS8 } from './class6to8';
 import { CLASS9, CLASS10 } from './class9to10';
 import { CLASS11, CLASS12 } from './class11to12';
-import { IOQM, RMS6, SAINIK6, SOF_CLASSES, sofImoPage, sofNsoPage } from './exams';
+import { IOQM, RMS6, RMS9, SAINIK6, SAINIK9, SOF_CLASSES, sofImoPage, sofNsoPage } from './exams';
+import { BITSAT, JEE_MAIN, NEET_UG } from './after12';
 import type { SylPage } from './types';
 
 export interface SylOption { label: string; sub: string; path: string }
 export interface SylCrumb { label: string; path: string }
 export type SylView =
-  | { kind: 'home'; schools: SylOption[]; exams: SylOption[] }
+  | { kind: 'home'; schools: SylOption[]; exams: SylOption[]; after12: SylOption[] }
   | { kind: 'menu'; title: string; hint: string; options: SylOption[]; crumbs: SylCrumb[] }
   | { kind: 'page'; page: SylPage; crumbs: SylCrumb[] };
 
@@ -15,12 +16,18 @@ const SCHOOL: Record<number, SylPage> = { 6: CLASS6, 7: CLASS7, 8: CLASS8, 9: CL
 const HOME: SylCrumb = { label: 'Syllabus', path: '/syllabus' };
 
 const EXAMS: SylOption[] = [
-  { label: 'Sainik School', sub: 'Class 6 entrance', path: '/syllabus/sainik-school' },
-  { label: 'RMS', sub: 'Rashtriya Military School, Class 6 entrance', path: '/syllabus/rms' },
+  { label: 'Sainik School', sub: 'Class 6 and Class 9 entrance', path: '/syllabus/sainik-school' },
+  { label: 'RMS', sub: 'Rashtriya Military School, Class 6 and Class 9 entrance', path: '/syllabus/rms' },
   { label: 'SOF IMO', sub: 'Mathematics Olympiad, Classes 6 to 12', path: '/syllabus/sof-imo' },
   { label: 'SOF NSO', sub: 'Science Olympiad, Classes 6 to 12', path: '/syllabus/sof-nso' },
   { label: 'IOQM', sub: 'Indian Olympiad Qualifier in Mathematics', path: '/syllabus/ioqm' },
 ];
+
+const AFTER12: Record<string, { option: SylOption; page: SylPage }> = {
+  'jee-main': { option: { label: 'JEE Main', sub: 'Engineering and architecture, B.E., B.Tech., B.Arch.', path: '/syllabus/jee-main' }, page: JEE_MAIN },
+  'neet-ug': { option: { label: 'NEET UG', sub: 'Medical entrance', path: '/syllabus/neet-ug' }, page: NEET_UG },
+  bitsat: { option: { label: 'BITSAT', sub: 'BITS Pilani admission test', path: '/syllabus/bitsat' }, page: BITSAT },
+};
 
 export function resolveSyllabus(pathname: string): SylView {
   const parts = pathname.replace(/^\/syllabus\/?/, '').split('/').filter(Boolean);
@@ -29,6 +36,7 @@ export function resolveSyllabus(pathname: string): SylView {
     kind: 'home',
     schools: Object.keys(SCHOOL).map((c) => ({ label: `Class ${c}`, sub: 'CBSE Board', path: `/syllabus/class-${c}` })),
     exams: EXAMS,
+    after12: Object.values(AFTER12).map((x) => x.option),
   };
   if (!first || parts.length > 2) return home;
 
@@ -39,12 +47,15 @@ export function resolveSyllabus(pathname: string): SylView {
     return { kind: 'menu', title: `Class ${cls}`, hint: 'Choose your board.', options: [{ label: 'CBSE Board', sub: 'Complete syllabus, session 2026-27', path: `/syllabus/${first}/cbse` }], crumbs: [HOME] };
   }
 
+  if (AFTER12[first] && parts.length === 1) return { kind: 'page', page: AFTER12[first].page, crumbs: [HOME] };
+
   if (first === 'sainik-school' || first === 'rms') {
     const sainik = first === 'sainik-school';
     const name = sainik ? 'Sainik School' : 'RMS';
     const here = { label: name, path: `/syllabus/${first}` };
     if (second === 'class-6') return { kind: 'page', page: sainik ? SAINIK6 : RMS6, crumbs: [HOME, here] };
-    return { kind: 'menu', title: name, hint: 'Choose the entrance.', options: [{ label: 'Class 6 entrance', sub: 'Complete syllabus', path: `/syllabus/${first}/class-6` }], crumbs: [HOME] };
+    if (second === 'class-9') return { kind: 'page', page: sainik ? SAINIK9 : RMS9, crumbs: [HOME, here] };
+    return { kind: 'menu', title: name, hint: 'Choose the entrance.', options: [{ label: 'Class 6 entrance', sub: 'Complete syllabus', path: `/syllabus/${first}/class-6` }, { label: 'Class 9 entrance', sub: 'Complete syllabus', path: `/syllabus/${first}/class-9` }], crumbs: [HOME] };
   }
 
   if (first === 'sof-imo' || first === 'sof-nso') {

@@ -88,6 +88,7 @@ const SyllabusPage: React.FC<Props> = ({ isLightMode: light, onToggleTheme }) =>
                 ))}
               </ul>
             )}
+            {part.text && <p className={`text-sm font-medium leading-relaxed ${body}`}>{part.text}</p>}
             {part.note && <p className={`text-xs font-medium italic mt-1.5 ${muted}`}>{part.note}</p>}
           </div>
         ))}
@@ -135,8 +136,12 @@ const SyllabusPage: React.FC<Props> = ({ isLightMode: light, onToggleTheme }) =>
               {options(view.schools, 'grid-cols-2 sm:grid-cols-4')}
             </div>
             <div className="space-y-3">
-              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><Trophy className="w-4 h-4" /> Entrance and competitive exams</h2>
+              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><Trophy className="w-4 h-4" /> School level entrance and competitive exams</h2>
               {options(view.exams, 'sm:grid-cols-2')}
+            </div>
+            <div className="space-y-3">
+              <h2 className={`flex items-center gap-2 text-sm font-black uppercase tracking-widest ${accent}`}><Trophy className="w-4 h-4" /> After Class 12: entrance exams</h2>
+              {options(view.after12, 'sm:grid-cols-2')}
             </div>
           </>
         )}

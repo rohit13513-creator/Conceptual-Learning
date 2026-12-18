@@ -219,9 +219,14 @@ export const SYLLABUS_PATHS: string[] = [
   "/syllabus",
   ...[6, 7, 8, 9, 10, 11, 12].map((c) => `/syllabus/class-${c}/cbse`),
   "/syllabus/sainik-school/class-6",
+  "/syllabus/sainik-school/class-9",
   "/syllabus/rms/class-6",
+  "/syllabus/rms/class-9",
   ...["sof-imo", "sof-nso"].flatMap((e) => [6, 7, 8, 9, 10, 11, 12].map((c) => `/syllabus/${e}/class-${c}`)),
   "/syllabus/ioqm",
+  "/syllabus/jee-main",
+  "/syllabus/neet-ug",
+  "/syllabus/bitsat",
 ];
 
 export function sitemapXml(threads: PublicThread[]): string {

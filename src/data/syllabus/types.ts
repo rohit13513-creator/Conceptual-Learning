@@ -1,6 +1,6 @@
 // The public Syllabus pages. Every list is copied from an official document (see `source` on each page);
 // nothing is filled in from memory.
-export interface SylSection { title?: string; note?: string; items?: string[] }
+export interface SylSection { title?: string; note?: string; text?: string; items?: string[] }
 export interface SylSubject { name: string; book?: string; note?: string; hindi?: boolean; sections: SylSection[] }
 export interface SylPage {
   title: string;
