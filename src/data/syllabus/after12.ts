@@ -1,6 +1,7 @@
 import { JEE_CHEMISTRY, JEE_MATHS, JEE_PHYSICS, NEET_BIOLOGY, NEET_CHEMISTRY, NEET_PHYSICS } from './jeeNeet';
 import { BITSAT_SUBJECTS } from './bitsat';
 import { NDA_GK, NDA_MATHS } from './nda';
+import { MATH_OLYMPIAD, MATH_OLYMPIAD_NOTES, NSE_ASTRONOMY, NSE_BIOLOGY, NSE_CHEMISTRY, NSE_JUNIOR_SCIENCE, NSE_PHYSICS } from './hbcse';
 import type { SylPage } from './types';
 
 // Entrance exams after Class 12. Every page is made from the exam body's own published syllabus.
@@ -96,4 +97,33 @@ export const CUET_UG: SylPage = {
     { name: 'Domain subjects (23)', note: 'The syllabus of the domain subjects is as per the NCERT syllabus.', sections: [{ items: ['Accountancy or Book Keeping', 'Agriculture', 'Anthropology', 'Biology, Biological Science, Biotechnology or Biochemistry', 'Business Studies', 'Chemistry', 'Environmental Science', 'Computer Science or Informatics Practices', 'Economics or Business Economics', 'Fine Arts, Visual Arts or Commercial Arts', 'Geography or Geology', 'History', 'Home Science', 'Knowledge Tradition: Practices in India', 'Mass Media or Mass Communication', 'Mathematics or Applied Mathematics', 'Performing Arts (Dance, Drama, Music)', 'Physical Education (Yoga, Sports)', 'Physics', 'Political Science', 'Psychology', 'Sanskrit', 'Sociology'] }] },
     { name: 'General Aptitude Test', sections: [{ items: ['General knowledge', 'Current affairs', 'General mental ability', 'Numerical ability', 'Quantitative reasoning (simple application of basic mathematical concepts: arithmetic, algebra, geometry, mensuration and statistics)', 'Logical and analytical reasoning'] }] },
   ],
+};
+
+export const NSE_INO: SylPage = {
+  title: 'NSE and INO Science Olympiads',
+  subtitle: 'National Standard Examinations and Indian National Olympiads in Physics, Chemistry, Biology, Astronomy and Junior Science',
+  facts: [['Stage I (2026-27)', 'NSEA 21 Nov 2026, NSEB, NSEC and NSEP 22 Nov 2026, 2 hours each'], ['Stage II (2026-27)', 'INAO, INChO, INPhO and INBO on 30 and 31 Jan 2027'], ['Conducted by', 'IAPT for Stage I, HBCSE for the Indian National Olympiads'], ['Junior Science', 'NSEJS and INJSO are conducted entirely by IAPT']],
+  source: 'From the official syllabus and Science Olympiad 2026-27 pages of HBCSE, TIFR (olympiads.hbcse.tifr.res.in). Enrolment and Stage I details are on iapt.org.in.',
+  notes: [
+    'NSEP, NSEC, NSEB and the Indian National Olympiads in these subjects are broadly equivalent to senior secondary level (up to Class 12 CBSE), with Mathematics up to the same level.',
+    'NSEA and INAO are similar, with greater emphasis on Physics, Mathematics and elementary Astronomy.',
+    'NSEJS and INJSO are broadly equivalent to Class 10 CBSE Science and Mathematics. Topics of lower classes are included for all subjects.',
+    'The questions are usually non-conventional and of high difficulty, sometimes comparable to the international Olympiads. The syllabus only sets the limits.',
+  ],
+  subjects: [
+    { name: 'Physics (NSEP, INPhO)', sections: NSE_PHYSICS },
+    { name: 'Chemistry (NSEC, INChO)', sections: NSE_CHEMISTRY },
+    { name: 'Biology (NSEB, INBO)', sections: NSE_BIOLOGY },
+    { name: 'Astronomy (NSEA, INAO)', note: 'Three parts: Physics, Mathematics and Elementary Astronomical notions. General understanding of Science and Mathematics up to Class 10 is expected.', sections: NSE_ASTRONOMY },
+    { name: 'Junior Science (NSEJS, INJSO)', note: 'Basic facility with Class 10 Mathematics (polynomials, linear and quadratic equations, number systems, triangles, trigonometry, circles, surface areas and volumes, statistics) is expected. General understanding of Science and Mathematics up to Class 8 is expected.', sections: NSE_JUNIOR_SCIENCE },
+  ],
+};
+
+export const RMO_INMO: SylPage = {
+  title: 'RMO and INMO',
+  subtitle: 'Regional Mathematical Olympiad and Indian National Mathematical Olympiad, conducted by HBCSE, TIFR',
+  facts: [['Stage 1', 'IOQM (see the IOQM page)'], ['RMO 2026', '15 Nov 2026, 3 hours, 6 questions, each needs a detailed proof'], ['INMO', '17 Jan 2027, 4.5 hours, 6 questions, each needs a detailed proof']],
+  source: 'From the official syllabus and Mathematical Olympiad 2026-27 pages of HBCSE, TIFR (olympiads.hbcse.tifr.res.in).',
+  notes: MATH_OLYMPIAD_NOTES,
+  subjects: [{ name: 'Topics to give importance to', sections: MATH_OLYMPIAD }],
 };

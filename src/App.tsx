@@ -3854,10 +3854,10 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
           onClick={() => changeView('hub')}
           id="brand-hub-logo"
         >
-          <img src="/favicon.svg" alt="" className="w-10 h-10 xl:w-12 xl:h-12 rounded-xl shadow-lg shadow-cyan-500/20 shrink-0" />
+          <img src="/favicon.svg" alt="" className="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl shadow-lg shadow-cyan-500/20 shrink-0" />
           <div className="leading-none">
-            <p className={`text-[15px] sm:text-xl xl:text-2xl font-black tracking-tight ${isLightMode ? 'text-slate-900' : 'text-white'}`}>Conceptual Learning</p>
-            <p className="mt-1 text-[10px] sm:text-xs xl:text-sm font-black uppercase tracking-[0.42em] cl-gradient-text">Online</p>
+            <p className={`text-[15px] sm:text-2xl xl:text-3xl font-black tracking-tight ${isLightMode ? 'text-slate-900' : 'text-white'}`}>Conceptual Learning</p>
+            <p className="mt-1 text-[10px] sm:text-sm font-black uppercase tracking-[0.42em] cl-gradient-text">Online</p>
           </div>
         </div>
 

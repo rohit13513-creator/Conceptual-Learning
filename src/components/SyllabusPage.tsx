@@ -101,8 +101,8 @@ const SyllabusPage: React.FC<Props> = ({ isLightMode: light, onToggleTheme }) =>
       <header className={`sticky top-0 z-30 backdrop-blur-md border-b ${light ? 'bg-white/90 border-slate-200' : 'bg-[#060b14]/90 border-slate-800'}`}>
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
           <a href="/" className="flex items-center gap-2.5 min-w-0">
-            <img src="/favicon.svg" alt="" className="w-10 h-10 rounded-xl shrink-0" />
-            <span className={`font-black tracking-tight leading-tight text-[14px] sm:text-xl xl:text-2xl ${heading}`}>Conceptual Learning</span>
+            <img src="/favicon.svg" alt="" className="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl shrink-0" />
+            <span className={`font-black tracking-tight leading-tight text-[14px] sm:text-2xl xl:text-3xl ${heading}`}>Conceptual Learning</span>
           </a>
           <div className="flex-1" />
           <button onClick={onToggleTheme} aria-label="Toggle light or dark mode" className={`p-2 rounded-lg cursor-pointer ${light ? 'text-slate-600 hover:bg-slate-100' : 'text-slate-400 hover:bg-slate-800'}`}>

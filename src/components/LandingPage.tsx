@@ -126,15 +126,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
   const [activeReview, setActiveReview] = useState<GoogleReview | null>(null);
   const [showAbout, setShowAbout] = useState(false);
 
-  const navLink = `hidden lg:inline whitespace-nowrap text-sm xl:text-base font-bold cursor-pointer ${light ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-white'}`;
+  const navLink = `hidden lg:inline-flex items-center whitespace-nowrap rounded-xl border px-2.5 xl:px-4 py-2 text-[13px] xl:text-base font-bold cursor-pointer transition-colors ${light ? 'bg-white/70 border-slate-200 text-slate-700 hover:bg-cyan-50 hover:border-cyan-300 hover:text-slate-900' : 'bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/10 hover:border-cyan-400/40 hover:text-white'}`;
   const iconBubble = 'w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-teal-400 flex items-center justify-center shadow-lg shadow-cyan-500/20';
 
   const headerEl = (
     <header className={`sticky top-0 z-30 backdrop-blur-md border-b ${light ? 'bg-white/80 border-slate-200' : 'bg-[#060b14]/80 border-slate-800'}`}>
-      <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-3 sm:py-4 flex items-center gap-1.5 sm:gap-3.5">
+      <div className="max-w-6xl mx-auto px-2.5 sm:px-4 py-3 sm:py-4 flex items-center gap-1.5 sm:gap-3 xl:gap-3.5">
         <img src="/favicon.svg" alt="Conceptual Learning Online" className="w-9 h-9 sm:w-14 sm:h-14 rounded-2xl shadow-lg shadow-cyan-500/25 shrink-0" />
         <button onClick={() => setShowAbout(false)} aria-label="Conceptual Learning Online home" className="min-w-0 text-left cursor-pointer leading-none">
-          <span className={`block sm:whitespace-nowrap font-black tracking-tight text-[14px] sm:text-2xl xl:text-3xl leading-tight ${heading}`}>Conceptual Learning</span>
+          <span className={`block sm:whitespace-nowrap font-black tracking-tight text-[14px] sm:text-2xl lg:text-xl xl:text-3xl leading-tight ${heading}`}>Conceptual Learning</span>
           <span className="block font-black uppercase text-[10px] sm:text-sm tracking-[0.3em] sm:tracking-[0.45em] bg-gradient-to-r from-cyan-400 to-teal-300 bg-clip-text text-transparent mt-0.5">Online</span>
         </button>
         <div className="flex-1" />

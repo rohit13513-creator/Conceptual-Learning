@@ -2,7 +2,7 @@ import { CLASS6, CLASS7, CLASS8 } from './class6to8';
 import { CLASS9, CLASS10 } from './class9to10';
 import { CLASS11, CLASS12 } from './class11to12';
 import { IOQM, RMS6, RMS9, SAINIK6, SAINIK9, SOF_CLASSES, sofImoPage, sofNsoPage } from './exams';
-import { BITSAT, CLAT_UG, CUET_UG, JEE_MAIN, NDA, NEET_UG } from './after12';
+import { BITSAT, CLAT_UG, CUET_UG, JEE_MAIN, NDA, NEET_UG, NSE_INO, RMO_INMO } from './after12';
 import type { SylPage } from './types';
 
 export interface SylOption { label: string; sub: string; path: string }
@@ -24,7 +24,11 @@ const OLYMPIADS: SylOption[] = [
   { label: 'SOF IMO', sub: 'Mathematics Olympiad, Classes 6 to 12', path: '/syllabus/sof-imo' },
   { label: 'SOF NSO', sub: 'Science Olympiad, Classes 6 to 12', path: '/syllabus/sof-nso' },
   { label: 'IOQM', sub: 'Indian Olympiad Qualifier in Mathematics', path: '/syllabus/ioqm' },
+  { label: 'RMO and INMO', sub: 'Regional and Indian National Mathematical Olympiad', path: '/syllabus/rmo-inmo' },
+  { label: 'NSE and INO', sub: 'Physics, Chemistry, Biology, Astronomy and Junior Science Olympiads', path: '/syllabus/nse-ino' },
 ];
+
+const OLYMPIAD_PAGES: Record<string, SylPage> = { 'rmo-inmo': RMO_INMO, 'nse-ino': NSE_INO };
 
 const AFTER12: Record<string, { option: SylOption; page: SylPage }> = {
   'jee-main': { option: { label: 'JEE Main', sub: 'Engineering and architecture, B.E., B.Tech., B.Arch.', path: '/syllabus/jee-main' }, page: JEE_MAIN },
@@ -54,6 +58,7 @@ export function resolveSyllabus(pathname: string): SylView {
     return { kind: 'menu', title: `Class ${cls}`, hint: 'Choose your board.', options: [{ label: 'CBSE Board', sub: 'Complete syllabus, session 2026-27', path: `/syllabus/${first}/cbse` }], crumbs: [HOME] };
   }
 
+  if (OLYMPIAD_PAGES[first] && parts.length === 1) return { kind: 'page', page: OLYMPIAD_PAGES[first], crumbs: [HOME] };
   if (AFTER12[first] && parts.length === 1) return { kind: 'page', page: AFTER12[first].page, crumbs: [HOME] };
 
   if (first === 'sainik-school' || first === 'rms') {

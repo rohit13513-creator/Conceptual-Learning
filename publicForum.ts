@@ -230,6 +230,8 @@ export const SYLLABUS_PATHS: string[] = [
   "/syllabus/cuet-ug",
   "/syllabus/clat",
   "/syllabus/nda",
+  "/syllabus/rmo-inmo",
+  "/syllabus/nse-ino",
 ];
 
 export function sitemapXml(threads: PublicThread[]): string {
