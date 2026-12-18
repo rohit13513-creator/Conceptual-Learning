@@ -61,6 +61,13 @@ import { RN10_LONG } from './rn10_long';
 import { RN10_COMPETENCY } from './rn10_case';
 import { RN10_NCERT_SOLVED } from './rn10_ncert';
 import { RN10_SELF_ASSESSMENT } from './rn10_self';
+import { PY10_MCQS } from './py10_mcq';
+import { PY10_ASSERTIONS } from './py10_ar';
+import { PY10_VERY_SHORT, PY10_SHORT } from './py10_short';
+import { PY10_LONG } from './py10_long';
+import { PY10_COMPETENCY } from './py10_case';
+import { PY10_NCERT_SOLVED } from './py10_ncert';
+import { PY10_SELF_ASSESSMENT } from './py10_self';
 import { CHEM10_REACTIONS_MCQ_EXTRA } from './chem10_react_mcq';
 import { CHEM10_REACTIONS_VERY_SHORT_EXTRA, CHEM10_REACTIONS_SHORT_EXTRA } from './chem10_react_short';
 import { CHEM10_REACTIONS_LONG_EXTRA, CHEM10_REACTIONS_COMPETENCY_EXTRA } from './chem10_react_long';
@@ -70,7 +77,17 @@ import { CC10_LONG_EXTRA, CC10_COMPETENCY_EXTRA } from './cc10_extra';
 
 export function getBank(p: BankParams): Bank {
   const { preparingFor, qbSubject, bioChapter10, chemChapter10, physicsChapter10 } = p;
-  if (preparingFor === '10th' && qbSubject === 'maths') {
+  if (preparingFor === '10th' && qbSubject === 'maths' && p.mathsChapter10 === 'poly') {
+    return {
+          ncert: PY10_NCERT_SOLVED,
+          mcqs: PY10_MCQS,
+          veryshort: PY10_VERY_SHORT,
+          short: PY10_SHORT,
+          long: PY10_LONG,
+          assertion: PY10_ASSERTIONS,
+          competency: PY10_COMPETENCY,
+    };
+  } else if (preparingFor === '10th' && qbSubject === 'maths') {
     return {
           ncert: RN10_NCERT_SOLVED,
           mcqs: RN10_MCQS,
@@ -205,7 +222,7 @@ export function getBank(p: BankParams): Bank {
 
 export function getSelf(p: BankParams): any[] {
   const { qbSubject, bioChapter10, chemChapter10, physicsChapter10 } = p;
-  if (qbSubject === 'maths') return RN10_SELF_ASSESSMENT;
+  if (qbSubject === 'maths') return p.mathsChapter10 === 'poly' ? PY10_SELF_ASSESSMENT : RN10_SELF_ASSESSMENT;
   if (qbSubject === 'physics' && physicsChapter10 === 'magnetic') return MAG10_SELF_ASSESSMENT;
   if (qbSubject === 'physics' && physicsChapter10 === 'electricity') return ELEC10_SELF_ASSESSMENT;
   return (qbSubject === 'chemistry' ? (chemChapter10 === 'carbon' ? CARBON10_SELF_ASSESSMENT : chemChapter10 === 'acids' ? ACID10_SELF_ASSESSMENT : chemChapter10 === 'metals' ? MNM10_SELF_ASSESSMENT : [...CHEMISTRY10_SELF_ASSESSMENT, ...CHEM10_REACTIONS_SELF_EXTRA]) : qbSubject === 'biology' ? (bioChapter10 === 'environment' ? ENV10_SELF_ASSESSMENT : bioChapter10 === 'heredity' ? HEREDITY10_SELF_ASSESSMENT : bioChapter10 === 'reproduction' ? REPRO10_SELF_ASSESSMENT : bioChapter10 === 'control-coordination' ? CC10_SELF_ASSESSMENT : BIOLOGY10_SELF_ASSESSMENT) : [...CLASSX_SELF_ASSESSMENT, ...LIGHT10_SELF_EXTRA]);

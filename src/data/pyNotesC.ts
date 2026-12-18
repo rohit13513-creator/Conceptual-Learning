@@ -1,0 +1,105 @@
+import type { CTopic } from "./carbonNotesTypes";
+import { ex } from "./pyNotesA";
+
+// Class X Maths, Polynomials: notes part 3 (expressions in alpha and beta, new polynomials, unknown coefficients, practice).
+
+export const PY_C: CTopic[] = [
+  {
+    id: "py13", category: "Alpha and beta", title: "Expressions in α and β", heading: "Finding Values Without Finding the Zeroes",
+    sub: "Write everything using α + β and αβ.",
+    blocks: [
+      { t: "key", title: "Symmetric expression", s: "An expression in α and β that **does not change when α and β are interchanged**." },
+      { t: "p", s: "**For example:** α^{2} + β^{2} and 1 ÷ α + 1 ÷ β. Every such expression can be written using only α + β and αβ." },
+      { t: "table", head: ["Expression", "In terms of α + β and αβ", "How it comes"], rows: [
+        ["α^{2} + β^{2}", "(α + β)^{2} − 2αβ", "from the square of (α + β)"],
+        ["(α − β)^{2}", "(α + β)^{2} − 4αβ", "from the square of (α − β)"],
+        ["α − β", "±√((α + β)^{2} − 4αβ)", "square root of (α − β)^{2}"],
+        ["α^{2} − β^{2}", "(α + β)(α − β)", "difference of squares"],
+        ["α^{3} + β^{3}", "(α + β)^{3} − 3αβ(α + β)", "from the cube of (α + β)"],
+        ["α^{3} − β^{3}", "(α − β)^{3} + 3αβ(α − β)", "from the cube of (α − β)"],
+        ["1 ÷ α + 1 ÷ β", "(α + β) ÷ αβ", "common denominator αβ"],
+        ["α ÷ β + β ÷ α", "(α^{2} + β^{2}) ÷ αβ", "common denominator αβ"],
+        ["1 ÷ α^{2} + 1 ÷ β^{2}", "(α^{2} + β^{2}) ÷ (αβ)^{2}", "common denominator α^{2}β^{2}"],
+        ["α^{2}β + αβ^{2}", "αβ(α + β)", "take out αβ"],
+      ] },
+      ex(6, "If α and β are the zeroes of x^{2} − 5x + 6, find α^{2} + β^{2}, 1 ÷ α + 1 ÷ β and α^{3} + β^{3}.", ["α + β = 5 and αβ = 6", "α^{2} + β^{2} = 25 − 12 = 13", "1 ÷ α + 1 ÷ β = [5|6]", "α^{3} + β^{3} = 125 − 90 = 35", "Check: the zeroes are 2 and 3; 4 + 9 = 13 and 8 + 27 = 35."], "13, [5|6] and 35"),
+      ex(7, "If α and β are the zeroes of 2x^{2} − 7x + 3, find (α − β)^{2} and α − β, where α > β.", ["α + β = [7|2] and αβ = [3|2]", "(α − β)^{2} = [49|4] − 6 = [25|4]", "α − β = [5|2], positive because α > β."], "[25|4] and [5|2]"),
+      ex(20, "If α, β are the zeroes of x^{2} − 6x + 8, find α ÷ β + β ÷ α.", ["α + β = 6, αβ = 8", "α^{2} + β^{2} = 36 − 16 = 20", "α ÷ β + β ÷ α = [20|8]"], "[5|2]"),
+      ex(21, "If α, β are the zeroes of x^{2} + 4x + 3, find α^{2}β + αβ^{2}.", ["α + β = −4, αβ = 3", "α^{2}β + αβ^{2} = αβ(α + β) = 3 × (−4)"], "−12"),
+      ex(33, "If α and β are the zeroes of x^{2} + 5x + 5, find α^{2}β + αβ^{2} and 1 ÷ α^{2} + 1 ÷ β^{2}.", ["α + β = −5, αβ = 5, α^{2} + β^{2} = 25 − 10 = 15", "α^{2}β + αβ^{2} = αβ(α + β) = −25", "1 ÷ α^{2} + 1 ÷ β^{2} = [15|25]"], "−25 and [3|5]"),
+    ],
+  },
+  {
+    id: "py14", category: "New polynomials", title: "New Zeroes from Old", heading: "Polynomials with Transformed Zeroes",
+    sub: "Change the zeroes, and see the polynomial change.",
+    blocks: [
+      { t: "key", title: "Transformed zeroes", s: "**New zeroes made from the zeroes α, β** of a given polynomial. The new polynomial is found either by replacing x, or from the new sum and product." },
+      { t: "p", s: "**For example:** −α, 1 ÷ α and α + h. If α, β are the zeroes of ax^{2} + bx + c, then:" },
+      { t: "table", head: ["New zeroes", "Polynomial", "Why"], rows: [
+        ["−α, −β", "ax^{2} − bx + c", "p(−x) = 0 when −x is α or β"],
+        ["1 ÷ α, 1 ÷ β", "cx^{2} + bx + a", "x^{2} p(1 ÷ x) = a + bx + cx^{2}"],
+        ["α + h, β + h", "a(x − h)^{2} + b(x − h) + c", "p(x − h) = 0 when x − h is α or β"],
+        ["kα, kβ", "ax^{2} + kbx + k^{2}c", "k^{2} p(x ÷ k) = ax^{2} + kbx + k^{2}c"],
+        ["α^{2}, β^{2} or any other pair", "x^{2} − Sx + P", "find S and P using α + β and αβ"],
+      ] },
+      { t: "h", s: "Adding the same number to both zeroes" },
+      { t: "anim", id: "py-shift" },
+      ex(11, "If α, β are the zeroes of 2x^{2} + 5x − 3, find the polynomial whose zeroes are α + 2 and β + 2.", ["Replace x by x − 2: 2(x − 2)^{2} + 5(x − 2) − 3", "= 2x^{2} − 8x + 8 + 5x − 10 − 3", "= 2x^{2} − 3x − 5", "Check: the old zeroes [1|2] and −3 become [5|2] and −1."], "2x^{2} − 3x − 5"),
+      ex(12, "If α, β are the zeroes of x^{2} − 3x + 1, find the quadratic polynomial whose zeroes are α^{2} and β^{2}.", ["α + β = 3, αβ = 1", "S = α^{2} + β^{2} = 9 − 2 = 7", "P = (αβ)^{2} = 1"], "x^{2} − 7x + 1"),
+      ex(13, "Find the polynomial whose zeroes are the reciprocals of the zeroes of 2x^{2} − 7x + 3.", ["Swap a and c: 3x^{2} − 7x + 2.", "Check: the old zeroes are [1|2] and 3; the new zeroes are [1|3] and 2."], "3x^{2} − 7x + 2"),
+      ex(40, "Find the polynomial whose zeroes are the negatives of the zeroes of x^{2} − 5x + 6.", ["Replace x by −x: x^{2} + 5x + 6.", "Its zeroes are −2 and −3."], "x^{2} + 5x + 6"),
+      ex(41, "Find the polynomial whose zeroes are double the zeroes of x^{2} − 3x + 2.", ["k = 2: x^{2} − 2 × 3x + 4 × 2", "The new zeroes are 2 and 4."], "x^{2} − 6x + 8"),
+      ex(42, "Find the polynomial whose zeroes are 3 more than the zeroes of x^{2} − 4x + 3.", ["Replace x by x − 3: (x − 3)^{2} − 4(x − 3) + 3", "= x^{2} − 6x + 9 − 4x + 12 + 3", "The new zeroes are 4 and 6."], "x^{2} − 10x + 24"),
+      ex(43, "If α and β are the zeroes of x^{2} − 2x − 15, find a polynomial whose zeroes are 2α and 2β.", ["α + β = 2, αβ = −15", "S = 2(α + β) = 4, P = 4αβ = −60"], "x^{2} − 4x − 60"),
+    ],
+  },
+  {
+    id: "py15", category: "Unknown coefficient", title: "Finding k", heading: "Questions with an Unknown Coefficient",
+    sub: "Turn the condition on the zeroes into an equation.",
+    blocks: [
+      { t: "table", head: ["Condition", "Meaning"], rows: [["Zeroes are reciprocals of each other", "αβ = 1, so c = a"], ["Zeroes are equal in size and opposite in sign", "α + β = 0, so b = 0"], ["One zero is 0", "αβ = 0, so c = 0"], ["k is a zero", "p(k) = 0"]] },
+      ex(8, "Find k if the zeroes of 4x^{2} − 8x + k are reciprocals of each other.", ["αβ = 1", "k ÷ 4 = 1"], "k = 4"),
+      ex(22, "If one zero of x^{2} − kx + 12 is 3, find k and the other zero.", ["p(3) = 9 − 3k + 12 = 0, so k = 7.", "Product = 12, so the other zero is [12|3] = 4."], "k = 7, other zero 4"),
+      ex(23, "If the sum of the zeroes of kx^{2} + 2x + 3k equals their product, find k.", ["Sum = −2 ÷ k and product = 3k ÷ k = 3", "−2 ÷ k = 3"], "k = −[2|3]"),
+      ex(27, "Find k if one zero of x^{2} + (k − 3)x − 5 is the negative of the other.", ["The zeroes are equal and opposite, so the coefficient of x is 0.", "k − 3 = 0"], "k = 3"),
+      ex(28, "Find k if the zeroes of (k + 2)x^{2} − 7x + 5k are reciprocals of each other.", ["c = a, so 5k = k + 2.", "4k = 2"], "k = [1|2]"),
+      ex(29, "Find k if 0 is a zero of x^{2} − 4x + (k − 6).", ["One zero is 0, so the constant term is 0.", "k − 6 = 0"], "k = 6"),
+      ex(30, "If α and β are the zeroes of x^{2} − px + 6 and α − β = 1, find p, where p > 0.", ["(α − β)^{2} = (α + β)^{2} − 4αβ", "1 = p^{2} − 24, so p^{2} = 25.", "Check: x^{2} − 5x + 6 has zeroes 3 and 2, and 3 − 2 = 1."], "p = 5"),
+      ex(31, "If α and β are the zeroes of x^{2} − 8x + k and α^{2} + β^{2} = 40, find k.", ["α + β = 8, αβ = k", "64 − 2k = 40", "Check: x^{2} − 8x + 12 has zeroes 2 and 6, and 4 + 36 = 40."], "k = 12"),
+      ex(32, "If one zero of 3x^{2} − 8x + 2k + 1 is seven times the other, find k.", ["Zeroes α and 7α: 8α = [8|3], so α = [1|3].", "Product 7α^{2} = [7|9] = (2k + 1) ÷ 3", "2k + 1 = [7|3]"], "k = [2|3]"),
+    ],
+  },
+  {
+    id: "py16", category: "Practice", title: "Graph, Table and Mixed Questions", heading: "More Practice, Type by Type",
+    sub: "Zeroes from points and graphs, and mixed questions.",
+    blocks: [
+      { t: "h", s: "Zeroes from a graph or a table" },
+      { t: "note", title: "Method", s: "The zeroes are the x-values where y = 0. Then build the polynomial from them." },
+      ex(34, "The graph of a quadratic polynomial passes through (−2, 0), (0, −6) and (3, 0). Find the polynomial.", ["The zeroes are −2 and 3, so p(x) = k(x + 2)(x − 3).", "p(0) = −6k = −6, so k = 1."], "x^{2} − x − 6"),
+      ex(35, "The graph of y = p(x) meets the x-axis only at x = 1, touching it there, and passes through (0, 2). Find the quadratic p(x).", ["It touches at x = 1, so the two zeroes are 1 and 1.", "p(x) = k(x − 1)^{2} and p(0) = k = 2."], "2x^{2} − 4x + 2"),
+      ex(36, "For p(x) = x^{3} − x, the values at x = −1, 0 and 1 are all 0. Find the number of zeroes and write p(x) in factor form.", ["The zeroes are −1, 0 and 1.", "A cubic can have at most three."], "Three zeroes; p(x) = x(x − 1)(x + 1)"),
+      ex(37, "Find the zeroes of p(x) = x^{3} − 2x^{2} − 3x and verify the sum of the zeroes.", ["p(x) = x(x^{2} − 2x − 3) = x(x − 3)(x + 1)", "Zeroes: 0, 3 and −1", "Sum = 2, which is −b ÷ a."], "0, 3 and −1"),
+      { t: "h", s: "Mixed questions" },
+      ex(44, "If the product of the zeroes of ax^{2} − 6x − 6 is 4, find a and the sum of the zeroes.", ["−6 ÷ a = 4, so a = −[3|2].", "Sum = 6 ÷ a = 6 × (−[2|3]) = −4"], "a = −[3|2], sum −4"),
+      ex(45, "One zero of x^{3} − 6x^{2} + 11x − 6 is 1. Find the sum and the product of the other two zeroes.", ["Sum of all three is 6, so the other two add up to 5.", "Product of all three is 6, so the other two multiply to 6."], "Sum 5, product 6"),
+      ex(46, "If α, β are the zeroes of 3x^{2} + 5x − 2, find (α + 1)(β + 1).", ["α + β = −[5|3], αβ = −[2|3]", "(α + 1)(β + 1) = αβ + (α + β) + 1", "= −[2|3] − [5|3] + 1"], "−[4|3]"),
+    ],
+  },
+  {
+    id: "py17", category: "Important facts", title: "Important Facts", heading: "Facts Worth Remembering",
+    sub: "Short points that answer many one-mark questions.",
+    blocks: [
+      { t: "ul", items: [
+        "A line y = constant (not 0) is parallel to the x-axis and never meets it, so a non-zero constant polynomial **has no zero**.",
+        "A graph that only **touches** the x-axis at a point gives **two equal zeroes** there.",
+        "A perfect square such as (2s − 1)^{2} has two equal zeroes.",
+        "A quadratic with no constant term, ax^{2} + bx, always has **0 as one zero**.",
+        "A quadratic with no x term, ax^{2} + c, has zeroes that **add up to 0**, when it has zeroes.",
+        "Multiplying a polynomial by a non-zero constant does **not** change its zeroes.",
+        "If α + β and αβ are known, every symmetric expression in α and β can be found without finding α and β.",
+        "When a and c have opposite signs, αβ = c ÷ a < 0, so the zeroes have **opposite signs**.",
+        "For a quadratic with rational coefficients, if one zero is 2 + √3, the other is its conjugate **2 − √3**.",
+      ] },
+    ],
+  },
+];

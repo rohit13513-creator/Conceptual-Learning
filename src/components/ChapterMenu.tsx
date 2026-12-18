@@ -30,6 +30,7 @@ export type NotesMenuActions = {
   setPhysicsChapter10: (v: P10) => void;
   setChemChapter10: (v: C10) => void;
   setBioChapter10: (v: B10) => void;
+  setMathsChapter10: (v: 'real' | 'poly') => void;
 };
 
 type Props = {
@@ -51,7 +52,7 @@ type Props = {
 };
 
 export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 'ncert', actions, isLightMode, activeView, activeViews, isClassExempt, studentTrack, openMenu, setOpenMenu }: Props) {
-  const { setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10 } = actions;
+  const { setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10 } = actions;
   // which branch is open (a path such as 'c10>science>physics')
   const [notesPath, setNotesPath] = useState('');
   const notes = mode === 'notes';
@@ -172,7 +173,8 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
         ]) },
         { grade: '10th', ...branch('c10', 'Class 10', [
           branch('c10>maths', 'Maths', [
-            leaf('rn', 'Real Numbers', () => { setPreparingFor('10th'); setQbSubject('maths'); changeView(dest('mathsNotes10')); }),
+            leaf('rn', 'Real Numbers', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('real'); changeView(dest('mathsNotes10')); }),
+            leaf('po', 'Polynomials', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('poly'); changeView(dest('mathsNotes10')); }),
           ]),
           branch('c10>science', 'Science', [
             branch('c10>science>physics', 'Physics', [

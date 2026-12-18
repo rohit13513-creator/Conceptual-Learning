@@ -11,6 +11,7 @@ export interface BankParams {
   genChapter9: string;
   mathsChapter8: string;
   mathsChapter9: string;
+  mathsChapter10: string;
   scienceChapter8: string;
 }
 

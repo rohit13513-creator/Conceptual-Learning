@@ -22,6 +22,7 @@ const NAMES: Record<string, Record<string, string>> = {
   '9th chemistry': { mixtures: 'Exploring Mixtures and their Separation', atom: 'Journey Inside the Atom', bond: 'Atomic Foundations of Matter' },
   '9th biology': { cell: 'Cell', tissues: 'Tissues', diversity: 'Diversity', reproduction: 'Reproduction' },
   '10th physics': { light: 'Light', electricity: 'Electricity', magnetic: 'Magnetic Effects' },
+  '10th maths': { real: 'Real Numbers', poly: 'Polynomials' },
   '10th chemistry': { reactions: 'Chemical Reactions', acids: 'Acids, Bases & Salts', metals: 'Metals & Non-metals', carbon: 'Carbon & its Compounds' },
   '10th biology': {
     'life-processes': 'Life Processes', 'control-coordination': 'Control & Coordination', reproduction: 'How do Organisms Reproduce?',
@@ -30,7 +31,7 @@ const NAMES: Record<string, Record<string, string>> = {
 };
 
 // subjects that have a single chapter, so there is no chapter value to look up
-const SINGLE: Record<string, string> = { '8th physics': 'Light', '10th maths': 'Real Numbers' };
+const SINGLE: Record<string, string> = { '8th physics': 'Light' };
 
 /** picks maps 'class subject' to the chapter currently chosen for it; empty text means there is no chapter to name */
 export function chapterName(grade: string, subject: string, picks: Record<string, string>): string {

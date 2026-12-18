@@ -36,6 +36,7 @@ import { EM_A } from "../data/emNotesA";
 import { EM_B } from "../data/emNotesB";
 import { EM_C } from "../data/emNotesC";
 import { Anim3D } from "./anim/Anim3D";
+import { MathAnim } from "./anim/MathAnim";
 import { PW_A } from "../data/pwNotesA";
 import { PW_B } from "../data/pwNotesB";
 import { PW_C } from "../data/pwNotesC";
@@ -145,6 +146,10 @@ import { SQ_TOPICS } from "../data/sqNotesAll";
 import { QD_TOPICS } from "../data/qdNotesAll";
 import { PA_TOPICS } from "../data/paNotesAll";
 import { DM_TOPICS } from "../data/dmNotesAll";
+import { PY_A } from "../data/pyNotesA";
+import { PY_B } from "../data/pyNotesB";
+import { PY_C } from "../data/pyNotesC";
+import { PY_D } from "../data/pyNotesD";
 import type { CBlock } from "../data/carbonNotesTypes";
 
 // Class X Chemistry notes: "Carbon and its Compounds" and "Acids, Bases and Salts". Simple words, point by point, with clear diagrams.
@@ -199,6 +204,7 @@ const CHAPTERS = {
   magnetic: { topics: [...MAG_A, ...MAG_B, ...MAG_C], title: "Magnetic Effects of Electric Current", mapId: "mg_mindmap", pdfUrl: "/download/downloads/Class-10-Magnetic-Effects-Notes.pdf" as string | undefined, pdfName: "Class-10-Magnetic-Effects-Notes.pdf" },
   harmony: { topics: insertBeforeRevision([...HARM_A, ...HARM_B, ...HARM_C], DF_HARMONY), title: "How Nature Works in Harmony", mapId: "hm_mindmap", pdfUrl: "/download/downloads/Class-8-Science-How-Nature-Works-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-How-Nature-Works-Notes.pdf" },
   realNumbers: { topics: [...RN_A, ...RN_B, ...RN_C, ...RN_D], title: "Real Numbers", mapId: "rn_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Real-Numbers-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Real-Numbers-Notes.pdf" },
+  poly10: { topics: [...PY_A, ...PY_B, ...PY_C, ...PY_D], title: "Polynomials", mapId: "py_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Polynomials-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Polynomials-Notes.pdf" },
   tales8: { topics: [...TD_A, ...TD_B, ...TD_C, ...TD_D, ...TD_E], title: "Tales by Dots and Lines", mapId: "td_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" },
   themes8: { topics: [...GT_A, ...GT_B, ...GT_C, ...GT_D, ...GT_E], title: "Exploring Some Geometric Themes", mapId: "gt_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Geometric-Themes-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Geometric-Themes-Notes.pdf" },
   area8: { topics: [...AREA_A, ...AREA_B, ...AREA_C, ...AREA_D, ...AREA_E], title: "Area", mapId: "area_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Area-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Area-Notes.pdf" },
@@ -239,8 +245,9 @@ const ICONS: Record<string, React.ElementType> = {
   Numbers: ListChecks, "Prime factorisation": ListChecks, "HCF and LCM": ListChecks, "Word problems": ListChecks, "Irrational numbers": ShieldCheck,
   "Early models": Atom, "Gold foil experiment": Zap, "Bohr’s model": Atom, "Subatomic particles": Atom, "Symbols and numbers": ListChecks, "Electrons in shells": Network, Valency: FlaskConical, "Isotopes and isobars": Atom,
   "Elements and compounds": Atom, "Laws of combination": ListChecks, "Covalent bond": Network, "Lewis structures": Atom, "Names and formulae": ListChecks, "Ionic bond": Zap, "Molecular mass": ListChecks,
-  Basics: Sprout, "DNA and variation": Dna, "Asexual reproduction": Sprout, "Vegetative propagation": Leaf, "Sexual reproduction": Network, "Flowering plants": Flower2, Animals: Bug, "Human reproduction": Users, "Reproductive health": ShieldCheck,
-  Microscope: FlaskConical, "Cell theory": Brain, "Cell membrane": Droplets, "Cell wall": ShieldCheck, "Cell types": Dna, Organelles: Network, "Cell division": Recycle, Meristems: Sprout, "Simple tissues": Leaf, Protection: ShieldCheck, Conduction: Droplets, Epithelium: Users, Connective: Network, Muscles: Zap, Nerves: Brain, Skeleton: Users, Totipotency: Flower2,
+  Basics: Sprout, "DNA and variation": Dna, "Asexual reproduction": Sprout, "Vegetative propagation": Leaf, "Sexual reproduction": Network, "Flowering plants": Flower2, Animals: Bug, "Human reproduction": Users, "Reproductive health": ShieldCheck,
+  Microscope: FlaskConical, "Cell theory": Brain, "Cell membrane": Droplets, "Cell wall": ShieldCheck, "Cell types": Dna, Organelles: Network, "Cell division": Recycle, Meristems: Sprout, "Simple tissues": Leaf, Protection: ShieldCheck, Conduction: Droplets, Epithelium: Users, Connective: Network, Muscles: Zap, Nerves: Brain, Skeleton: Users, Totipotency: Flower2,
+  "Polynomial basics": ListChecks, "Value and zero": Sigma, "Graph questions": Network, Factorising: ListChecks, "Zeroes and coefficients": Sigma, "Building polynomials": ListChecks, "Reading the parabola": Network, "Cubic polynomials": Sigma, "Alpha and beta": Sigma, "New polynomials": Recycle, "Unknown coefficient": Brain,
   Classification: Network, "Five kingdoms": Dna, Plants: Leaf, Naming: Sigma, Threats: ShieldCheck,
 };
 
@@ -268,7 +275,7 @@ const Table: React.FC<{ head: string[]; rows: string[][]; light: boolean }> = ({
   <div className={`overflow-x-auto rounded-xl border ${light ? "border-slate-200" : "border-slate-800"}`}>
     <table className="w-full text-left border-collapse min-w-[420px]">
       <thead>
-        <tr className={`text-[12.5px] font-black uppercase tracking-wider ${light ? "bg-slate-800 text-white" : "bg-emerald-950/50 text-emerald-200"}`}>
+        <tr className={`text-[12.5px] font-black uppercase tracking-wider ${light ? "" : "bg-emerald-950/50 text-emerald-200"}`} style={light ? { backgroundColor: "#d1fae5", color: "#064e3b" } : undefined}>
           {head.map((h, i) => <th key={i} className="px-3 py-2 align-top">{rich(h)}</th>)}
         </tr>
       </thead>
@@ -296,7 +303,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
     case "ul": return <ul className="list-disc pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ul>;
     case "ol": return <ol className="list-decimal pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ol>;
     case "table": return <Table head={b.head} rows={b.rows} light={light} />;
-    case "anim": return <Anim3D id={b.id} />;
+    case "anim": return b.id.startsWith("py-") ? <MathAnim id={b.id} /> : <Anim3D id={b.id} />;
     case "dia": return <div className="flex justify-center"><Dia id={b.id} /></div>;
     case "dias": return <div className="flex flex-wrap justify-center gap-4">{b.ids.map((id) => <Dia key={id} id={id} max={b.ids.length > 2 ? 300 : 400} />)}</div>;
     case "mindmap": return <div className="overflow-x-auto"><div className="min-w-[760px]"><Dia id={mapId} max={1000} /></div></div>;
@@ -356,7 +363,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" | "sv9" | "pm9" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "poly10" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" | "sv9" | "pm9" }) {
   const CH = CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
@@ -379,7 +386,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
 
       <aside className={`hidden md:flex md:w-80 shrink-0 flex-col overflow-y-auto select-none ${isLightMode ? "bg-white border-r border-slate-200" : "bg-[#0d1424] border-r border-[#1e293b]"}`}>
         <div className={`p-4 border-b ${isLightMode ? "border-slate-200" : "border-slate-800"}`}>
-          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "sv9" || chapter === "pm9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
+          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "poly10" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "sv9" || chapter === "pm9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
           {CH.pdfUrl && <DownloadNotesLink href={CH.pdfUrl} fileName={CH.pdfName} isLightMode={isLightMode} />}
         </div>
         <nav className="flex-1 p-2 space-y-1">
@@ -395,7 +402,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
       <main className={`flex-1 overflow-y-auto px-5 py-8 md:px-10 ${isLightMode ? "bg-white" : "bg-[#060b14]"}`} id="learn-carbon-main">
         <style dangerouslySetInnerHTML={{ __html: `
           #learn-carbon-main p, #learn-carbon-main li, #learn-carbon-main span, #learn-carbon-main td, #learn-carbon-main div:not(.bg-white) { color: ${isLightMode ? "#334155" : "#f1f5f9"}; }
-          #learn-carbon-main th { color: ${isLightMode ? "#ffffff" : "#a7f3d0"}; }
+          #learn-carbon-main th { color: ${isLightMode ? "#064e3b" : "#a7f3d0"}; }
           #learn-carbon-main b, #learn-carbon-main strong, #learn-carbon-main h1, #learn-carbon-main h2, #learn-carbon-main h3, #learn-carbon-main h4, #learn-carbon-main h5 { color: ${isLightMode ? "#0f172a" : "#ffffff"}; }
           #learn-carbon-main .bg-white, #learn-carbon-main .bg-white * { color: inherit; }
           #learn-carbon-main figure figcaption { color: #475569; }
