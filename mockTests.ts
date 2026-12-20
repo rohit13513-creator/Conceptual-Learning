@@ -109,6 +109,9 @@ export const MOCK_TESTS: MockTest[] = [
     startTime: "16:00",
     durationMinutes: 150,
     maxMarks: 80,
+    paperFile: "mock-x-maths-3-paper.pdf",
+    keyFile: "mock-x-maths-3-key.pdf",
+    solutionsFile: "mock-x-maths-3-solutions.pdf",
   },
 ];
 
