@@ -1,5 +1,6 @@
 import React from 'react';
 import { TRI_SCENES } from './triScenes';
+import { SK_SCENES } from './skScenes';
 
 // The moving graphs for Class X Maths "Polynomials". Each scene draws one frame for a time t between 0 and 1 and says, in
 // words below the picture, what that frame shows. Every point is worked out from the polynomial itself.
@@ -233,5 +234,6 @@ const shift: MathScene = {
 
 export const MATH_SCENES: Record<string, MathScene> = {
   ...TRI_SCENES,
+  ...SK_SCENES,
   'py-walk': walk, 'py-cases': cases, 'py-kp': sameZeroes, 'py-cubic': cubic, 'py-mirror': mirror, 'py-tiles': tiles, 'py-shift': shift,
 };

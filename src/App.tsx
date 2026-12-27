@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallba
 import { M9N, type M9NewKey } from './data/m9Chapters';
 import { S9, s9Of } from './data/s9Chapters';
 import ChapterMenu from './components/ChapterMenu';
+import type { SainikPart, SainikTopicKey } from './data/sainik/topics';
 import { chapterName } from './data/chapterNames';
 import { mt, powers } from './components/MathText';
 import { setDownloadAccess } from './utils/downloadAccess';
@@ -27,6 +28,7 @@ const Quiz = lazyView(() => import('./components/Quiz').then((m) => ({ default: 
 const LearnOptics = lazyView(() => import('./components/LearnOptics').then((m) => ({ default: m.LearnOptics })));
 const GradePdfNotes = lazyView(() => import('./components/GradePdfNotes'));
 const LearnChemistry = lazyView(() => import('./components/LearnChemistry'));
+const SainikHub = lazyView(() => import('./components/SainikHub').then((m) => ({ default: m.SainikHub })));
 const LearnCarbon10 = lazyView(() => import('./components/LearnCarbon10').then((m) => ({ default: m.LearnCarbon10 })));
 const LearnBiology = lazyView(() => import('./components/LearnBiology').then((m) => ({ default: m.LearnBiology })));
 const LearnBiology10 = lazyView(() => import('./components/LearnBiology10').then((m) => ({ default: m.LearnBiology10 })));
@@ -479,15 +481,23 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
     }
   }, [isLightMode]);
 
-  const [activeView, setActiveView] = useState<'hub' | 'simulator' | 'chemSim' | 'kyc' | 'learn' | 'chemNotes' | 'chemNotes9' | 'bioNotes' | 'bioNotes10' | 'physicsNotes9' | 'foundationsNotes9' | 'mathsNotes9' | 'mathsNotes8' | 'mathsNotes10' | 'scienceNotes8' | 'canadianNotes' | 'ncert' | 'qbank' | 'competitive' | 'admin' | 'assessment' | 'portal' | 'about' | 'classUnavailable' | 'homework' | 'homeworkGuidelines' | 'revision' | 'ncertDownloads' | 'startStudying' | 'latestNews' | 'profile' | 'forum' | 'feedback'>('hub');
-  const [viewHistory, setViewHistory] = useState<('hub' | 'simulator' | 'chemSim' | 'kyc' | 'learn' | 'chemNotes' | 'chemNotes9' | 'bioNotes' | 'physicsNotes9' | 'foundationsNotes9' | 'mathsNotes9' | 'mathsNotes8' | 'mathsNotes10' | 'scienceNotes8' | 'canadianNotes' | 'ncert' | 'qbank' | 'competitive' | 'admin' | 'assessment' | 'portal' | 'about' | 'classUnavailable' | 'homework' | 'homeworkGuidelines' | 'revision' | 'ncertDownloads' | 'startStudying' | 'latestNews' | 'profile' | 'forum' | 'feedback')[]>(['hub']);
+  const [activeView, setActiveView] = useState<'hub' | 'simulator' | 'chemSim' | 'kyc' | 'learn' | 'chemNotes' | 'chemNotes9' | 'bioNotes' | 'bioNotes10' | 'physicsNotes9' | 'foundationsNotes9' | 'mathsNotes9' | 'mathsNotes8' | 'mathsNotes10' | 'scienceNotes8' | 'canadianNotes' | 'ncert' | 'qbank' | 'competitive' | 'admin' | 'assessment' | 'portal' | 'about' | 'classUnavailable' | 'homework' | 'homeworkGuidelines' | 'revision' | 'ncertDownloads' | 'startStudying' | 'latestNews' | 'profile' | 'forum' | 'feedback' | 'sainik'>('hub');
+  const [viewHistory, setViewHistory] = useState<('hub' | 'simulator' | 'chemSim' | 'kyc' | 'learn' | 'chemNotes' | 'chemNotes9' | 'bioNotes' | 'physicsNotes9' | 'foundationsNotes9' | 'mathsNotes9' | 'mathsNotes8' | 'mathsNotes10' | 'scienceNotes8' | 'canadianNotes' | 'ncert' | 'qbank' | 'competitive' | 'admin' | 'assessment' | 'portal' | 'about' | 'classUnavailable' | 'homework' | 'homeworkGuidelines' | 'revision' | 'ncertDownloads' | 'startStudying' | 'latestNews' | 'profile' | 'forum' | 'feedback' | 'sainik')[]>(['hub']);
 
-  const changeView = (newView: 'hub' | 'simulator' | 'chemSim' | 'kyc' | 'learn' | 'chemNotes' | 'chemNotes9' | 'bioNotes' | 'bioNotes10' | 'physicsNotes9' | 'foundationsNotes9' | 'mathsNotes9' | 'mathsNotes8' | 'mathsNotes10' | 'scienceNotes8' | 'canadianNotes' | 'ncert' | 'qbank' | 'competitive' | 'admin' | 'assessment' | 'portal' | 'about' | 'classUnavailable' | 'homework' | 'homeworkGuidelines' | 'revision' | 'ncertDownloads' | 'startStudying' | 'latestNews' | 'profile' | 'forum' | 'feedback') => {
+  const changeView = (newView: 'hub' | 'simulator' | 'chemSim' | 'kyc' | 'learn' | 'chemNotes' | 'chemNotes9' | 'bioNotes' | 'bioNotes10' | 'physicsNotes9' | 'foundationsNotes9' | 'mathsNotes9' | 'mathsNotes8' | 'mathsNotes10' | 'scienceNotes8' | 'canadianNotes' | 'ncert' | 'qbank' | 'competitive' | 'admin' | 'assessment' | 'portal' | 'about' | 'classUnavailable' | 'homework' | 'homeworkGuidelines' | 'revision' | 'ncertDownloads' | 'startStudying' | 'latestNews' | 'profile' | 'forum' | 'feedback' | 'sainik') => {
     setViewHistory(prev => {
       if (prev[prev.length - 1] === newView) return prev;
       return [...prev, newView];
     });
     setActiveView(newView);
+  };
+
+  // The Sainik School / RMS section: `start` is the topic and part chosen in a menu (null shows the topic list), and
+  // `visit` re-opens the section afresh each time it is chosen.
+  const [sainik, setSainik] = useState<{ start: { topic: SainikTopicKey; part: SainikPart } | null; visit: number }>({ start: null, visit: 0 });
+  const openSainik = (topic?: SainikTopicKey, part?: SainikPart) => {
+    setSainik((s) => ({ start: topic && part ? { topic, part } : null, visit: s.visit + 1 }));
+    changeView('sainik');
   };
 
   const goBack = () => {
@@ -526,7 +536,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   // test accounts are exempt so they can freely QA any class's material.
   const CLASS_EXEMPT_EMAILS = [...ADMIN_EMAILS, 'test@rayoptica.com'];
   const isClassExempt = !user || CLASS_EXEMPT_EMAILS.includes(user.email);
-  const CLASS_TRACK_MAP: Record<string, '8th' | '9th' | '10th' | '12th' | 'canadian' | 'unavailable'> = {
+  const CLASS_TRACK_MAP: Record<string, '8th' | '9th' | '10th' | '12th' | 'canadian' | 'sainik' | 'unavailable'> = {
     // Canadian-board students are stored with student_class "Canadian". Their track is deliberately
     // separate from 8th/9th/10th so they never see another class's notes/homework, and so "All
     // Classes" homework (which is for the Indian-board classes) does not reach them.
@@ -536,6 +546,10 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
     'X': '10th',
     'XI': 'unavailable',
     'XII': '12th',
+    // Sainik School / RMS entrance students (Class 4, 5 or 6) have their own section and see no school class.
+    'IV': 'sainik',
+    'V': 'sainik',
+    'VI': 'sainik',
   };
   // Must mirror DEADLINE_TIME_BY_CLASS in server.ts exactly -- this is display-only text shown
   // while posting an assignment, and a stale mismatch here is what caused the admin panel to show
@@ -547,10 +561,11 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
     '12th': '6:45 PM',
     'canadian': '7:30 PM (Windsor time)',
   };
-  const studentTrack: '8th' | '9th' | '10th' | '12th' | 'canadian' | 'unavailable' | null = isClassExempt
+  const studentTrack: '8th' | '9th' | '10th' | '12th' | 'canadian' | 'sainik' | 'unavailable' | null = isClassExempt
     ? null
     : (CLASS_TRACK_MAP[user?.studentClass || ''] || 'unavailable');
   const isCanadianStudent = studentTrack === 'canadian';
+  const isSainikStudent = studentTrack === 'sainik';
   // Only offline (classroom) students and the teacher may see Download PDF options; online students may not.
   const canDownloadPdf = !!user && user.studentType !== 'online';
   useLayoutEffect(() => { setDownloadAccess(canDownloadPdf); }, [canDownloadPdf]);
@@ -589,7 +604,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   const [regWhatsappSameAsPhone, setRegWhatsappSameAsPhone] = useState(true);
   const [regPassword, setRegPassword] = useState('');
   const [regPhoneOtp, setRegPhoneOtp] = useState('');
-  const [regStudentClass, setRegStudentClass] = useState<'VIII' | 'IX' | 'X' | 'XI' | 'XII'>('X');
+  const [regStudentClass, setRegStudentClass] = useState<'IV' | 'V' | 'VI' | 'VIII' | 'IX' | 'X' | 'XI' | 'XII'>('X');
   const [regStudentType, setRegStudentType] = useState<'offline' | 'online'>('offline');
   const [regBoard, setRegBoard] = useState<'CBSE' | 'ICSE' | 'Canadian'>('CBSE');
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -1238,7 +1253,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   const [announcementsLoading, setAnnouncementsLoading] = useState(false);
   const [announceTitle, setAnnounceTitle] = useState('');
   const [announceMessage, setAnnounceMessage] = useState('');
-  const [announceTargetClass, setAnnounceTargetClass] = useState<'All' | '8th' | '9th' | '10th' | '12th'>('All');
+  const [announceTargetClass, setAnnounceTargetClass] = useState<'All' | '8th' | '9th' | '10th' | '12th' | 'sainik'>('All');
   const [announceUploading, setAnnounceUploading] = useState(false);
   const [announceError, setAnnounceError] = useState<string | null>(null);
   const [announceSuccess, setAnnounceSuccess] = useState<string | null>(null);
@@ -2307,7 +2322,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
     return assignments
       // Canadian-board students only ever see homework posted specifically for them: "All" is the
       // Indian-board classes' homework.
-      .filter(a => isCanadianStudent ? a.targetClass === 'canadian' : (a.targetClass === 'All' || isClassExempt || a.targetClass === studentTrack))
+      .filter(a => isCanadianStudent ? a.targetClass === 'canadian' : isSainikStudent ? a.targetClass === 'sainik' : (a.targetClass === 'All' || isClassExempt || a.targetClass === studentTrack))
       .sort((a, b) => new Date(b.assignedDate).getTime() - new Date(a.assignedDate).getTime())
       .slice(0, 10);
   }, [assignments, isClassExempt, studentTrack]);
@@ -2315,7 +2330,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   // Every question sheet ever posted for this student's class, newest first (the list above only shows the latest ten).
   const allAssignmentsForStudent = useMemo(() => {
     return assignments
-      .filter(a => isCanadianStudent ? a.targetClass === 'canadian' : (a.targetClass === 'All' || isClassExempt || a.targetClass === studentTrack))
+      .filter(a => isCanadianStudent ? a.targetClass === 'canadian' : isSainikStudent ? a.targetClass === 'sainik' : (a.targetClass === 'All' || isClassExempt || a.targetClass === studentTrack))
       .slice()
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }, [assignments, isClassExempt, studentTrack, isCanadianStudent]);
@@ -3210,6 +3225,18 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
     { id: 'Biology', icon: Dna, color: 'from-green-500/20 to-lime-600/20 border-green-400 text-green-400' },
   ];
 
+  // The way into the Sainik School / RMS course from the home page (its students, and the teacher).
+  const sainikCard = (
+    <button type="button" onClick={() => openSainik()} className="w-full flex items-center gap-4 p-6 sm:p-7 rounded-3xl text-left cursor-pointer bg-gradient-to-br from-emerald-700 to-teal-600 hover:brightness-110 transition">
+      <span className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-white/20"><GraduationCap className="w-7 h-7 text-white" /></span>
+      <span className="flex-1">
+        <span className="block text-lg sm:text-xl font-black tracking-tight text-white">Sainik School and RMS</span>
+        <span className="block text-xs sm:text-sm font-medium text-white">Class 6 entrance preparation: maths notes, question bank and self assessment</span>
+      </span>
+      <ChevronRight className="w-6 h-6 shrink-0 text-white" />
+    </button>
+  );
+
   // For online (self-study) students, the home page shows their class's subjects directly --
   // no homework boxes, since homework is only assigned to offline (regular class) students.
   const onlineHomeClass: '8th' | '9th' | '10th' | null =
@@ -3219,7 +3246,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   // class instead of the hardcoded '10th' default -- this only sets the default; class-locked nav
   // below prevents them from ever switching it to another class.
   useEffect(() => {
-    if (!isClassExempt && studentTrack && studentTrack !== 'unavailable') {
+    if (!isClassExempt && studentTrack && studentTrack !== 'unavailable' && studentTrack !== 'sainik') {
       setPreparingFor(studentTrack);
     }
   }, [user]);
@@ -3627,6 +3654,11 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                   <option value="X">Class X</option>
                   <option value="XI">Class XI</option>
                   <option value="XII">Class XII</option>
+                  <optgroup label="Sainik School and RMS (Class 6 entrance)">
+                    <option value="IV">Sainik / RMS: I am in Class 4</option>
+                    <option value="V">Sainik / RMS: I am in Class 5</option>
+                    <option value="VI">Sainik / RMS: I am in Class 6</option>
+                  </optgroup>
                 </select>
               </div>
               )}
@@ -3914,7 +3946,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
           <ChapterMenu menuId="notes" title="Notes" icon={<BookOpen className="w-3.5 h-3.5" />} mode="notes" activeViews={['learn', 'chemNotes', 'chemNotes9', 'bioNotes', 'bioNotes10', 'physicsNotes9', 'foundationsNotes9', 'mathsNotes8', 'mathsNotes9', 'mathsNotes10', 'scienceNotes8', 'canadianNotes', 'competitive']}
             isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
             openMenu={openMenu} setOpenMenu={setOpenMenu}
-            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10 }}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10, openSainik }}
           />
 
           {/* Tab 3: Simulator Dropdown */}
@@ -3976,29 +4008,31 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
             )}
           </div>
 
-          {/* Tab 4: Solve NCERT (class-locked) -- same tree as Notes */}
+          {/* Tab 4: Solve NCERT (class-locked) -- same tree as Notes. The Sainik / RMS course has no NCERT section. */}
+          {!isSainikStudent && (
           <ChapterMenu menuId="ncert" title="NCERT Solved" icon={<FileText className="w-3.5 h-3.5" />} mode="practice" practiceView="ncert" activeViews={['ncert']}
             isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
             openMenu={openMenu} setOpenMenu={setOpenMenu}
-            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10 }}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10, openSainik }}
           />
+          )}
 
           {/* Tab 5: Question Bank (class-locked) */}
           <ChapterMenu menuId="qbank" title="Question Bank" icon={<HelpCircle className="w-3.5 h-3.5" />} mode="practice" practiceView="qbank" activeViews={['qbank']}
             isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
             openMenu={openMenu} setOpenMenu={setOpenMenu}
-            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10 }}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10, openSainik }}
           />
 
           {/* Tab 6: Self assessment (class-locked) */}
           <ChapterMenu menuId="assessment" title="Self assessment" icon={<GraduationCap className="w-3.5 h-3.5 text-cyan-500" />} mode="practice" practiceView="assessment" activeViews={['assessment']}
             isLightMode={isLightMode} activeView={activeView} isClassExempt={isClassExempt} studentTrack={studentTrack}
             openMenu={openMenu} setOpenMenu={setOpenMenu}
-            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10 }}
+            actions={{ setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10, openSainik }}
           />
 
           {/* Tab: Homework Upload -- not applicable to online (self-study) students */}
-          {user.studentType !== 'online' && (
+          {user.studentType !== 'online' && !isSainikStudent && (
             <button
               onClick={() => { changeView('homework'); setOpenMenu(null); }}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
@@ -4013,7 +4047,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
           )}
 
           {/* Tab: Revision -- available to every student (online and offline) and to admin, unlike Homework */}
-          <button
+          {!isSainikStudent && (<button
             onClick={() => { changeView('revision'); setOpenMenu(null); }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeView === 'revision'
@@ -4023,10 +4057,10 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Revision</span>
-          </button>
+          </button>)}
 
           {/* Tab: Download NCERT -- chapter-wise textbook PDFs for the student's own class (offline students and the teacher only) */}
-          {canDownloadPdf && (<button
+          {canDownloadPdf && !isSainikStudent && (<button
             onClick={() => { changeView('ncertDownloads'); setOpenMenu(null); }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               activeView === 'ncertDownloads'
@@ -5012,6 +5046,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
             <HomeHero firstName={user.name.split(' ')[0]} studentClass={user.studentClass} studentType="online" subtitle="Online student: study at your own pace. No homework is assigned to you." />
 
+            {(isSainikStudent || isClassExempt) && sainikCard}
+
             {/* Latest Updates box */}
             <div className={`border rounded-2xl p-5 shadow-lg flex flex-col ${isLightMode ? 'bg-white border-slate-200' : 'bg-slate-900/60 border-slate-800'}`}>
               <h2 className={`text-sm font-black flex items-center gap-2 ${isLightMode ? 'text-slate-900' : 'text-white'}`}>
@@ -5038,6 +5074,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
             {user && <MockTestSeries token={user.token} isLightMode={isLightMode} />}
 
+            {!isSainikStudent && (<>
             {/* Revision box -- available to every student regardless of online/offline */}
             <button
               onClick={() => changeView('revision')}
@@ -5105,6 +5142,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                 )}
               </div>
             )}
+            </>)}
 
           </div>
         </div>
@@ -5130,8 +5168,10 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               <ChevronRight className="w-6 h-6 shrink-0 opacity-80 group-hover:translate-x-1 transition-transform" />
             </button>)}
 
+            {(isSainikStudent || isClassExempt) && sainikCard}
+
             {/* Start Studying -- primary call to action (not for Canadian-board students, whose notes are provided separately) */}
-            {!isCanadianStudent && (<button
+            {!isCanadianStudent && !isSainikStudent && (<button
               onClick={() => { setStudyingClass(null); setUnderConstructionSubject(null); changeView('startStudying'); }}
               className={`w-full flex items-center gap-4 p-6 sm:p-7 rounded-3xl border text-left transition duration-200 cursor-pointer relative overflow-hidden group ${
                 isLightMode
@@ -5149,7 +5189,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               <ChevronRight className="w-6 h-6 shrink-0 opacity-80 group-hover:translate-x-1 transition-transform" />
             </button>)}
 
-            <div className={`grid grid-cols-1 gap-5 ${isCanadianStudent ? '' : 'lg:grid-cols-2'}`}>
+            <div className={`grid grid-cols-1 gap-5 ${isCanadianStudent || isSainikStudent ? '' : 'lg:grid-cols-2'}`}>
 
               {/* Latest Updates box -- every student, Canadian-board students included (they only receive updates posted for them) */}
               {(<div className={`border rounded-2xl p-5 shadow-lg flex flex-col ${isLightMode ? 'bg-white border-slate-200' : 'bg-slate-900/60 border-slate-800'}`}>
@@ -5176,7 +5216,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               </div>)}
 
               {/* Homework Assigned box */}
-              <div className={`border rounded-2xl p-5 shadow-lg flex flex-col ${isLightMode ? 'bg-white border-slate-200' : 'bg-slate-900/60 border-slate-800'}`}>
+              {!isSainikStudent && (<div className={`border rounded-2xl p-5 shadow-lg flex flex-col ${isLightMode ? 'bg-white border-slate-200' : 'bg-slate-900/60 border-slate-800'}`}>
                 <h2 className={`text-sm font-black flex items-center gap-2 ${isLightMode ? 'text-slate-900' : 'text-white'}`}>
                   <FileText className="w-4 h-4 text-amber-400" /> Homework Assigned
                 </h2>
@@ -5216,13 +5256,13 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                 <button onClick={() => changeView('homework')} className={`mt-2 text-[11px] font-black self-start cursor-pointer ${isLightMode ? 'text-cyan-700 hover:text-cyan-900' : 'text-cyan-400 hover:text-cyan-300'}`}>
                   View all homework →
                 </button>
-              </div>
+              </div>)}
             </div>
 
             {/* Class X Mock Test Series -- below Latest Updates and Homework Assigned */}
             {user && <MockTestSeries token={user.token} isLightMode={isLightMode} />}
 
-            {user && !ADMIN_EMAILS.includes(user.email) && !isCanadianStudent && (
+            {user && !ADMIN_EMAILS.includes(user.email) && !isCanadianStudent && !isSainikStudent && (
               <HomeworkLeaderboard isLightMode={isLightMode} token={user.token} currentUserEmail={user.email} />
             )}
             {/* Admin has no student_class of its own, so it sees all three classes here instead of
@@ -5253,7 +5293,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
             )}
 
             {/* Revision box -- separate from admin-posted Homework, student-initiated on their own syllabus */}
-            {!isCanadianStudent && (<button
+            {!isCanadianStudent && !isSainikStudent && (<button
               onClick={() => changeView('revision')}
               className={`w-full flex items-center gap-3 p-5 rounded-2xl border text-left transition duration-200 cursor-pointer bg-gradient-to-br ${isLightMode ? 'from-cyan-50 to-blue-50 border-cyan-300' : 'from-cyan-500/10 to-blue-600/10 border-cyan-500/30'}`}
             >
@@ -5264,10 +5304,10 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
               </div>
               <ChevronRight className={`w-5 h-5 shrink-0 ${isLightMode ? 'text-slate-400' : 'text-slate-500'}`} />
             </button>)}
-            {user && !isCanadianStudent && <RevisionLeaderboard isLightMode={isLightMode} token={user.token} currentUserEmail={user.email} />}
+            {user && !isCanadianStudent && !isSainikStudent && <RevisionLeaderboard isLightMode={isLightMode} token={user.token} currentUserEmail={user.email} />}
 
             {/* Download NCERT box */}
-            {canDownloadPdf && !isCanadianStudent && (<button
+            {canDownloadPdf && !isCanadianStudent && !isSainikStudent && (<button
               onClick={() => changeView('ncertDownloads')}
               className={`w-full flex items-center gap-3 p-5 rounded-2xl border text-left transition duration-200 cursor-pointer bg-gradient-to-br ${isLightMode ? 'from-slate-50 to-slate-100 border-slate-300' : 'from-slate-800/40 to-slate-900/40 border-slate-700'}`}
             >
@@ -5481,6 +5521,13 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
       {/* ── CANADIAN MATHS NOTES ── */}
       {activeView === 'canadianNotes' && (
         <LearnCanadianMaths isLightMode={isLightMode} onBack={() => changeView('hub')} />
+      )}
+
+      {/* ── SAINIK SCHOOL / RMS COURSE ── */}
+      {activeView === 'sainik' && (isSainikStudent || isClassExempt) && (
+        <div className="flex-1 flex flex-col overflow-hidden h-full">
+          <SainikHub key={sainik.visit} isLightMode={isLightMode} start={sainik.start} onBack={() => changeView('hub')} />
+        </div>
       )}
 
       {/* ── 1.1B CLASS CONTENT NOT YET AVAILABLE VIEW ── */}
@@ -8653,6 +8700,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
                         <option value="9th">Class 9th</option>
                         <option value="10th">Class 10th</option>
                         <option value="12th">Class 12th / Competitions</option>
+                        <option value="sainik">Sainik School / RMS</option>
                       </select>
                     </div>
                     <div className="space-y-1">

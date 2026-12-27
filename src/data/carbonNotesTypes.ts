@@ -13,7 +13,7 @@ export type CBlock =
   | { t: "act"; title: string; steps: string[]; see: string[]; why: string[] }
   | { t: "eq"; lines: string[] }
   | { t: "qa"; title?: string; items: [string, string][] }
-  | { t: "ex"; title: string; q: string; steps: string[]; ans: string } // a solved example
+  | { t: "ex"; title: string; q: string; steps: string[]; ans: string; opts?: string[]; hide?: boolean } // a solved example; with hide, the solution opens on a button
   | { t: "anim"; id: string } // a silent 3D animation (src/components/anim)
   | { t: "mindmap" };
 

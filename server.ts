@@ -2095,6 +2095,10 @@ const CANADIAN_CLASS = "Canadian";
 const CANADIAN_TARGET = "canadian";
 const CLASS_TO_TARGET: Record<string, string> = { VIII: "8th", IX: "9th", X: "10th", XII: "12th" };
 const TARGET_TO_LABEL: Record<string, string> = { "8th": "VIII", "9th": "IX", "10th": "X", "12th": "XII" };
+// Sainik School / RMS (Class VI entrance) students are in Class IV, V or VI. Like Canadian students they are kept
+// out of CLASS_TO_TARGET: "All Classes" homework is for Classes VIII to XII and must not reach them.
+const SAINIK_CLASSES = ["IV", "V", "VI"];
+const SAINIK_TARGET = "sainik";
 
 function mapAnnouncementRow(row: any): Announcement {
   return {
@@ -8262,7 +8266,7 @@ function buildApp(): express.Express {
     const isCanadianBoard = board === "Canadian" || requestedClass === "Canadian";
     const studentClass = isCanadianBoard ? "Canadian" : requestedClass;
     const studentType = isCanadianBoard ? "offline" : requestedType;
-    if (!isCanadianBoard && studentClass !== undefined && !["VIII", "IX", "X", "XI", "XII"].includes(studentClass)) {
+    if (!isCanadianBoard && studentClass !== undefined && ![...SAINIK_CLASSES, "VIII", "IX", "X", "XI", "XII"].includes(studentClass)) {
       return res.status(400).json({ error: "Please choose a valid class." });
     }
     const boardLabel = isCanadianBoard ? "Canadian Board" : (board === "ICSE" ? "ICSE" : "CBSE");
@@ -10827,6 +10831,8 @@ ${keptNote}` : keptNote;
       const cls = me?.student_class as string | undefined;
       if (cls === "Canadian") {
         visibleRows = visibleRows.filter((r: any) => r.target_class === "canadian");
+      } else if (cls && SAINIK_CLASSES.includes(cls)) {
+        visibleRows = visibleRows.filter((r: any) => r.target_class === SAINIK_TARGET);
       } else if (cls && CLASS_TO_TARGET[cls]) {
         visibleRows = visibleRows.filter((r: any) => r.target_class === "All" || r.target_class === CLASS_TO_TARGET[cls]);
       }

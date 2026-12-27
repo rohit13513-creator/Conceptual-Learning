@@ -154,7 +154,7 @@ import { TRI_A } from "../data/triNotesA";
 import { TRI_B } from "../data/triNotesB";
 import { TRI_C } from "../data/triNotesC";
 import { TRI_D } from "../data/triNotesD";
-import type { CBlock } from "../data/carbonNotesTypes";
+import type { CBlock, CTopic } from "../data/carbonNotesTypes";
 
 // Class X Chemistry notes: "Carbon and its Compounds" and "Acids, Bases and Salts". Simple words, point by point, with clear diagrams.
 // Both chapters use the same screen; the chapter prop chooses the topics, the title, the mind map and the PDF (if there is one).
@@ -301,6 +301,23 @@ const Dia: React.FC<{ id: string; max?: number }> = ({ id, max = 480 }) => {
   return scene ? <SceneFigure scene={scene} max={max} /> : null;
 };
 
+/** a solved example; with options and `hide`, the child tries first and opens the solution */
+const Example: React.FC<{ b: Extract<CBlock, { t: "ex" }> }> = ({ b }) => {
+  const [open, setOpen] = useState(!b.hide);
+  return (
+    <div className="bg-emerald-950/25 border border-emerald-500/25 p-4 rounded-xl space-y-2.5">
+      <div className="flex items-center gap-2"><Lightbulb className="w-4 h-4 text-emerald-400" /><h4 className="text-sm font-black uppercase tracking-wider text-emerald-300">{b.title}</h4></div>
+      <p className="text-[14.5px] font-bold leading-relaxed">{rich(b.q)}</p>
+      {b.opts && <ul className="grid sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[14px] font-semibold leading-relaxed">{b.opts.map((o, i) => <li key={i}>({"abcd"[i]}) {rich(o)}</li>)}</ul>}
+      {b.hide && <button type="button" onClick={() => setOpen(!open)} className="px-3 py-1.5 rounded-lg border border-emerald-500/40 text-[13px] font-black cursor-pointer">{open ? "Hide solution" : "Show solution"}</button>}
+      {open && <>
+        <ol className="list-decimal pl-5 text-[14px] font-semibold leading-loose space-y-1">{b.steps.map((st, i) => <li key={i}>{rich(st)}</li>)}</ol>
+        {b.ans && <p className="text-sm font-black rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-3 py-2">Answer: {rich(b.ans)}</p>}
+      </>}
+    </div>
+  );
+};
+
 const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, light, mapId }) => {
   switch (b.t) {
     case "p": return <p className="text-sm font-semibold leading-relaxed">{rich(b.s)}</p>;
@@ -308,7 +325,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
     case "ul": return <ul className="list-disc pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ul>;
     case "ol": return <ol className="list-decimal pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ol>;
     case "table": return <Table head={b.head} rows={b.rows} light={light} />;
-    case "anim": return b.id.startsWith("py-") || b.id.startsWith("tr-") ? <MathAnim id={b.id} /> : <Anim3D id={b.id} />;
+    case "anim": return b.id.startsWith("py-") || b.id.startsWith("tr-") || b.id.startsWith("sk-") ? <MathAnim id={b.id} /> : <Anim3D id={b.id} />;
     case "dia": return <div className="flex justify-center"><Dia id={b.id} /></div>;
     case "dias": return <div className="flex flex-wrap justify-center gap-4">{b.ids.map((id) => <Dia key={id} id={id} max={b.ids.length > 2 ? 300 : 400} />)}</div>;
     case "mindmap": return <div className="overflow-x-auto"><div className="min-w-[760px]"><Dia id={mapId} max={1000} /></div></div>;
@@ -346,14 +363,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
         </div>
       </div>
     );
-    case "ex": return (
-      <div className="bg-emerald-950/25 border border-emerald-500/25 p-4 rounded-xl space-y-2.5">
-        <div className="flex items-center gap-2"><Lightbulb className="w-4 h-4 text-emerald-400" /><h4 className="text-sm font-black uppercase tracking-wider text-emerald-300">{b.title}</h4></div>
-        <p className="text-[14.5px] font-bold leading-relaxed">{rich(b.q)}</p>
-        <ol className="list-decimal pl-5 text-[14px] font-semibold leading-loose space-y-1">{b.steps.map((st, i) => <li key={i}>{rich(st)}</li>)}</ol>
-        <p className="text-sm font-black rounded-lg border border-emerald-500/30 bg-emerald-950/30 px-3 py-2">Answer: {rich(b.ans)}</p>
-      </div>
-    );
+    case "ex": return <Example b={b} />;
     case "qa": return (
       <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-3">
         <div className="flex items-center gap-2"><MessageCircleQuestion className="w-5 h-5 text-emerald-400" /><h4 className="text-sm font-black uppercase tracking-wider">{b.title || "Check yourself"}</h4></div>
@@ -368,8 +378,8 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon" }: { isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "poly10" | "tri10" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" | "sv9" | "pm9" }) {
-  const CH = CHAPTERS[chapter];
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon", custom, completeLabel = "Go to Solved Questions" }: { custom?: { topics: CTopic[]; title: string; mapId: string; pdfUrl?: string; pdfName: string }; completeLabel?: string; isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "poly10" | "tri10" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" | "sv9" | "pm9" }) {
+  const CH = custom ?? CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
   const idx = Math.max(0, TOPICS.findIndex((t) => t.id === activeId));
@@ -391,7 +401,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
 
       <aside className={`hidden md:flex md:w-80 shrink-0 flex-col overflow-y-auto select-none ${isLightMode ? "bg-white border-r border-slate-200" : "bg-[#0d1424] border-r border-[#1e293b]"}`}>
         <div className={`p-4 border-b ${isLightMode ? "border-slate-200" : "border-slate-800"}`}>
-          <div className="flex items-center gap-2">{chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "poly10" || chapter === "tri10" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "sv9" || chapter === "pm9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
+          <div className="flex items-center gap-2">{custom || chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "poly10" || chapter === "tri10" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "sv9" || chapter === "pm9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
           {CH.pdfUrl && <DownloadNotesLink href={CH.pdfUrl} fileName={CH.pdfName} isLightMode={isLightMode} />}
         </div>
         <nav className="flex-1 p-2 space-y-1">
@@ -430,7 +440,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
             {idx < TOPICS.length - 1
               ? <button onClick={() => go(TOPICS[idx + 1].id)} className={navBtn}>Next Topic<ChevronRight className="w-3 h-3" /></button>
               : onCompleteNotes
-                ? <button onClick={onCompleteNotes} className={navBtn}>Go to Solved Questions<ChevronRight className="w-3 h-3" /></button>
+                ? <button onClick={onCompleteNotes} className={navBtn}>{completeLabel}<ChevronRight className="w-3 h-3" /></button>
                 : onBack && <button onClick={onBack} className={navBtn}>Back to Home<ChevronRight className="w-3 h-3" /></button>}
           </div>
         </div>

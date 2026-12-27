@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import type { M9NewKey } from '../data/m9Chapters';
 import { ChevronDown, ChevronRight } from 'lucide-react';
+import { SAINIK_TOPICS, type SainikPart, type SainikTopicKey } from '../data/sainik/topics';
 
 // The top menus Notes, NCERT Solved, Question Bank and Self assessment all share this tree:
 // Class > Maths / Science > (Physics / Chemistry / Biology / Environmental Science) > chapter.
@@ -31,6 +32,7 @@ export type NotesMenuActions = {
   setChemChapter10: (v: C10) => void;
   setBioChapter10: (v: B10) => void;
   setMathsChapter10: (v: 'real' | 'poly' | 'tri') => void;
+  openSainik: (topic: SainikTopicKey, part: SainikPart) => void;
 };
 
 type Props = {
@@ -46,13 +48,13 @@ type Props = {
   // the screens on which this tab shows as the current one
   activeViews: string[];
   isClassExempt: boolean;
-  studentTrack: '8th' | '9th' | '10th' | '12th' | 'canadian' | 'unavailable' | null;
+  studentTrack: '8th' | '9th' | '10th' | '12th' | 'canadian' | 'sainik' | 'unavailable' | null;
   openMenu: string | null;
   setOpenMenu: (v: string | null) => void;
 };
 
 export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 'ncert', actions, isLightMode, activeView, activeViews, isClassExempt, studentTrack, openMenu, setOpenMenu }: Props) {
-  const { setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10 } = actions;
+  const { setPreparingFor, setQbSubject, changeView, setMathsChapter8, setScienceChapter8, setMathsChapter9, setPhysicsChapter9, setChemChapter9, setBioChapter9, setGenChapter9, setPhysicsChapter10, setChemChapter10, setBioChapter10, setMathsChapter10, openSainik } = actions;
   // which branch is open (a path such as 'c10>science>physics')
   const [notesPath, setNotesPath] = useState('');
   const notes = mode === 'notes';
@@ -86,7 +88,9 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
       const p10 = (ch: P10) => () => { setPreparingFor('10th'); setQbSubject('physics'); setPhysicsChapter10(ch); changeView(dest('learn')); };
       const c10 = (ch: C10) => () => { setPreparingFor('10th'); if (!notes) setQbSubject('chemistry'); setChemChapter10(ch); changeView(dest('chemNotes')); };
       const b10 = (ch: B10) => () => { setPreparingFor('10th'); setQbSubject('biology'); setBioChapter10(ch); changeView(dest('bioNotes10')); };
-      const classes: (NNode & { grade: '8th' | '9th' | '10th' | '12th' | 'canadian' })[] = [
+      // Sainik School / RMS: notes, question bank and self assessment (there is no NCERT Solved for this course)
+      const sainikPart: SainikPart | null = notes ? 'notes' : practiceView === 'qbank' ? 'bank' : practiceView === 'assessment' ? 'self' : null;
+      const classes: (NNode & { grade: '8th' | '9th' | '10th' | '12th' | 'canadian' | 'sainik' })[] = [
         { grade: '8th', ...branch('c8', 'Class 8', [
           branch('c8>maths', 'Maths', [
             leaf('q', 'Quadrilaterals', m8('quadrilaterals')),
@@ -200,7 +204,10 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             ]),
           ]),
         ]) },
-        ...(notes ? [{ grade: 'canadian' as const, ...branch('cm', 'Canadian Maths', [
+        ...(sainikPart ? [{ grade: 'sainik' as const, ...branch('sk', 'Sainik / RMS', [
+          branch('sk>maths', 'Maths', SAINIK_TOPICS.map((t) => leaf(t.key, t.title, () => openSainik(t.key, sainikPart)))),
+        ]) }] : []),
+        ...(notes ? [{ grade: 'canadian' as const,...branch('cm', 'Canadian Maths', [
           leaf('da', 'Data Analysis: Box Plots, Scatter Plots and Trend Lines', () => changeView('canadianNotes')),
         ]) }] : []),
       ];
