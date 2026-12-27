@@ -19,11 +19,19 @@
       "destination": "/index.html"
     },
     {
+      "source": "/syllabus/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/syllabus/:path*",
       "destination": "/index.html"
     },
     {
       "source": "/teachers",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/teachers/",
       "destination": "/index.html"
     },
     {
