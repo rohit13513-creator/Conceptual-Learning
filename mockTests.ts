@@ -121,6 +121,10 @@ export const MOCK_TESTS: MockTest[] = [
     subject: "Science: complete syllabus",
     date: "2026-12-27",
     startTime: "16:30",
+    durationMinutes: 150,
+    maxMarks: 80,
+    paperFile: "mock-x-science-1-paper.pdf",
+    solutionsFile: "mock-x-science-1-solutions.pdf",
   },
 ];
 
