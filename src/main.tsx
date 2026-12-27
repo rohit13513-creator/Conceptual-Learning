@@ -50,6 +50,14 @@ const SyllabusPage = lazy(() =>
   }),
 );
 
+// The public page for teachers who want to join (/teachers).
+const TeacherPage = lazy(() =>
+  import('./components/TeacherPage').catch((error) => {
+    if (reloadOnce()) return new Promise<never>(() => {});
+    throw error;
+  }),
+);
+
 type BoundaryProps = {children: ReactNode};
 class PortalErrorBoundary extends Component<BoundaryProps, {failed: boolean}> {
   declare props: BoundaryProps;
@@ -96,6 +104,16 @@ function Root() {
       <PortalErrorBoundary>
         <Suspense fallback={<div style={{minHeight: '100vh', background: light ? '#f8fafc' : '#060b14'}} />}>
           <SyllabusPage isLightMode={light} onToggleTheme={toggle} />
+        </Suspense>
+      </PortalErrorBoundary>
+    );
+  }
+
+  if (/^\/teachers\/?$/.test(window.location.pathname)) {
+    return (
+      <PortalErrorBoundary>
+        <Suspense fallback={<div style={{minHeight: '100vh', background: light ? '#f8fafc' : '#060b14'}} />}>
+          <TeacherPage isLightMode={light} onToggleTheme={toggle} />
         </Suspense>
       </PortalErrorBoundary>
     );

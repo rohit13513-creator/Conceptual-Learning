@@ -23,6 +23,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/teachers",
+      "destination": "/index.html"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/index"
     },

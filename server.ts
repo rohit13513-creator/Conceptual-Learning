@@ -28,6 +28,7 @@ import { getMarks, postMarks } from "./mockMarksAdmin.js";
 import type { MarksStore } from "./mockMarksAdmin.js";
 import { GOOGLE_REVIEW_URL } from "./feedbackConfig.js";
 import { simulateStandardReaction } from "./reactionEngine.js";
+import { registerTeacherRoutes } from "./teacherProgram.js";
 
 interface DeviceSession {
   deviceId: string;
@@ -2377,6 +2378,16 @@ function buildApp(): express.Express {
   }));
 
   // ── API ROUTES ──
+
+  // Partner teacher programme (apply and approve). Returns the once-a-day job run by the cron below.
+  const teacherDailyWork = registerTeacherRoutes(app, {
+    supabase, secret: SESSION_SECRET, rateLimited, adminEmails: ADMIN_NOTIFICATION_EMAILS,
+    checkAdmin: (req, res) => !!checkAdminAuth(req, res),
+    sendEmail: (to, subject, text, html) => sendSimulatedEmail(to, subject, text, "incoming", html),
+    readWithTool: (opts) => callClaudeTool(opts),
+    appUrl: (req) => (process.env.APP_URL || (req ? `${req.protocol}://${req.get("host")}` : "https://www.conceptuallearning.online")).replace(/\/$/, ""),
+    readerModel: "claude-haiku-5-5", // the cheapest model: it only copies what is printed on a marksheet
+  });
 
   // System status check
   app.get("/api/health", (req, res) => {
@@ -10355,6 +10366,7 @@ function buildApp(): express.Express {
     const result = await processPendingHomework();
     let cleanup: { removed: number; skippedShared: number } | null = null;
     try { cleanup = await removeOldFullMarkSolutions(); } catch (e: any) { console.warn("Full-mark clean-up failed:", e?.message); }
+    try { await teacherDailyWork(); } catch (e: any) { console.warn("Teacher applications daily job failed:", e?.message); }
     return res.json({ ...result, cleanup });
   });
 

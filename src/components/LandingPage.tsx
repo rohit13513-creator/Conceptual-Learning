@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Star, BookOpen, FlaskConical, MessageCircle, ClipboardCheck, Trophy, Mail, Sun, Moon, Target, Users, Gift, Calendar, ChevronLeft, ChevronRight, Sparkles, Laptop, School, CheckCircle2 } from 'lucide-react';
+import { Star, BookOpen, FlaskConical, MessageCircle, ClipboardCheck, Trophy, Mail, Sun, Moon, Target, Users, Gift, Calendar, GraduationCap, ChevronLeft, ChevronRight, Sparkles, Laptop, School, CheckCircle2 } from 'lucide-react';
 import { GOOGLE_LISTING, GOOGLE_REVIEWS, GoogleReview } from '../data/googleReviews';
 import { SCORE_CARDS } from '../data/results';
 import { AboutUs } from './AboutUs';
@@ -220,6 +220,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
             <button onClick={onRegister} className="px-7 py-3.5 rounded-xl text-sm font-black bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:brightness-110 cursor-pointer shadow-lg shadow-cyan-500/25">Join us</button>
             <button onClick={onLogin} className={`px-7 py-3.5 rounded-xl text-sm font-black border cursor-pointer backdrop-blur ${light ? 'border-slate-300 text-slate-700 bg-white/70 hover:bg-white' : 'border-slate-700 text-slate-200 bg-slate-900/40 hover:bg-slate-900'}`}>Student Log In</button>
           </div>
+          <a href="/teachers" className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-black ${light ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100' : 'border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'}`}>
+            <GraduationCap className="w-4 h-4" /> Are you a teacher? Join us <ChevronRight className="w-3.5 h-3.5" />
+          </a>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 max-w-3xl mx-auto">
             {[
               { big: `${GOOGLE_LISTING.rating.toFixed(1)} / 5`, small: 'Student rating', stars: true },
@@ -355,10 +358,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ isLightMode, onToggleT
         </section>
 
         <footer className={`max-w-6xl mx-auto px-4 pt-4 pb-6 text-center text-[11px] font-medium ${muted}`}>
-          <div className="flex items-center justify-center gap-4 mb-2">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mb-2">
             <button onClick={() => { setShowAbout(true); window.scrollTo({ top: 0 }); }} className="font-bold text-cyan-400 hover:text-cyan-300 cursor-pointer">About Us</button>
             <a href="#join" className="font-bold text-cyan-400 hover:text-cyan-300">Contact</a>
             <a href="/syllabus" className="font-bold text-cyan-400 hover:text-cyan-300">Syllabus</a>
+            <a href="/teachers" className="font-bold text-cyan-400 hover:text-cyan-300">Teach with us</a>
             <a href="/forum" className="font-bold text-cyan-400 hover:text-cyan-300">Learners Adda Forum</a>
           </div>
           &copy; {new Date().getFullYear()} Conceptual Learning Online
