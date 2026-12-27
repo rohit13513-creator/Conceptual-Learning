@@ -175,8 +175,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
           branch('c10>maths', 'Maths', [
             leaf('rn', 'Real Numbers', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('real'); changeView(dest('mathsNotes10')); }),
             leaf('po', 'Polynomials', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('poly'); changeView(dest('mathsNotes10')); }),
-            // Triangles has notes only so far, so it is offered under Notes and not under the practice tabs
-            ...(notes ? [leaf('tr', 'Triangles', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('tri'); changeView('mathsNotes10'); })] : []),
+            leaf('tr', 'Triangles', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('tri'); changeView(dest('mathsNotes10')); }),
           ]),
           branch('c10>science', 'Science', [
             branch('c10>science>physics', 'Physics', [

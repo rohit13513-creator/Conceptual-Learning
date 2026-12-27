@@ -331,6 +331,39 @@ const midline = (): Scene => {
   return scene("EF joins the mid-points of the non-parallel sides", 420, 240, [{ p: { A: a, B: b, C: c, D: d, E: mid(a, d), F: mid(b, c) }, s: ["A B", "B C", "C D", "D A", "E F red"], dir: { E: "w", F: "e", A: "sw", B: "se", C: "ne", D: "nw" } }]);
 };
 
+// ── figures used by the question bank ──
+const deFig = (title: string, m: number, n: number, side: Fig["side"]): Scene => scene(title, 420, 290, [{ p: { A, B, C, D: at(A, B, m, n), E: at(A, C, m, n) }, s: ["A B", "B C", "C A", "D E red"], dir: { D: "w", E: "e", A: "n", B: "sw", C: "se" }, side }]);
+const tqBpt = (): Scene => deFig("DE is parallel to BC", 2, 3, [["A D", "2 cm"], ["D B", "3 cm"], ["A E", "4 cm"], ["E C", "?"]]);
+const tqBptX = (): Scene => deFig("DE is parallel to BC", 2, 1, [["A D", "x"], ["D B", "x − 2"], ["A E", "x + 2"], ["E C", "x − 1"]]);
+const tqDe = (): Scene => deFig("DE is parallel to BC", 3, 2, [["A D", "3 cm"], ["D B", "2 cm"], ["D E", "6 cm"], ["B C", "?"]]);
+const tqRight = (): Scene => {
+  const a: Pt = [50, 200], c: Pt = [375, 200], d = at(a, c, 4, 9), b: Pt = [d[0], 200 - Math.sqrt((d[0] - a[0]) * (c[0] - d[0]))];
+  return scene("BD is perpendicular to AC in a right triangle", 430, 245, [{ p: { A: a, B: b, C: c, D: d }, s: ["A B", "B C", "C A", "B D red"], right: ["A B C", "B D C"], dir: { A: "sw", B: "n", C: "se", D: "s" }, side: [["A D", "4 cm"], ["D C", "9 cm"]] }]);
+};
+const tqTrap = (): Scene => {
+  const a: Pt = [130, 50], b: Pt = [250, 50], c: Pt = [300, 230], d: Pt = [120, 230];
+  return scene("AB is parallel to DC and the diagonals meet at O", 420, 265, [{ p: { A: a, B: b, C: c, D: d, O: cross(a, c, b, d) }, s: ["A B", "B C", "C D", "D A", "A C blue", "B D green"], dir: { O: [-18, 0], A: "nw", B: "ne", C: "se", D: "sw" }, side: [["A B", "4 cm"], ["D C", "?"]] }]);
+};
+const tqMirror = (): Scene => {
+  const sb = new SceneBuilder(520, 270, "A boy sees the top of a building in a mirror on the ground");
+  sb.line(30, 210, 490, 210, { stroke: GREY, sw: 3 });
+  sb.line(70, 150, 70, 210, { stroke: GREEN, sw: 6 }); sb.line(430, 45, 430, 210, { stroke: INK, sw: 12 });
+  sb.line(70, 150, 116, 210, { stroke: ORANGE, sw: 1.8, dash: "6 5" }); sb.line(116, 210, 430, 45, { stroke: ORANGE, sw: 1.8, dash: "6 5" });
+  sb.rect(104, 208, 24, 7, { fill: BLUE });
+  sb.text(38, 186, "1.5 m", { size: 13, fill: BLUE }); sb.text(466, 130, "h m", { size: 13, fill: BLUE });
+  sb.text(93, 236, "2 m", { size: 13, fill: BLUE }); sb.text(273, 236, "24 m", { size: 13, fill: BLUE });
+  sb.text(70, 136, "Boy"); sb.text(116, 258, "Mirror"); sb.text(430, 30, "Building");
+  return sb.build();
+};
+const tqRiver = (): Scene => {
+  const sb = new SceneBuilder(460, 300, "Finding the width of a river without crossing it");
+  sb.rect(30, 60, 400, 90, { fill: "#dbeafe", stroke: "#dbeafe" });
+  draw(sb, { p: { A: [80, 40], B: [80, 180], C: [260, 180], D: [350, 180], E: [350, 250] }, s: ["A B red", "B D", "D E green", "A E dash"], right: ["A B C", "C D E"], dir: { A: "nw", B: "sw", C: "s", D: "ne", E: "se" }, side: [] });
+  sb.text(56, 112, "?", { size: 16, fill: RED }); sb.text(170, 202, "20 m", { size: 13, fill: BLUE }); sb.text(305, 164, "10 m", { size: 13, fill: BLUE }); sb.text(388, 220, "12 m", { size: 13, fill: BLUE });
+  sb.text(230, 110, "River", { size: 14, fill: BLUE }); sb.text(200, 290, "A is a tree on the far bank", { size: 13, fill: PURPLE });
+  return sb.build();
+};
+
 const mindMap = (): Scene => mindMapScene("Mind map: Triangles", ["Class X Maths", "Chapter 6", "Triangles"], [
   { n: "1", t: "Similar figures", col: BLUE, tint: "#dbeafe", leaves: ["all circles are similar", "all squares are similar", "congruent means similar too"] },
   { n: "2", t: "Similar polygons", col: RED, tint: "#fee2e2", leaves: ["corresponding angles equal", "sides in the same ratio", "the ratio is the scale factor"] },
@@ -355,4 +388,5 @@ export const TRI_DIAGRAMS: Record<string, () => Scene> = {
   tr_six: six, tr_q15: q15, tr_q16: () => diag("none"), tr_q17: q17, tr_q18: q18, tr_q19: q19, tr_q20: q20, tr_q21: q21, tr_q22: q22, tr_q23: q23, tr_q24: q24,
   tr_q25: () => medians("Medians AD and PM", ["A", "B", "C", "D"], ["P", "Q", "R", "M"]), tr_q26: q26, tr_q27: q27, tr_shadows: shadows,
   tr_bisector: bisector, tr_altitude: altitude, tr_poles: poles, tr_midline: midline, tr_mindmap: mindMap,
+  tq_bpt: tqBpt, tq_bptx: tqBptX, tq_de: tqDe, tq_right: tqRight, tq_trap: tqTrap, tq_mirror: tqMirror, tq_river: tqRiver,
 };
