@@ -1,0 +1,82 @@
+import type { ShortQuestion } from "../types-custom";
+import { u } from "./cir10Util";
+
+// Class X Maths, Circles: 40 two-mark questions and 20 three-mark questions, in order of difficulty (easiest first).
+// A two-mark answer has two steps of one mark each; a three-mark answer has three steps (1 + 1 + 1), as in CBSE marking.
+
+let a = 0;
+const v = (question: string, answer: string, keyPoints: string[], diagram?: string): ShortQuestion => ({ id: ++a, question: u(question), answer: u(answer), keyPoints: keyPoints.map(u), diagram });
+let b = 0;
+const s = (question: string, answer: string, keyPoints: string[], diagram?: string): ShortQuestion => ({ id: ++b, question: u(question), answer: u(answer), keyPoints: keyPoints.map(u), diagram });
+
+export const CIR10_VERY_SHORT: ShortQuestion[] = [
+  // ── level 1 ──
+  v("Define a tangent to a circle. How many tangents can be drawn at one point of a circle?", "A tangent is a line which meets the circle at only one point. Only one tangent can be drawn at a point of the circle.", ["Definition of a tangent", "Only one tangent at a point"]),
+  v("How is a secant different from a tangent?", "A secant has two points in common with the circle. A tangent has only one.", ["Secant: two common points", "Tangent: one common point"]),
+  v("State the relation between a tangent and the radius at the point of contact. What is the line containing that radius called?", "The tangent is perpendicular to the radius. The line containing the radius is the normal to the circle at that point.", ["Tangent ⊥ radius", "Normal"]),
+  v("A tangent PT is drawn from T to a circle of radius 5 cm, with OT = 13 cm. Find PT.", "∠OPT = 90°, so PT^{2} = 13^{2} − 5^{2} = 144 and PT = 12 cm.", ["Right angle at P", "PT = 12 cm"], "cq_len"),
+  v("The length of the tangent from a point A at a distance of 10 cm from the centre is 8 cm. Find the radius.", "r^{2} = 10^{2} − 8^{2} = 36, so r = 6 cm.", ["Use of Pythagoras theorem", "r = 6 cm"]),
+  v("Two parallel tangents of a circle are 18 cm apart. Find the radius and give a reason.", "The points of contact are the ends of a diameter, so 2r = 18 and r = 9 cm.", ["Distance between them is the diameter", "r = 9 cm"]),
+  v("PA and PB are tangents with PA = 2x + 3 cm and PB = 3x − 4 cm. Find PA.", "PA = PB gives 2x + 3 = 3x − 4, so x = 7 and PA = 17 cm.", ["Equal tangents", "PA = 17 cm"]),
+  v("In the figure, ∠APB = 60°. Find ∠AOB.", "∠OAP = ∠OBP = 90°, so ∠AOB = 360° − 90° − 90° − 60° = 120°.", ["Right angles at A and B", "∠AOB = 120°"], "cq_angle"),
+  v("Tangents PA and PB are inclined at 100°. Find ∠POA.", "∠APO = 50° and ∠OAP = 90°, so ∠POA = 40°.", ["∠APO = 50°", "∠POA = 40°"]),
+  v("Why can no tangent be drawn to a circle from a point inside it?", "Every line through an inside point meets the circle at two points, so it is a secant.", ["Every such line cuts the circle twice", "So it is a secant, not a tangent"]),
+  v("A circle of radius 9 cm has a tangent PQ at P. A line through the centre O meets it at Q with OQ = 15 cm. Find PQ.", "PQ^{2} = 15^{2} − 9^{2} = 144, so PQ = 12 cm.", ["Right angle at P", "PQ = 12 cm"]),
+  v("The sides of a quadrilateral ABCD touch a circle. AB = 8 cm, BC = 10 cm and CD = 9 cm. Find AD.", "AB + CD = AD + BC, so AD = 8 + 9 − 10 = 7 cm.", ["AB + CD = AD + BC", "AD = 7 cm"]),
+  v("In the figure, find the perimeter of △ABC.", "The tangent lengths are 3, 4 and 5 cm, each used twice. Perimeter = 24 cm.", ["Equal tangents from each corner", "24 cm"], "cq_tri"),
+  // ── level 2 ──
+  v("Two concentric circles have radii 10 cm and 6 cm. Find the length of the chord of the larger circle which touches the smaller one.", "Half the chord = √(10^{2} − 6^{2}) = 8 cm, so the chord is 16 cm.", ["Half chord = 8 cm", "Chord = 16 cm"]),
+  v("In the figure, PA = 14 cm. Find the perimeter of △PCD.", "CE = CA and DE = DB, so the perimeter = PC + CA + PD + DB = PA + PB = 28 cm.", ["CE = CA and DE = DB", "Perimeter = 28 cm"], "cq_perimeter"),
+  v("In the figure, two circles touch at C. AB is a common tangent and PC is the common tangent at C. Prove that AP = PB.", "PA and PC are tangents from P to the first circle, so PA = PC. In the same way PB = PC. Hence AP = PB.", ["PA = PC", "PB = PC, so AP = PB"], "cq_two"),
+  v("Find the radius of the circle in the figure, where △ABC is right angled at B with AB = 8 cm and BC = 6 cm.", "AC = 10 cm. r = [8 + 6 − 10|2] = 2 cm.", ["AC = 10 cm", "r = 2 cm"], "cq_right"),
+  v("Tangents PA and PB from P to a circle of radius 5 cm are at right angles. Find OP.", "OAPB is a square of side 5 cm, so OP is its diagonal = 5√2 cm.", ["OAPB is a square", "OP = 5√2 cm"]),
+  v("Prove that the tangents drawn at the ends of a chord make equal angles with the chord.", "Let the tangents at A and B meet at P. PA = PB, so in △PAB, ∠PAB = ∠PBA.", ["PA = PB", "Angles opposite equal sides are equal"]),
+  v("A chord CD is parallel to the tangent XAY at A and is 8 cm from A. The radius is 5 cm. Find CD.", "The chord is 8 − 5 = 3 cm from O. Half of CD = √(25 − 9) = 4 cm, so CD = 8 cm.", ["Distance of CD from O = 3 cm", "CD = 8 cm"], "cq_parallel"),
+  v("PA and PB are tangents and ∠OAB = 20°. Find ∠APB.", "∠PAB = 70° and PA = PB, so ∠PBA = 70° and ∠APB = 40°.", ["∠PAB = 70°", "∠APB = 40°"]),
+  v("A circle touches the side BC of △ABC at P and touches AB and AC produced at Q and R. If the perimeter of △ABC is 24 cm, find AQ.", "BQ = BP and CR = CP, so the perimeter = AQ + AR = 2AQ. Hence AQ = 12 cm.", ["Perimeter = 2AQ", "AQ = 12 cm"]),
+  v("From a point P, tangents PA and PB are drawn with ∠APB = 60° and PA = 7 cm. Find AB and name the triangle PAB.", "PA = PB and ∠APB = 60°, so △PAB is equilateral and AB = 7 cm.", ["△PAB is equilateral", "AB = 7 cm"]),
+  v("In the figure, ∠OAB = 30°. Find the angle which the chord AB makes with the tangent at A, and ∠AOB.", "∠BAT = 90° − 30° = 60°. OA = OB, so ∠AOB = 180° − 60° = 120°.", ["∠BAT = 60°", "∠AOB = 120°"], "cq_chord"),
+  v("If a hexagon ABCDEF circumscribes a circle, show that AB + CD + EF = BC + DE + FA.", "Let the tangent lengths from A to F be a, b, c, d, e, f. Each side is the sum of two of them, and both sides of the equation equal a + b + c + d + e + f.", ["Each side as a sum of two tangent lengths", "Both sums contain each length once"]),
+  v("The perimeter of △ABC is 36 cm and a circle of radius 4 cm touches all its sides. Find its area.", "Area = radius × half the perimeter = 4 × 18 = 72 cm^{2}.", ["Area = r × s", "72 cm^{2}"]),
+  // ── level 3 ──
+  v("The tangent from a point P is 8 cm and the shortest distance of P from the circle is 4 cm. Find the radius.", "(r + 4)^{2} = r^{2} + 64 gives 8r = 48, so r = 6 cm.", ["Equation from Pythagoras", "r = 6 cm"]),
+  v("A third tangent touching at C meets two parallel tangents at A and B. If AC = 9 cm and CB = 16 cm, find the radius.", "∠AOB = 90° and OC ⊥ AB, so OC^{2} = AC × CB = 144. The radius is 12 cm.", ["∠AOB = 90°", "r = 12 cm"]),
+  v("Tangents from P to a circle of radius 8 cm are each 15 cm long. Find the length of the chord joining the points of contact.", "OP = 17 cm. Half the chord = [8 × 15|17], so the chord = [240|17] cm.", ["OP = 17 cm", "Chord = [240|17] cm"]),
+  v("In a right triangle the circle touching its sides divides the hypotenuse into parts of 5 cm and 12 cm. Find the radius.", "(r + 5)^{2} + (r + 12)^{2} = 17^{2} gives r^{2} + 17r − 60 = 0, so r = 3 cm.", ["Equation", "r = 3 cm"]),
+  v("Prove that the line segment joining the points of contact of two parallel tangents passes through the centre.", "OA and OB are perpendicular to the two parallel tangents. There is only one line through O perpendicular to both, so A, O and B are collinear.", ["Radii are perpendicular to the tangents", "So A, O, B lie on one line"]),
+  v("A circle touches all four sides of a trapezium whose non-parallel sides are 7 cm and 9 cm and whose height is 6 cm. Find its area.", "The parallel sides add up to 7 + 9 = 16 cm. Area = [1|2] × 16 × 6 = 48 cm^{2}.", ["Sum of parallel sides = 16 cm", "Area = 48 cm^{2}"]),
+  v("Tangents TP and TQ are drawn with ∠PTQ = 70°. Find ∠OPQ.", "∠PTQ = 2∠OPQ, so ∠OPQ = 35°.", ["∠PTQ = 2∠OPQ", "∠OPQ = 35°"]),
+  v("The radius of the larger of two concentric circles is 25 cm and a chord of it, 48 cm long, touches the smaller circle. Find the smaller radius.", "r^{2} = 25^{2} − 24^{2} = 49, so r = 7 cm.", ["Half chord = 24 cm", "r = 7 cm"]),
+  v("A circle of radius r is inscribed in a square. Prove that the side of the square is 2r.", "Opposite sides are parallel tangents. The distance between parallel tangents is the diameter, 2r.", ["Opposite sides are parallel tangents", "Side = 2r"]),
+  v("PQ and RS are parallel tangents and a third tangent meets them at M and N. Find ∠MON.", "OM and ON bisect the angles between the tangents, which add up to 180°. So ∠MON = 90°.", ["OM, ON are bisectors", "∠MON = 90°"]),
+  v("The angle between the tangents from P is 60° and the radius is 6 cm. Find OP and the length of each tangent.", "∠APO = 30°, so OP = [6|sin 30°] = 12 cm and PA = 6√3 cm.", ["OP = 12 cm", "PA = 6√3 cm"]),
+  v("A circle touches all the sides of a quadrilateral ABCD whose perimeter is 42 cm. If AB = 9 cm, find CD.", "AB + CD = AD + BC, so AB + CD = 21 cm and CD = 12 cm.", ["AB + CD = half the perimeter", "CD = 12 cm"]),
+  v("Tangents PA and PB are drawn to a circle with centre O such that ∠APB = 120°. Prove that OP = 2PA.", "OP bisects ∠APB, so ∠APO = 60°. In the right triangle OAP, cos 60° = [PA|OP] = [1|2], so OP = 2PA.", ["∠APO = 60°", "OP = 2PA"]),
+  v("A circle touches all the sides of △ABC, where AB = AC = 8 cm and BC = 6 cm. Find the length of the tangent from A.", "The point of contact on BC is its mid-point, so the tangent from B is 3 cm. The tangent from A is 8 − 3 = 5 cm.", ["Tangent from B = 3 cm", "Tangent from A = 5 cm"]),
+];
+
+export const CIR10_SHORT: ShortQuestion[] = [
+  // ── level 1 ──
+  s("Prove that the lengths of the tangents drawn from an external point to a circle are equal.", "Join OP, OQ, OR. ∠OQP = ∠ORP = 90°, OQ = OR and OP is common. So △OQP ≅ △ORP (RHS) and PQ = PR.", ["Figure with radii and OP: 1 mark", "Congruence by RHS: 1 mark", "PQ = PR by CPCT: 1 mark"], "ci_th2"),
+  s("Prove that the tangents drawn at the ends of a diameter of a circle are parallel.", "Each tangent is perpendicular to the diameter AB. So the alternate angles ∠OAQ and ∠OBR are each 90° and equal, and the tangents are parallel.", ["Tangent ⊥ radius at both ends: 1 mark", "Alternate angles equal: 1 mark", "Conclusion: 1 mark"], "ci_diam"),
+  s("Two concentric circles have radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle, giving reasons.", "OP ⊥ AB (Theorem 1), so AP = PB. AP = √(25 − 9) = 4 cm and AB = 8 cm.", ["OP ⊥ AB with reason: 1 mark", "AP = 4 cm: 1 mark", "AB = 8 cm: 1 mark"], "ci_conc53"),
+  s("Prove that the angle between two tangents from an external point is supplementary to the angle subtended at the centre by the line segment joining the points of contact.", "∠OAP = ∠OBP = 90°. In quadrilateral OAPB, ∠APB + ∠AOB = 360° − 180° = 180°.", ["Two right angles: 1 mark", "Angle sum of quadrilateral: 1 mark", "Conclusion: 1 mark"], "ci_suppl"),
+  s("Prove that the parallelogram circumscribing a circle is a rhombus.", "AB + CD = AD + BC. In a parallelogram AB = CD and AD = BC, so AB = BC. All sides are equal.", ["AB + CD = AD + BC: 1 mark", "Opposite sides equal: 1 mark", "Rhombus: 1 mark"], "ci_rhombus"),
+  s("In the figure, the sides of quadrilateral ABCD touch a circle. Find AD, showing the result used.", "Tangents from each corner are equal, so AB + CD = AD + BC. 6 + 4 = AD + 7, AD = 3 cm.", ["Equal tangents: 1 mark", "AB + CD = AD + BC: 1 mark", "AD = 3 cm: 1 mark"], "cq_quad"),
+  s("Two tangents TP and TQ are drawn to a circle with centre O. Prove that OT is the perpendicular bisector of PQ.", "TP = TQ, so T lies on the perpendicular bisector of PQ. OP = OQ, so O also lies on it. So OT is the perpendicular bisector.", ["T equidistant from P and Q: 1 mark", "O equidistant from P and Q: 1 mark", "Conclusion: 1 mark"], "ci_ex2"),
+  // ── level 2 ──
+  s("Tangents TP and TQ are drawn from T to a circle with centre O. Prove that ∠PTQ = 2∠OPQ.", "Let ∠PTQ = θ. ∠TPQ = 90° − [θ|2], ∠OPT = 90°, so ∠OPQ = [θ|2].", ["△TPQ isosceles, ∠TPQ found: 1 mark", "∠OPT = 90°: 1 mark", "∠PTQ = 2∠OPQ: 1 mark"], "ci_ex2"),
+  s("A circle touches the sides of △ABC with AB = 12 cm, BC = 8 cm and CA = 10 cm at D, E and F on AB, BC, CA. Find AD, BE and CF.", "Let AD = x, BE = y, CF = z. x + y = 12, y + z = 8, z + x = 10, so x + y + z = 15 and x = 7, y = 5, z = 3 cm.", ["Three equations from equal tangents: 1 mark", "x + y + z = 15: 1 mark", "AD = 7, BE = 5, CF = 3: 1 mark"]),
+  s("Prove that the perimeter of the triangle PCD formed by tangents PA, PB and a third tangent CD equals 2PA.", "CE = CA and DE = DB. Perimeter = PC + CE + ED + PD = PA + PB = 2PA.", ["CE = CA and DE = DB: 1 mark", "Perimeter = PA + PB: 1 mark", "= 2PA: 1 mark"], "cq_perimeter"),
+  s("In the figure, two circles touch externally at C and AB is a common tangent. Prove that ∠ACB = 90°.", "PA = PC, so ∠PAC = ∠PCA = x. PB = PC, so ∠PBC = ∠PCB = y. In △ABC, 2x + 2y = 180°, so ∠ACB = x + y = 90°.", ["PA = PC = PB: 1 mark", "Equal angles in two isosceles triangles: 1 mark", "∠ACB = 90°: 1 mark"], "cq_two"),
+  s("A quadrilateral ABCD circumscribes a circle with AB = x, BC = x + 1, CD = x + 4 and DA = x + 3. Show that these lengths are possible and find the perimeter when x = 5.", "AB + CD = 2x + 4 and AD + BC = 2x + 4, so they are equal. At x = 5 the perimeter is 28 cm.", ["AB + CD: 1 mark", "AD + BC equal: 1 mark", "Perimeter 28 cm: 1 mark"]),
+  s("From a point P, 10 cm from the centre of a circle of radius 6 cm, tangents PA and PB are drawn. Find PA and the length AB.", "PA = 8 cm. OP bisects AB at right angles at M, and AM × OP = OA × AP gives AM = 4.8 cm. AB = 9.6 cm.", ["PA = 8 cm: 1 mark", "AM = 4.8 cm: 1 mark", "AB = 9.6 cm: 1 mark"]),
+  s("Prove that the tangent at any point of a circle is perpendicular to the radius through the point of contact.", "Take Q on the tangent XY other than P. Q is outside the circle, so OQ > OP. OP is the shortest distance from O to XY, so OP ⊥ XY.", ["Q lies outside the circle: 1 mark", "OQ > OP for every such Q: 1 mark", "Shortest distance is perpendicular: 1 mark"], "ci_th1"),
+  // ── level 3 ──
+  s("A chord PQ of length 8 cm is drawn in a circle of radius 5 cm. The tangents at P and Q meet at T. Find TP.", "OR = 3 cm and PR = 4 cm. △TRP ~ △PRO, so [TP|5] = [4|3] and TP = [20|3] cm.", ["OR = 3 cm: 1 mark", "Similar triangles: 1 mark", "TP = [20|3] cm: 1 mark"], "ci_ex3"),
+  s("XY and X'Y' are parallel tangents to a circle and a tangent AB at C meets them at A and B. Prove that ∠AOB = 90°.", "△OPA ≅ △OCA and △OQB ≅ △OCB. POQ is a straight line, so 2∠COA + 2∠COB = 180°.", ["First congruence: 1 mark", "Second congruence: 1 mark", "∠AOB = 90°: 1 mark"], "ci_fig1013"),
+  s("Prove that opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre.", "The angles at O in pairs are equal by RHS congruence: a, a, b, b, c, c, d, d. 2(a + b + c + d) = 360°, so (a + b) + (c + d) = 180°.", ["Four pairs of equal angles: 1 mark", "Sum round O is 360°: 1 mark", "Conclusion: 1 mark"], "ci_opposite"),
+  s("A circle of radius 4 cm is inscribed in △ABC, touching BC at D, with BD = 8 cm and DC = 6 cm. Given that the tangent length from A is 7 cm, find the area of △ABC and check it by Heron's formula.", "Sides are 15, 14 and 13 cm and s = 21. Area = 4 × 21 = 84 cm^{2}. Heron: √(21 × 7 × 6 × 8) = 84.", ["Sides 15, 14, 13: 1 mark", "Area = r × s = 84: 1 mark", "Heron check: 1 mark"], "ci_fig1014"),
+  s("PA and PB are tangents from P to a circle of radius r. If OP = 2r, show that △PAB is equilateral.", "sin ∠APO = [r|2r] = [1|2], so ∠APO = 30° and ∠APB = 60°. PA = PB, so the triangle is equilateral.", ["∠APO = 30°: 1 mark", "∠APB = 60°: 1 mark", "Equilateral with reason: 1 mark"]),
+  s("A circle is inscribed in a right triangle with legs a, b and hypotenuse c. Prove that its radius is [a + b − c|2].", "The tangents from the right-angled corner are each r. The other tangent lengths are a − r and b − r, which make up c. So a − r + b − r = c.", ["Tangents from the right angle equal r: 1 mark", "c = (a − r) + (b − r): 1 mark", "Result: 1 mark"], "ci_inradius"),
+];

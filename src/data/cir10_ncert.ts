@@ -1,0 +1,98 @@
+import type { NCERTSolvedQuestion } from "../types-custom";
+import { u } from "./cir10Util";
+
+// Solved textbook questions: Class X Maths (NCERT), Chapter 10 "Circles". Theorem 10.1, Exercise 10.1, Theorem 10.2,
+// Examples 1 to 3 and Exercise 10.2, in the order of the book.
+
+let n = 0;
+const Q = (questionNumber: string, question: string, given: Record<string, string>, formulaUsed: string, derivationSteps: string[], finalAnswer: string, diagram?: string, conceptualTip?: string): NCERTSolvedQuestion => ({
+  id: ++n, questionNumber, question: u(question), given: Object.fromEntries(Object.entries(given).map(([k, v]) => [u(k), u(v)])), formulaUsed: u(formulaUsed),
+  derivationSteps: derivationSteps.map(u), finalAnswer: u(finalAnswer), conceptualTip: conceptualTip ? u(conceptualTip) : undefined, diagram, grade: "10th",
+});
+
+const TAN = "Theorem 10.1: the tangent is perpendicular to the radius through the point of contact";
+const EQ = "Theorem 10.2: tangents from an external point to a circle are equal";
+const PYT = "Theorem 10.1 and Pythagoras theorem";
+
+export const CIR10_NCERT_SOLVED: NCERTSolvedQuestion[] = [
+  Q("Theorem 10.1", "Prove that the tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+    { "Circle": "centre O", "Tangent": "XY at the point P", "To prove": "OP ⊥ XY" }, "The shortest segment from a point to a line is perpendicular to the line",
+    ["Take any point Q on XY other than P and join OQ.", "Q lies outside the circle, for otherwise XY would be a secant.", "So OQ is longer than the radius OP.", "This is true for every point Q of XY except P, so OP is the shortest distance from O to XY."],
+    "OP ⊥ XY", "ci_th1", "Join the centre to the point of contact whenever a tangent appears."),
+  // ───────── Exercise 10.1 ─────────
+  Q("Exercise 10.1, Q1", "How many tangents can a circle have?", { "Circle": "any circle" }, "There is one tangent at each point of a circle",
+    ["A circle consists of infinitely many points.", "One tangent can be drawn at each of these points."], "Infinitely many tangents"),
+  Q("Exercise 10.1, Q2", "Fill in the blanks: (i) A tangent to a circle intersects it in ____ point(s). (ii) A line intersecting a circle in two points is called a ____. (iii) A circle can have ____ parallel tangents at the most. (iv) The common point of a tangent to a circle and the circle is called ____.",
+    { "Blanks": "four statements about tangents" }, "Meanings of tangent, secant and point of contact",
+    ["(i) A tangent has only one common point with the circle.", "(ii) A line with two common points is a secant.", "(iii) There is one tangent on each side parallel to a given secant.", "(iv) The common point is where the tangent touches."],
+    "(i) one (ii) secant (iii) two (iv) point of contact"),
+  Q("Exercise 10.1, Q3", "A tangent PQ at a point P of a circle of radius 5 cm meets a line through the centre O at a point Q so that OQ = 12 cm. The length PQ is: (A) 12 cm (B) 13 cm (C) 8.5 cm (D) √119 cm.",
+    { "OP": "5 cm", "OQ": "12 cm" }, PYT,
+    ["OP ⊥ PQ, so △OPQ is right angled at P.", "PQ^{2} = OQ^{2} − OP^{2} = 144 − 25 = 119", "PQ = √119 cm"], "(D) √119 cm", "ci_q3", "The side opposite the right angle is OQ, not PQ."),
+  Q("Exercise 10.1, Q4", "Draw a circle and two lines parallel to a given line such that one is a tangent and the other, a secant to the circle.",
+    { "Given line": "l" }, "A line at distance r from the centre is a tangent; a nearer line is a secant",
+    ["Draw a circle with centre O and any line l outside it.", "Draw the perpendicular from O to l. Let it cut the circle at T on the side away from l.", "Through T draw a line parallel to l. It is perpendicular to OT, so it is a tangent.", "Draw another line parallel to l passing inside the circle. It meets the circle twice, so it is a secant."],
+    "The line through T is the tangent and the line cutting the circle is the secant", "ci_q4"),
+  Q("Theorem 10.2", "Prove that the lengths of tangents drawn from an external point to a circle are equal.",
+    { "Circle": "centre O", "Tangents": "PQ and PR from P", "To prove": "PQ = PR" }, "RHS congruence",
+    ["Join OP, OQ and OR.", "∠OQP = ∠ORP = 90° by Theorem 10.1.", "OQ = OR (radii) and OP = OP (common).", "So △OQP ≅ △ORP (RHS).", "Hence PQ = PR (CPCT)."],
+    "PQ = PR", "ci_th2", "It also follows that ∠OPQ = ∠OPR, so OP bisects the angle between the tangents."),
+  // ───────── Examples ─────────
+  Q("Example 1", "Prove that in two concentric circles, the chord of the larger circle, which touches the smaller circle, is bisected at the point of contact.",
+    { "Circles": "C₁ (larger) and C₂ with centre O", "Chord": "AB of C₁ touching C₂ at P" }, TAN,
+    ["Join OP. AB is a tangent to C₂ and OP is its radius, so OP ⊥ AB.", "AB is a chord of C₁ and OP ⊥ AB.", "The perpendicular from the centre bisects the chord."],
+    "AP = BP", "ci_conc"),
+  Q("Example 2", "Two tangents TP and TQ are drawn to a circle with centre O from an external point T. Prove that ∠PTQ = 2∠OPQ.",
+    { "Tangents": "TP and TQ", "To prove": "∠PTQ = 2∠OPQ" }, EQ,
+    ["Let ∠PTQ = θ. TP = TQ, so △TPQ is isosceles.", "∠TPQ = ∠TQP = [1|2](180° − θ) = 90° − [θ|2]", "∠OPT = 90°", "∠OPQ = ∠OPT − ∠TPQ = [θ|2]"],
+    "∠PTQ = 2∠OPQ", "ci_ex2"),
+  Q("Example 3", "PQ is a chord of length 8 cm of a circle of radius 5 cm. The tangents at P and Q intersect at a point T. Find the length TP.",
+    { "PQ": "8 cm", "OP": "5 cm" }, "Pythagoras theorem and AA similarity",
+    ["Join OT, meeting PQ at R. OT ⊥ PQ and PR = RQ = 4 cm.", "OR = √(5^{2} − 4^{2}) = 3 cm", "∠TPR + ∠RPO = 90° = ∠TPR + ∠PTR, so ∠RPO = ∠PTR.", "△TRP ~ △PRO (AA), so [TP|PO] = [RP|RO].", "[TP|5] = [4|3]"],
+    "TP = [20|3] cm", "ci_ex3", "The same answer comes from Pythagoras in △PRT and △OPT."),
+  // ───────── Exercise 10.2 ─────────
+  Q("Exercise 10.2, Q1", "From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. The radius of the circle is: (A) 7 cm (B) 12 cm (C) 15 cm (D) 24.5 cm. Give justification.",
+    { "Tangent": "24 cm", "OQ": "25 cm" }, PYT,
+    ["Let the tangent touch at P. OP ⊥ PQ.", "OP^{2} = OQ^{2} − PQ^{2} = 625 − 576 = 49", "OP = 7 cm"], "(A) 7 cm"),
+  Q("Exercise 10.2, Q2", "In the figure, TP and TQ are the two tangents to a circle with centre O so that ∠POQ = 110°. Then ∠PTQ is equal to: (A) 60° (B) 70° (C) 80° (D) 90°. Give justification.",
+    { "∠POQ": "110°" }, TAN,
+    ["∠OPT = ∠OQT = 90°", "In quadrilateral OPTQ: ∠PTQ = 360° − 90° − 90° − 110°", "∠PTQ = 70°"], "(B) 70°", "ci_q110"),
+  Q("Exercise 10.2, Q3", "If tangents PA and PB from a point P to a circle with centre O are inclined to each other at an angle of 80°, then ∠POA is equal to: (A) 50° (B) 60° (C) 70° (D) 80°. Give justification.",
+    { "∠APB": "80°" }, "OP bisects the angle between the tangents",
+    ["∠APO = [1|2] × 80° = 40°", "∠OAP = 90°", "∠POA = 180° − 90° − 40° = 50°"], "(A) 50°", "ci_q80"),
+  Q("Exercise 10.2, Q4", "Prove that the tangents drawn at the ends of a diameter of a circle are parallel.",
+    { "Diameter": "AB", "Tangents": "PQ at A and RS at B" }, TAN,
+    ["OA ⊥ PQ and OB ⊥ RS.", "∠OAQ = 90° and ∠OBR = 90°.", "These are alternate angles with the transversal AB, and they are equal."],
+    "PQ ∥ RS", "ci_diam"),
+  Q("Exercise 10.2, Q5", "Prove that the perpendicular at the point of contact to the tangent to a circle passes through the centre.",
+    { "Tangent": "AB touching at P" }, TAN,
+    ["By Theorem 10.1 the radius OP is perpendicular to AB.", "Through the point P only one line can be drawn perpendicular to AB.", "So the perpendicular to AB at P is the line PO itself."],
+    "The perpendicular at P passes through the centre O", "ci_perp"),
+  Q("Exercise 10.2, Q6", "The length of a tangent from a point A at distance 5 cm from the centre of the circle is 4 cm. Find the radius of the circle.",
+    { "OA": "5 cm", "Tangent AP": "4 cm" }, PYT,
+    ["OP ⊥ AP", "OP^{2} = 5^{2} − 4^{2} = 9", "OP = 3 cm"], "Radius = 3 cm"),
+  Q("Exercise 10.2, Q7", "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+    { "Radii": "5 cm and 3 cm" }, PYT,
+    ["Let the chord AB touch the smaller circle at P. OP ⊥ AB, so AP = BP.", "AP^{2} = OB^{2} − OP^{2} = 25 − 9 = 16", "AP = 4 cm and AB = 2 × 4"], "8 cm", "ci_conc53"),
+  Q("Exercise 10.2, Q8", "A quadrilateral ABCD is drawn to circumscribe a circle. Prove that AB + CD = AD + BC.",
+    { "Points of contact": "P on AB, Q on BC, R on CD, S on DA" }, EQ,
+    ["AP = AS, BP = BQ, CR = CQ, DR = DS", "Add all four: (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ)", "AB + CD = AD + BC"], "AB + CD = AD + BC", "ci_quad"),
+  Q("Exercise 10.2, Q9", "XY and X'Y' are two parallel tangents to a circle with centre O and another tangent AB with point of contact C intersecting XY at A and X'Y' at B. Prove that ∠AOB = 90°.",
+    { "Parallel tangents": "XY at P and X'Y' at Q", "Third tangent": "AB at C" }, "RHS congruence",
+    ["Join OC. In △OPA and △OCA: OP = OC, OA is common and both have a right angle.", "So △OPA ≅ △OCA and ∠POA = ∠COA.", "In the same way ∠QOB = ∠COB.", "POQ is a straight line, so ∠POA + ∠COA + ∠COB + ∠QOB = 180°.", "2(∠COA + ∠COB) = 180°"],
+    "∠AOB = 90°", "ci_fig1013"),
+  Q("Exercise 10.2, Q10", "Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line segment joining the points of contact at the centre.",
+    { "Tangents": "PA and PB from P" }, TAN,
+    ["∠OAP = ∠OBP = 90°", "In quadrilateral OAPB, ∠APB + ∠AOB + 90° + 90° = 360°.", "∠APB + ∠AOB = 180°"], "The two angles are supplementary", "ci_suppl"),
+  Q("Exercise 10.2, Q11", "Prove that the parallelogram circumscribing a circle is a rhombus.",
+    { "Parallelogram": "ABCD circumscribing a circle" }, "AB + CD = AD + BC for a quadrilateral round a circle",
+    ["AB + CD = AD + BC", "In a parallelogram AB = CD and AD = BC.", "2AB = 2BC, so AB = BC.", "Adjacent sides are equal, so all four sides are equal."], "ABCD is a rhombus", "ci_rhombus"),
+  Q("Exercise 10.2, Q12", "A triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively. Find the sides AB and AC.",
+    { "r": "4 cm", "BD": "8 cm", "DC": "6 cm" }, "Area = r × s, and Heron's formula",
+    ["BF = BD = 8 cm, CE = CD = 6 cm, AF = AE = x.", "AB = x + 8, AC = x + 6, BC = 14 and s = x + 14.", "Area = 4(x + 14)", "Heron: area = √((x + 14) × x × 6 × 8) = √(48x(x + 14))", "48x(x + 14) = 16(x + 14)^{2}, so 3x = x + 14 and x = 7."],
+    "AB = 15 cm and AC = 13 cm", "ci_fig1014", "The area is found in two ways and the two results are made equal."),
+  Q("Exercise 10.2, Q13", "Prove that opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre of the circle.",
+    { "Quadrilateral": "ABCD touching the circle at P, Q, R, S" }, "RHS congruence",
+    ["Join O to the four corners and the four points of contact.", "△OAP ≅ △OAS, so ∠AOP = ∠AOS = a. Similarly the other pairs are b, c and d.", "2(a + b + c + d) = 360°, so a + b + c + d = 180°.", "∠AOB + ∠COD = (a + b) + (c + d) = 180°, and ∠BOC + ∠AOD = 180°."],
+    "Opposite sides subtend supplementary angles at O", "ci_opposite"),
+];

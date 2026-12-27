@@ -153,6 +153,9 @@ import { PY_D } from "../data/pyNotesD";
 import { TRI_A } from "../data/triNotesA";
 import { TRI_C } from "../data/triNotesC";
 import { TRI_D } from "../data/triNotesD";
+import { CIR_A } from "../data/cirNotesA";
+import { CIR_B } from "../data/cirNotesB";
+import { CIR_C } from "../data/cirNotesC";
 import type { CBlock, CTopic } from "../data/carbonNotesTypes";
 
 // Class X Chemistry notes: "Carbon and its Compounds" and "Acids, Bases and Salts". Simple words, point by point, with clear diagrams.
@@ -209,6 +212,7 @@ const CHAPTERS = {
   realNumbers: { topics: [...RN_A, ...RN_B, ...RN_C, ...RN_D], title: "Real Numbers", mapId: "rn_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Real-Numbers-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Real-Numbers-Notes.pdf" },
   poly10: { topics: [...PY_A, ...PY_B, ...PY_C, ...PY_D], title: "Polynomials", mapId: "py_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Polynomials-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Polynomials-Notes.pdf" },
   tri10: { topics: [...TRI_A, ...TRI_C, ...TRI_D], title: "Triangles", mapId: "tr_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Triangles-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Triangles-Notes.pdf" },
+  circ10: { topics: [...CIR_A, ...CIR_B, ...CIR_C], title: "Circles", mapId: "ci_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Circles-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Circles-Notes.pdf" },
   tales8: { topics: [...TD_A, ...TD_B, ...TD_C, ...TD_D, ...TD_E], title: "Tales by Dots and Lines", mapId: "td_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" },
   themes8: { topics: [...GT_A, ...GT_B, ...GT_C, ...GT_D, ...GT_E], title: "Exploring Some Geometric Themes", mapId: "gt_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Geometric-Themes-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Geometric-Themes-Notes.pdf" },
   area8: { topics: [...AREA_A, ...AREA_B, ...AREA_C, ...AREA_D, ...AREA_E], title: "Area", mapId: "area_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Area-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Area-Notes.pdf" },
@@ -324,7 +328,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
     case "ul": return <ul className="list-disc pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ul>;
     case "ol": return <ol className="list-decimal pl-5 text-sm font-semibold leading-relaxed space-y-2">{b.items.map((it, i) => <li key={i}>{rich(it)}</li>)}</ol>;
     case "table": return <Table head={b.head} rows={b.rows} light={light} />;
-    case "anim": return b.id.startsWith("py-") || b.id.startsWith("tr-") || b.id.startsWith("sk-") ? <MathAnim id={b.id} /> : <Anim3D id={b.id} />;
+    case "anim": return b.id.startsWith("py-") || b.id.startsWith("tr-") || b.id.startsWith("sk-") || b.id.startsWith("ci-") ? <MathAnim id={b.id} /> : <Anim3D id={b.id} />;
     case "dia": return <div className="flex justify-center"><Dia id={b.id} /></div>;
     case "dias": return <div className="flex flex-wrap justify-center gap-4">{b.ids.map((id) => <Dia key={id} id={id} max={b.ids.length > 2 ? 300 : 400} />)}</div>;
     case "mindmap": return <div className="overflow-x-auto"><div className="min-w-[760px]"><Dia id={mapId} max={1000} /></div></div>;
@@ -377,7 +381,7 @@ const Block: React.FC<{ b: CBlock; light: boolean; mapId: string }> = ({ b, ligh
   }
 };
 
-export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon", custom, completeLabel = "Go to Solved Questions" }: { custom?: { topics: CTopic[]; title: string; mapId: string; pdfUrl?: string; pdfName: string }; completeLabel?: string; isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "poly10" | "tri10" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" | "sv9" | "pm9" }) {
+export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, chapter = "carbon", custom, completeLabel = "Go to Solved Questions" }: { custom?: { topics: CTopic[]; title: string; mapId: string; pdfUrl?: string; pdfName: string }; completeLabel?: string; isLightMode?: boolean; onBack?: () => void; onCompleteNotes?: () => void; chapter?: "carbon" | "acids" | "metals" | "electricity" | "environment" | "magnetic" | "harmony" | "solutions" | "emheat" | "forces" | "fractions" | "baudhayana" | "area8" | "themes8" | "tales8" | "realNumbers" | "poly10" | "tri10" | "circ10" | "atom9" | "bond9" | "repro9" | "combine9" | "powerplay8" | "story8" | "numplay8" | "distribute8" | "propa8" | "propb8" | "algplay8" | "sqc8" | "quad8" | "pressure8" | "keeptime8" | "earth8" | "inv8" | "pn8" | "ec8" | "hl8" | "iv8" | "li8" | "numbers9" | "algebra9" | "linpoly9" | "measure9" | "orient9" | "seq9" | "sv9" | "pm9" }) {
   const CH = custom ?? CHAPTERS[chapter];
   const TOPICS = CH.topics;
   const [activeId, setActiveId] = useState<string>(TOPICS[0].id);
@@ -400,7 +404,7 @@ export function LearnCarbon10({ isLightMode = false, onBack, onCompleteNotes, ch
 
       <aside className={`hidden md:flex md:w-80 shrink-0 flex-col overflow-y-auto select-none ${isLightMode ? "bg-white border-r border-slate-200" : "bg-[#0d1424] border-r border-[#1e293b]"}`}>
         <div className={`p-4 border-b ${isLightMode ? "border-slate-200" : "border-slate-800"}`}>
-          <div className="flex items-center gap-2">{custom || chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "poly10" || chapter === "tri10" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "sv9" || chapter === "pm9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
+          <div className="flex items-center gap-2">{custom || chapter === "fractions" || chapter === "baudhayana" || chapter === "area8" || chapter === "themes8" || chapter === "tales8" || chapter === "realNumbers" || chapter === "poly10" || chapter === "tri10" || chapter === "circ10" || chapter === "combine9" || chapter === "numbers9" || chapter === "algebra9" || chapter === "linpoly9" || chapter === "measure9" || chapter === "orient9" || chapter === "seq9" || chapter === "sv9" || chapter === "pm9" || chapter === "powerplay8" || chapter === "story8" || chapter === "numplay8" || chapter === "distribute8" || chapter === "propa8" || chapter === "propb8" || chapter === "algplay8" || chapter === "sqc8" || chapter === "quad8" ? <Sigma className="w-5 h-5 text-emerald-500" /> : chapter === "repro9" ? <Sprout className="w-5 h-5 text-emerald-500" /> : <FlaskConical className="w-5 h-5 text-emerald-500" />}<h3 className={`text-base font-black tracking-wider uppercase ${isLightMode ? "text-slate-800" : "text-slate-100"}`}>{CH.title}</h3></div>
           {CH.pdfUrl && <DownloadNotesLink href={CH.pdfUrl} fileName={CH.pdfName} isLightMode={isLightMode} />}
         </div>
         <nav className="flex-1 p-2 space-y-1">

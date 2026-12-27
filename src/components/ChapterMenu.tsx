@@ -31,7 +31,7 @@ export type NotesMenuActions = {
   setPhysicsChapter10: (v: P10) => void;
   setChemChapter10: (v: C10) => void;
   setBioChapter10: (v: B10) => void;
-  setMathsChapter10: (v: 'real' | 'poly' | 'tri') => void;
+  setMathsChapter10: (v: 'real' | 'poly' | 'tri' | 'circ') => void;
   openSainik: (topic: SainikTopicKey, part: SainikPart) => void;
 };
 
@@ -180,6 +180,7 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
             leaf('rn', 'Real Numbers', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('real'); changeView(dest('mathsNotes10')); }),
             leaf('po', 'Polynomials', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('poly'); changeView(dest('mathsNotes10')); }),
             leaf('tr', 'Triangles', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('tri'); changeView(dest('mathsNotes10')); }),
+            leaf('cir', 'Circles', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('circ'); changeView(dest('mathsNotes10')); }),
           ]),
           branch('c10>science', 'Science', [
             branch('c10>science>physics', 'Physics', [
