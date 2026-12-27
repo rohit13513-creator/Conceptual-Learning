@@ -1,5 +1,5 @@
 import type { CTopic } from "../carbonNotesTypes";
-import { examples, practice } from "./build";
+import { examples } from "./build";
 import { SK_ROMAN_EX as X } from "./romanEx";
 
 export const SK_ROMAN: CTopic[] = [
@@ -35,6 +35,7 @@ export const SK_ROMAN: CTopic[] = [
       { t: "table", head: ["Wrong", "Right"], rows: [["IIII", "IV (4)"], ["XXXX", "XL (40)"], ["VV", "X (10)"], ["LL", "C (100)"], ["CCCC", "CD (400)"]] },
       { t: "key", title: "Rule 2: Addition", s: "A **smaller symbol written after** (to the right of) a larger symbol is **added**." },
       { t: "eq", lines: ["VI = 5 + 1 = 6", "XII = 10 + 2 = 12", "LX = 50 + 10 = 60", "MDC = 1000 + 500 + 100 = 1600", "MDCLXVI = 1000 + 500 + 100 + 50 + 10 + 5 + 1 = 1666"] },
+      ...examples(X, 1, 2),
     ],
   },
   {
@@ -49,6 +50,7 @@ export const SK_ROMAN: CTopic[] = [
       { t: "key", title: "Rule 4: A small symbol in the middle", s: "A smaller symbol placed **between two larger symbols** is subtracted from the symbol **after** it." },
       { t: "eq", lines: ["XIV = X + IV = 10 + 4 = 14", "XIX = X + IX = 10 + 9 = 19", "MCM = M + CM = 1000 + 900 = 1900"] },
       { t: "p", s: "LXL is not allowed; 90 is written **XC**." },
+      ...examples(X, 3, 4),
     ],
   },
   {
@@ -58,7 +60,7 @@ export const SK_ROMAN: CTopic[] = [
       { t: "key", title: "Bar (vinculum)", s: "A horizontal line drawn over a symbol **multiplies its value by 1000**." },
       { t: "table", head: ["With a bar", "V̅", "X̅", "L̅", "C̅", "D̅", "M̅"], rows: [["Value", "5,000", "10,000", "50,000", "1,00,000", "5,00,000", "10,00,000"]] },
       { t: "p", s: "Without the bar, the largest number that can be written is **3999 = MMMCMXCIX** and the smallest is **1 = I**." },
-      ...examples(X, 1, 4),
+      ...examples(X, 29),
     ],
   },
   {
@@ -78,7 +80,7 @@ export const SK_ROMAN: CTopic[] = [
       { t: "ol", items: ["Break the number into thousands, hundreds, tens and ones.", "Write each part from the table above.", "Join the parts from left to right. Never use a shortcut such as IC or IM."] },
       { t: "h", s: "Roman to number" },
       { t: "ol", items: ["Read the symbols from left to right.", "If a symbol is smaller than the one after it, the two make one pair; take its value from the six pairs.", "Otherwise take the value of the symbol itself.", "Add all the parts."] },
-      ...examples(X, 5, 11),
+      ...examples(X, 8, 9),
     ],
   },
   {
@@ -89,7 +91,7 @@ export const SK_ROMAN: CTopic[] = [
       { t: "table", head: ["Question", "Working", "Answer"], rows: [["L + XXV", "50 + 25 = 75", "LXXV"], ["C − XLV", "100 − 45 = 55", "LV"], ["XII × V", "12 × 5 = 60", "LX"], ["[CXX|VI]", "[120|6] = 20", "XX"]] },
       { t: "p", s: "**Comparing:** change all numerals to ordinary numbers first. More symbols does **not** mean a bigger number: VIII has 4 symbols but is 8, while X has 1 symbol and is 10." },
       { t: "p", s: "**Successor** is 1 more and **predecessor** is 1 less. Change, add or subtract 1, and change back." },
-      ...examples(X, 12, 14),
+      ...examples(X, 12, 13),
     ],
   },
   {
@@ -114,18 +116,8 @@ export const SK_ROMAN: CTopic[] = [
       ] },
     ],
   },
-  ...practice("skr", X, 15, 63),
   {
     id: "skr_map", category: "Mind map", title: "Mind Map", heading: "Roman Numerals at a Glance", sub: "The whole topic on one page.",
     blocks: [{ t: "mindmap" }],
-  },
-  {
-    id: "skr_cc", category: "Competition Corner", title: "Counting Puzzles", heading: "Competition Corner: Counting Patterns",
-    sub: "Harder questions for a high rank.",
-    blocks: [
-      { t: "key", title: "Symbol count", s: "The symbols in a numeral are the total of those in its ones, tens, hundreds and thousands parts. In each place the digits 1 to 9 need **1, 2, 3, 2, 1, 2, 3, 4, 2** symbols, so **8** (VIII, LXXX, DCCC) always needs the most." },
-      { t: "key", title: "A symbol in a range", s: "To count how often a symbol appears from 1 to n, look place by place: **L** appears in every number from 40 to 89, since 40 to 49 use XL and 50 to 89 begin with L." },
-      ...examples(X, 64, 75),
-    ],
   },
 ];

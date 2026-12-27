@@ -1,5 +1,5 @@
 import type { CTopic } from "../carbonNotesTypes";
-import { examples, practice } from "./build";
+import { examples } from "./build";
 import { SK_PRIMES_EX as X } from "./primesEx";
 
 export const SK_PRIMES: CTopic[] = [
@@ -30,6 +30,7 @@ export const SK_PRIMES: CTopic[] = [
       { t: "p", s: "From 1 to 50 there are **15** primes, from 51 to 100 there are **10**, so **25** from 1 to 100." },
       { t: "table", head: ["Fact", "Answer"], rows: [["Smallest prime", "2"], ["Smallest composite", "4"], ["Only even prime", "2"], ["Smallest odd composite", "9"], ["Smallest odd prime", "3"], ["Largest 1-digit prime", "7"], ["Smallest 2-digit prime", "11"], ["Largest 2-digit prime", "97"], ["Smallest 3-digit prime", "101"], ["Largest 3-digit prime", "997"]] },
       { t: "ul", items: ["All primes except 2 are odd, but not all odd numbers are prime: 9, 15, 21, 25, 27 are odd composites.", "The sum of two odd primes is always even.", "Every even number greater than 2 that has ever been tested is a sum of two primes: 10 = 3 + 7 = 5 + 5."] },
+      ...examples(X, 10),
     ],
   },
   {
@@ -40,6 +41,7 @@ export const SK_PRIMES: CTopic[] = [
       { t: "key", title: "Prime triplet", s: "(3, 5, 7) is the only set of three consecutive odd numbers that are all prime." },
       { t: "key", title: "Co-prime numbers", s: "Two numbers whose **only common factor is 1**, such as (8, 15), (4, 9), (7, 10)." },
       { t: "ul", items: ["Co-primes need not be prime: 8 and 15 are both composite but co-prime.", "Any two different primes are co-prime.", "Any two consecutive numbers are co-prime.", "1 is co-prime with every number."] },
+      ...examples(X, 30),
     ],
   },
   {
@@ -78,23 +80,11 @@ export const SK_PRIMES: CTopic[] = [
       { t: "h", s: "Even, odd and perfect numbers" },
       { t: "ul", items: ["**Even** numbers are divisible by 2 (0, 2, 4, …); **odd** numbers are not (1, 3, 5, …).", "A **perfect number** equals the sum of its factors other than itself: 6 = 1 + 2 + 3 and 28 = 1 + 2 + 4 + 7 + 14.", "A number with exactly 3 factors is the square of a prime: 4, 9, 25, 49."] },
       { t: "note", title: "Common mistakes", s: "‘1 is prime’ is wrong (it has only one factor). ‘2 is composite because it is even’ is wrong. ‘All odd numbers are prime’ is wrong. ‘Co-primes must be primes’ is wrong." },
+      ...examples(X, 35),
     ],
   },
-  ...practice("skp", X, 5, 55),
   {
     id: "skp_map", category: "Mind map", title: "Mind Map", heading: "Primes at a Glance", sub: "The whole topic on one page.",
     blocks: [{ t: "mindmap" }],
-  },
-  {
-    id: "skp_cc", category: "Competition Corner", title: "Factor Puzzles", heading: "Competition Corner: Factors, HCF, LCM and Zeros",
-    sub: "Harder questions for a high rank.",
-    blocks: [
-      { t: "key", title: "Why the factor-count rule works", s: "If N = p^{a} × q^{b} (p, q different primes), every factor of N takes some of the p’s (0 to a) and some of the q’s (0 to b). So there are (a + 1) × (b + 1) factors." },
-      { t: "p", s: "Factors come in pairs (d and [N|d]), so a number has an **odd** number of factors only when it is a **perfect square**." },
-      { t: "key", title: "Primes are 6k ± 1", s: "Every prime greater than 3 is one more or one less than a multiple of 6. The reverse is not always true: 25 = 6 × 4 + 1 is not prime." },
-      { t: "key", title: "HCF and LCM from prime factors", s: "**HCF:** multiply the common prime factors, each with its smaller power. **LCM:** multiply all the prime factors, each with its greater power. For two numbers, HCF × LCM = product of the numbers." },
-      { t: "key", title: "Zeros at the end of a product", s: "Each 0 at the end comes from one pair 2 × 5. In 1 × 2 × 3 × … × n there are more 2s than 5s, so the number of end zeros = the number of 5s in it." },
-      ...examples(X, 56, 65),
-    ],
   },
 ];

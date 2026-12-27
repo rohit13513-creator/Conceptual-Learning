@@ -1,4 +1,5 @@
-import { assemble, num, r, type Raw } from "./gen";
+import { assemble, fromNotes, num, r, type Raw } from "./gen";
+import { SK_PRIMES_EX } from "./primesEx";
 
 export const factors = (n: number) => Array.from({ length: n }, (_x, i) => i + 1).filter((k) => n % k === 0);
 export const isPrime = (n: number) => n > 1 && factors(n).length === 2;
@@ -75,4 +76,4 @@ export const SK_PRIMES_SET = assemble([
     other([[36, 30], [48, 72], [54, 24], [60, 45], [84, 36]]), digit([["4*5", 3], ["72*", 4], ["5*8", 9], ["6*4", 8], ["31*", 6], ["2*75", 3], ["91*6", 11], ["7*2", 9]]),
     sumPrimes([[1, 10], [10, 20], [20, 40], [40, 60], [80, 100]]), zeros([10, 25, 30, 50, 100]), smallestBy([[2, 3, 4], [4, 5, 6], [8, 12, 18], [3, 5, 9], [6, 10, 15]]),
     howMany([48, 64, 81, 96, 60, 210]), factorise([210, 360, 420, 504, 625, 1001]), next([113, 127, 140])],
-]);
+], fromNotes(SK_PRIMES_EX, 56));

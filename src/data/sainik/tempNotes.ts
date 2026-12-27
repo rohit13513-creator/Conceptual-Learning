@@ -1,5 +1,5 @@
 import type { CTopic } from "../carbonNotesTypes";
-import { examples, practice } from "./build";
+import { examples } from "./build";
 import { SK_TEMP_EX as X } from "./tempEx";
 
 export const SK_TEMP: CTopic[] = [
@@ -44,6 +44,7 @@ export const SK_TEMP: CTopic[] = [
         ["Parts between freezing and boiling", "100", "180", "100"],
       ] },
       { t: "ul", items: ["**Celsius** (also called centigrade) is used in daily life in India; named after Anders Celsius.", "**Fahrenheit** is used for body temperature on some thermometers; named after Daniel Gabriel Fahrenheit.", "**Kelvin** is the SI unit of temperature, written as K **without** the degree sign; named after Lord Kelvin.", "**Absolute zero:** 0 K = −273 °C, the lowest possible temperature. A Kelvin reading is never negative."] },
+      ...examples(X, 26),
     ],
   },
   {
@@ -59,7 +60,7 @@ export const SK_TEMP: CTopic[] = [
         ["K → °C", "C = K − 273", "Subtract 273"],
         ["°F → K", "Change to °C, then add 273", "Two steps"],
       ] },
-      ...examples(X, 1, 5),
+      ...examples(X, 1, 2),
     ],
   },
   {
@@ -73,6 +74,7 @@ export const SK_TEMP: CTopic[] = [
       { t: "p", s: "The lower the number, the colder it is: −10 °C < −3 °C < 0 °C < 4 °C." },
       { t: "anim", id: "sk-numberline" },
       { t: "ul", items: ["**Rise** → move up (add): from −4 °C, a rise of 10 °C gives −4 + 10 = 6 °C.", "**Fall** → move down (subtract): from 3 °C, a fall of 8 °C gives 3 − 8 = −5 °C.", "**Difference** between a reading above zero and one below zero: add the two numbers. Between 8 °C and −3 °C it is 8 + 3 = 11 °C."] },
+      ...examples(X, 32),
     ],
   },
   {
@@ -82,24 +84,13 @@ export const SK_TEMP: CTopic[] = [
       { t: "key", title: "Average temperature", s: "The **sum of all the readings divided by the number of readings**." },
       { t: "eq", lines: ["Average = [Sum of all the temperatures|Number of readings]"] },
       { t: "key", title: "Range", s: "**Highest temperature − lowest temperature.**" },
-      ...examples(X, 6, 7),
       { t: "h", s: "Important facts to remember" },
       { t: "ul", items: ["Normal body temperature: 37 °C = 98.6 °F = 310 K; a higher reading means fever.", "Ice melts at 0 °C; water boils at 100 °C (at sea level).", "Celsius and Fahrenheit readings are equal at −40.", "Kelvin = Celsius + 273.", "Room temperature is about 25 °C.", "To compare readings in different units, first change all of them to the same unit."] },
+      ...examples(X, 6, 7),
     ],
   },
-  ...practice("skt", X, 8, 54),
   {
     id: "skt_map", category: "Mind map", title: "Mind Map", heading: "Temperature at a Glance", sub: "The whole topic on one page.",
     blocks: [{ t: "mindmap" }],
-  },
-  {
-    id: "skt_cc", category: "Competition Corner", title: "Harder Questions", heading: "Competition Corner: Faulty and New Scales",
-    sub: "Harder questions for a high rank.",
-    blocks: [
-      { t: "key", title: "Any scale at all", s: "On every correct thermometer the reading divides the gap between freezing and boiling in the same ratio:" },
-      { t: "eq", lines: ["[C − 0|100 − 0] = [X − L|U − L]", "L = its reading in melting ice, U = its reading in boiling water"] },
-      { t: "p", s: "On the **Réaumur** scale ice melts at 0 and water boils at 80, so [R|4] = [C|5]." },
-      ...examples(X, 55, 67),
-    ],
   },
 ];

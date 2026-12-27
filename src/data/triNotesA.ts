@@ -1,10 +1,10 @@
 import type { CBlock, CTopic } from "./carbonNotesTypes";
 
 // Class X Maths, Chapter 6 "Triangles": notes from NCERT and the teacher's notes, part 1 (similar figures, Thales
-// theorem and its converse). [a|b] is drawn as a stacked fraction. Question and example numbers follow his notes.
+// theorem and its converse). [a|b] is drawn as a stacked fraction. 
 
-export const ex = (n: number, q: string, steps: string[], ans: string): CBlock => ({ t: "ex", title: `Solved example ${n}`, q, steps, ans });
-export const qn = (n: number, q: string, steps: string[], ans: string): CBlock => ({ t: "ex", title: `Question ${n}`, q, steps, ans });
+// A topic is explained first and its one or two examples come at its end. The textbook questions are in Solved NCERT.
+export const ex = (_n: number, q: string, steps: string[], ans: string): CBlock => ({ t: "ex", title: "Example", q, steps, ans });
 
 export const TRI_A: CTopic[] = [
   {
@@ -44,10 +44,13 @@ export const TRI_A: CTopic[] = [
       { t: "anim", id: "tr-conditions" },
       { t: "dia", id: "tr_notsimilar" },
       { t: "ul", items: ["A square and a rectangle have **equal angles** but sides not in the same ratio.", "A square and a rhombus have **sides in the same ratio** but angles not equal."] },
+      { t: "dia", id: "tr_rhombus" },
+      ex(3, "Are the rhombus PQRS of side 1.5 cm and the square ABCD of side 3 cm similar?",
+        ["Sides: [PQ|AB] = [1.5|3] = [1|2], and the same for every pair. So the sides are proportional.", "Angles: the angles of the rhombus PQRS are not 90°, while every angle of the square is 90°.", "The corresponding angles are not equal."], "They are not similar"),
     ],
   },
   {
-    id: "tr3", category: "Similar figures", title: "Shadow Activity and Questions 1 to 3", heading: "Activity: the Shadow of a Polygon",
+    id: "tr3", category: "Similar figures", title: "The Shadow Activity", heading: "Activity: the Shadow of a Polygon",
     sub: "A figure and its enlarged shadow are similar.",
     blocks: [
       { t: "act", title: "The shadow of a quadrilateral",
@@ -55,14 +58,6 @@ export const TRI_A: CTopic[] = [
         see: ["A1 lies on ray OA, B1 on ray OB, C1 on ray OC and D1 on ray OD.", "∠A = ∠A1, ∠B = ∠B1, ∠C = ∠C1 and ∠D = ∠D1.", "[AB|A1B1] = [BC|B1C1] = [CD|C1D1] = [DA|D1A1]"],
         why: ["Light travels in straight lines, so the shadow is an enlargement of ABCD.", "So the two quadrilaterals are similar."] },
       { t: "anim", id: "tr-shadow" },
-      qn(1, "Fill in the blanks. (i) All circles are ____. (congruent, similar) (ii) All squares are ____. (similar, congruent) (iii) All ____ triangles are similar. (isosceles, equilateral) (iv) Two polygons of the same number of sides are similar, if their corresponding angles are ____ and their corresponding sides are ____. (equal, proportional)",
-        ["(i) similar", "(ii) similar", "(iii) equilateral", "(iv) equal, proportional"], "similar, similar, equilateral, equal and proportional"),
-      qn(2, "Give two different examples of a pair of (i) similar figures (ii) non-similar figures.",
-        ["(i) Two circles of radii 2 cm and 5 cm; two equilateral triangles of sides 3 cm and 6 cm.", "(ii) A square and a rectangle with unequal sides; an equilateral triangle and a right triangle."], "as above"),
-      { t: "p", s: "**Question 3.** State whether the quadrilaterals PQRS and ABCD are similar or not." },
-      { t: "dia", id: "tr_rhombus" },
-      qn(3, "Are the rhombus PQRS of side 1.5 cm and the square ABCD of side 3 cm similar?",
-        ["Sides: [PQ|AB] = [1.5|3] = [1|2], and the same for every pair. So the sides are proportional.", "Angles: the angles of the rhombus PQRS are not 90°, while every angle of the square is 90°.", "The corresponding angles are not equal."], "They are not similar"),
     ],
   },
   {
@@ -101,6 +96,10 @@ export const TRI_A: CTopic[] = [
       { t: "p", s: "From (1), (2) and (3):" },
       { t: "eq", lines: ["[AD|DB] = [AE|EC]"] },
       { t: "note", title: "Two more forms you will use", s: "If DE ∥ BC, then also **[AD|AB] = [AE|AC]** and **[DB|AB] = [EC|AC]**." },
+      ex(10, "In △ABC, DE ∥ BC, AD = 4 cm, AB = 10 cm and AC = 15 cm. Find AE.", ["[AD|AB] = [AE|AC]", "[4|10] = [AE|15]"], "AE = 6 cm"),
+      { t: "dia", id: "tr_trapezium" },
+      ex(2, "ABCD is a trapezium with AB ∥ DC. E and F are points on the non-parallel sides AD and BC such that EF ∥ AB. Show that [AE|ED] = [BF|FC].",
+        ["Join AC, meeting EF at G.", "AB ∥ DC and EF ∥ AB, so EF ∥ DC (lines parallel to the same line).", "In △ADC, EG ∥ DC: [AE|ED] = [AG|GC] (Theorem 1)", "In △CAB, GF ∥ AB: [CG|AG] = [CF|BF], so [AG|GC] = [BF|FC]"], "[AE|ED] = [BF|FC]"),
     ],
   },
   {
@@ -125,18 +124,7 @@ export const TRI_A: CTopic[] = [
       { t: "p", s: "Adding 1 to both sides:" },
       { t: "eq", lines: ["[AC|EC] = [AC|E1C]"] },
       { t: "p", s: "So EC = E1C. This means E and E1 are the **same point**, and therefore **DE ∥ BC**." },
-    ],
-  },
-  {
-    id: "tr7", category: "Thales theorem", title: "Solved Examples 1 to 3", heading: "Using the Two Theorems",
-    sub: "Three NCERT examples.",
-    blocks: [
-      { t: "dia", id: "tr_ex1" },
-      ex(1, "A line intersects sides AB and AC of △ABC at D and E and is parallel to BC. Prove that [AD|AB] = [AE|AC].",
-        ["DE ∥ BC, so [AD|DB] = [AE|EC] (Theorem 1)", "Inverting: [DB|AD] = [EC|AE]", "Adding 1 to both sides: [DB + AD|AD] = [EC + AE|AE]", "That is, [AB|AD] = [AC|AE]"], "[AD|AB] = [AE|AC]"),
-      { t: "dia", id: "tr_trapezium" },
-      ex(2, "ABCD is a trapezium with AB ∥ DC. E and F are points on the non-parallel sides AD and BC such that EF ∥ AB. Show that [AE|ED] = [BF|FC].",
-        ["Join AC, meeting EF at G.", "AB ∥ DC and EF ∥ AB, so EF ∥ DC (lines parallel to the same line).", "In △ADC, EG ∥ DC: [AE|ED] = [AG|GC] (Theorem 1)", "In △CAB, GF ∥ AB: [CG|AG] = [CF|BF], so [AG|GC] = [BF|FC]"], "[AE|ED] = [BF|FC]"),
+      ex(11, "D and E are on AB and AC with AD = 6, DB = 9, AE = 8, EC = 12. Is DE ∥ BC?", ["[6|9] = [2|3] and [8|12] = [2|3]"], "Yes, DE ∥ BC"),
       { t: "dia", id: "tr_pst" },
       ex(3, "In △PQR, S is on PQ and T is on PR with [PS|SQ] = [PT|TR] and ∠PST = ∠PRQ. Prove that PQR is an isosceles triangle.",
         ["[PS|SQ] = [PT|TR], so ST ∥ QR (Theorem 2)", "So ∠PST = ∠PQR (corresponding angles)", "Given ∠PST = ∠PRQ, so ∠PRQ = ∠PQR", "Sides opposite equal angles are equal: PQ = PR"], "△PQR is isosceles"),

@@ -1,4 +1,5 @@
-import { assemble, num, r, type Raw } from "./gen";
+import { assemble, fromNotes, num, r, type Raw } from "./gen";
+import { SK_ANGLES_EX } from "./anglesEx";
 
 const d = (v: number) => `${num(v)}°`;
 const kind = (v: number) => (v === 0 ? "Zero angle" : v < 90 ? "Acute angle" : v === 90 ? "Right angle" : v < 180 ? "Obtuse angle" : v === 180 ? "Straight angle" : v < 360 ? "Reflex angle" : "Complete angle");
@@ -70,4 +71,4 @@ export const SK_ANGLES_SET = assemble([
     solve([["An angle is 30° more than its complement. The angle is:", 60, "x = (90° − x) + 30°, so 2x = 120°."], ["An angle is 40° less than its supplement. The angle is:", 70, "x = (180° − x) − 40°, so 2x = 140°."], ["An angle is half of its complement. The angle is:", 30, "x = [90° − x|2], so 3x = 90°."], ["The supplement of an angle is three times its complement. The angle is:", 45, "180° − x = 3 × (90° − x), so 2x = 90°."], ["The reflex angle of x is 5 times x. Find x.", 60, "360° − x = 5x, so x = 60°."]]),
     clockAt([[2, 30], [9, 15], [3, 20], [7, 40], [4, 10], [11, 20], [5, 24], [8, 30], [1, 20], [10, 10]]), poly([5, 6, 8, 10, 12, 7, 9]), regular([5, 6, 8, 9, 10, 12]), sides([5, 6, 8, 9, 10, 12]),
     rays([4, 5, 6, 7, 8]), mirror([[4, 35], [3, 20], [8, 10], [1, 45], [10, 50], [6, 15]])],
-]);
+], fromNotes(SK_ANGLES_EX, 58));

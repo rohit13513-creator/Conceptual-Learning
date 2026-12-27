@@ -1,7 +1,7 @@
 import type { CTopic } from "./carbonNotesTypes";
 import { ex } from "./triNotesA";
 
-// Class X Maths "Triangles", part 3: the criteria for similarity (AAA, AA, SSS, SAS, RHS) and NCERT examples 4 to 8.
+// Class X Maths "Triangles", part 3: the criteria for similarity (AAA, AA, SSS, SAS, RHS) and one worked example at the end of each.
 
 export const TRI_C: CTopic[] = [
   {
@@ -35,6 +35,12 @@ export const TRI_C: CTopic[] = [
       { t: "eq", lines: ["[AB|DE] = [BC|EF] = [AC|DF], so △ABC ~ △DEF"] },
       { t: "key", title: "AA similarity criterion", s: "If **two angles** of one triangle are equal to two angles of another triangle, then the two triangles are **similar**." },
       { t: "p", s: "**Why:** the angles of a triangle add up to 180°, so the third angles are also equal." },
+      { t: "dia", id: "tr_ex4" },
+      ex(4, "If PQ ∥ RS, prove that △POQ ~ △SOR.", ["PQ ∥ RS, so ∠P = ∠S and ∠Q = ∠R (alternate angles)", "∠POQ = ∠SOR (vertically opposite angles)"], "△POQ ~ △SOR (AAA)"),
+      ex(7, "A girl of height 90 cm is walking away from the base of a lamp-post at a speed of 1.2 m/s. The lamp is 3.6 m above the ground. Find the length of her shadow after 4 seconds.",
+        ["Let AB be the lamp-post, CD the girl and DE = x m her shadow.", "BD = 1.2 × 4 = 4.8 m", "∠B = ∠D = 90° and ∠E is common, so △ABE ~ △CDE (AA)", "[BE|DE] = [AB|CD], so [4.8 + x|x] = [3.6|0.9] = 4", "4.8 + x = 4x, so x = 1.6"], "Her shadow is 1.6 m long"),
+      { t: "anim", id: "tr-lamp" },
+      { t: "dia", id: "tr_lamp" },
     ],
   },
   {
@@ -50,6 +56,8 @@ export const TRI_C: CTopic[] = [
       { t: "ul", items: ["[DP|DE] = [DQ|DF], so [DP|PE] = [DQ|QF] and PQ ∥ EF (Theorem 2).", "So ∠P = ∠E and ∠Q = ∠F, and △DPQ ~ △DEF (AAA). This gives [DP|DE] = [PQ|EF].", "Also [DP|DE] = [AB|DE] = [BC|EF], so PQ = BC.", "So △ABC ≅ △DPQ (SSS). Hence ∠A = ∠D, ∠B = ∠P = ∠E and ∠C = ∠Q = ∠F."] },
       { t: "eq", lines: ["△ABC ~ △DEF"] },
       { t: "note", title: "Only for triangles", s: "For triangles, one condition gives the other: equal angles give proportional sides, and proportional sides give equal angles. This is **not true for other polygons**." },
+      { t: "dia", id: "tr_ex5" },
+      ex(5, "Observe the figure and find ∠P.", ["[AB|RQ] = [3.8|7.6] = [1|2], [BC|QP] = [6|12] = [1|2], [CA|PR] = [3√3|6√3] = [1|2]", "So △ABC ~ △RQP (SSS), and ∠C = ∠P", "∠C = 180° − 80° − 60° = 40°"], "∠P = 40°"),
     ],
   },
   {
@@ -65,31 +73,9 @@ export const TRI_C: CTopic[] = [
       { t: "ul", items: ["[DP|DE] = [DQ|DF], so PQ ∥ EF (Theorem 2). Hence ∠P = ∠E and ∠Q = ∠F.", "△ABC ≅ △DPQ (SAS: AB = DP, ∠A = ∠D, AC = DQ), so ∠B = ∠P and ∠C = ∠Q.", "So ∠A = ∠D, ∠B = ∠E and ∠C = ∠F."] },
       { t: "eq", lines: ["△ABC ~ △DEF (AAA)"] },
       { t: "key", title: "RHS similarity criterion", s: "If the **hypotenuse and one side** of a right triangle are proportional to the hypotenuse and one side of another right triangle, the two triangles are **similar**." },
-    ],
-  },
-  {
-    id: "tr17", category: "Similarity criteria", title: "Solved Examples 4 to 6", heading: "Choosing the Right Criterion",
-    sub: "Look for two angles, three sides, or an angle between two sides.",
-    blocks: [
-      { t: "dia", id: "tr_ex4" },
-      ex(4, "If PQ ∥ RS, prove that △POQ ~ △SOR.", ["PQ ∥ RS, so ∠P = ∠S and ∠Q = ∠R (alternate angles)", "∠POQ = ∠SOR (vertically opposite angles)"], "△POQ ~ △SOR (AAA)"),
-      { t: "dia", id: "tr_ex5" },
-      ex(5, "Observe the figure and find ∠P.", ["[AB|RQ] = [3.8|7.6] = [1|2], [BC|QP] = [6|12] = [1|2], [CA|PR] = [3√3|6√3] = [1|2]", "So △ABC ~ △RQP (SSS), and ∠C = ∠P", "∠C = 180° − 80° − 60° = 40°"], "∠P = 40°"),
+      { t: "note", title: "Choosing the criterion", s: "Two angles: **AA**. Three side ratios: **SSS**. One angle with the sides around it: **SAS**." },
       { t: "dia", id: "tr_ex6" },
       ex(6, "In the figure, OA · OB = OC · OD. Show that ∠A = ∠C and ∠B = ∠D.", ["OA · OB = OC · OD gives [OA|OC] = [OD|OB]", "∠AOD = ∠COB (vertically opposite angles)", "So △AOD ~ △COB (SAS)"], "∠A = ∠C and ∠D = ∠B"),
-    ],
-  },
-  {
-    id: "tr18", category: "Similarity criteria", title: "Solved Examples 7 and 8", heading: "The Lamp-post and the Medians",
-    sub: "Similar triangles at work.",
-    blocks: [
-      ex(7, "A girl of height 90 cm is walking away from the base of a lamp-post at a speed of 1.2 m/s. The lamp is 3.6 m above the ground. Find the length of her shadow after 4 seconds.",
-        ["Let AB be the lamp-post, CD the girl and DE = x m her shadow.", "BD = 1.2 × 4 = 4.8 m", "∠B = ∠D = 90° and ∠E is common, so △ABE ~ △CDE (AA)", "[BE|DE] = [AB|CD], so [4.8 + x|x] = [3.6|0.9] = 4", "4.8 + x = 4x, so x = 1.6"], "Her shadow is 1.6 m long"),
-      { t: "anim", id: "tr-lamp" },
-      { t: "dia", id: "tr_lamp" },
-      { t: "dia", id: "tr_ex8" },
-      ex(8, "CM and RN are medians of △ABC and △PQR. If △ABC ~ △PQR, prove that (i) △AMC ~ △PNR (ii) [CM|RN] = [AB|PQ] (iii) △CMB ~ △RNQ.",
-        ["△ABC ~ △PQR gives [AB|PQ] = [BC|QR] = [CA|RP], ∠A = ∠P and ∠B = ∠Q.", "(i) AB = 2AM and PQ = 2PN, so [AM|PN] = [CA|RP]. With ∠MAC = ∠NPR, △AMC ~ △PNR (SAS).", "(ii) From (i), [CM|RN] = [CA|RP] = [AB|PQ].", "(iii) [CM|RN] = [AB|PQ] = [2BM|2QN] = [BM|QN], and also [CM|RN] = [BC|QR].", "So [CM|RN] = [BM|QN] = [BC|QR]."], "△CMB ~ △RNQ (SSS)"),
     ],
   },
 ];

@@ -1,4 +1,5 @@
-import { assemble, r, type Raw } from "./gen";
+import { assemble, fromNotes, r, type Raw } from "./gen";
+import { SK_ROMAN_EX } from "./romanEx";
 
 const TABLE: [number, string][] = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
 export const toRoman = (n: number): string => { let s = "", left = n; for (const [v, k] of TABLE) while (left >= v) { s += k; left -= v; } return s; };
@@ -87,4 +88,4 @@ export const SK_ROMAN_SET = assemble([
     missing([[40, 100], [25, 90], [19, 50], [99, 200], [64, 150], [45, 120]]), bracket([[90, 40, 5], [100, 80, 4], [50, 35, 6], [60, 44, 10], [200, 150, 9], [30, 6, 5]]),
     times([[15, 6], [25, 4], [12, 12], [20, 19], [45, 8], [50, 30]]), facts3, sticks([38, 27, 62, 84, 19, 56]), count([888, 1999, 2026, 3888, 444, 1110]),
     greatest([[1990, 1890, 1980, 1909], [2949, 2994, 2499, 2944]]), order([[1666, 1599, 1699, 1606], [949, 999, 909, 994]]), sum(span(0, 1, 4).map((i) => [450 + 125 * i, 350 + 60 * i] as [number, number]))],
-]);
+], fromNotes(SK_ROMAN_EX, 64));

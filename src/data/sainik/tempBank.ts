@@ -1,4 +1,5 @@
-import { assemble, num, r, type Raw } from "./gen";
+import { assemble, fromNotes, num, r, type Raw } from "./gen";
+import { SK_TEMP_EX } from "./tempEx";
 
 const F = (c: number) => (c * 9) / 5 + 32;
 const C = (f: number) => ((f - 32) * 5) / 9;
@@ -70,4 +71,4 @@ export const SK_TEMP_SET = assemble([
     range([[-6, -2, 4, 1, -9, 0, 3], [-15, -11, -18, -9, -13], [2, -4, 6, -1, 3]]),
     hourly([[-2, 3, 4], [-8, 2, 6], [4, 3, 5], [-5, 4, 3], [-12, 5, 4]]), mixK(span(27, 10, 6)), fever([38, 39, 40, 41, 36]),
     scale([[20, 220, 40], [10, 110, 60], [5, 95, 50], [20, 170, 80], [0, 80, 25], [30, 230, 75]]), cToF([-10, -20, -40, -5, -15], (c) => `A freezer is at ${c}. In °F this is:`)],
-]);
+], fromNotes(SK_TEMP_EX, 55));

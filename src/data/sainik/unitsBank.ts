@@ -1,4 +1,5 @@
-import { assemble, num, r, type Raw } from "./gen";
+import { assemble, fromNotes, num, r, type Raw } from "./gen";
+import { SK_UNITS_EX } from "./unitsEx";
 
 const q = (v: number, unit: string) => `${num(v)} ${unit}`;
 /** "3 km = ? m": big to small multiplies */
@@ -70,4 +71,4 @@ export const SK_UNITS_SET = assemble([
     floor([[5, 4, 25], [6, 5, 50], [8, 6, 40], [3, 3, 20], [10, 8, 50], [4, 3, 10], [12, 9, 30]]),
     longest([[["1.2 km", 1200], ["1150 m", 1150], ["1,25,000 cm", 1250], ["990 m", 990]], [["2.5 kg", 2500], ["2450 g", 2450], ["26,00,000 mg", 2600], ["2,300 g", 2300]], [["3 L", 3000], ["3050 mL", 3050], ["0.0029 kL", 2900], ["2,850 mL", 2850]], [["90 min", 90], ["1 h 45 min", 105], ["5,900 s", 98.333], ["80 min", 80]], [["4.05 m", 405], ["450 cm", 450], ["4,200 mm", 420], ["3.9 m", 390]]]),
     down([3, 7, 12, 25, 40], "km", "cm", 100000), up([2500000, 4000000, 750000, 1200000], "mg", "kg", 1000000)],
-]);
+], fromNotes(SK_UNITS_EX, 51));

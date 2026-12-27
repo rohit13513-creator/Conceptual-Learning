@@ -1,5 +1,5 @@
 import type { CTopic } from "../carbonNotesTypes";
-import { examples, practice } from "./build";
+import { examples } from "./build";
 import { SK_UNITS_EX as X } from "./unitsEx";
 
 export const SK_UNITS: CTopic[] = [
@@ -50,6 +50,7 @@ export const SK_UNITS: CTopic[] = [
       { t: "anim", id: "sk-square" },
       { t: "eq", lines: ["1 cm² = 100 mm²     1 m² = 10,000 cm²", "1 hectare = 10,000 m²", "1 km² = 10,00,000 m² = 100 hectares"] },
       { t: "note", title: "Common trap", s: "1 m = 100 cm, but 1 m² = **10,000 cm²** (not 100 cm²) and 1 m³ = **10,00,000 cm³**." },
+      ...examples(X, 33),
     ],
   },
   {
@@ -80,6 +81,7 @@ export const SK_UNITS: CTopic[] = [
       { t: "p", s: "₹7.50 = 750 paise; 5 dozen = 60; 3 gross = 3 × 144 = 432 = 36 dozen." },
       { t: "key", title: "Speed conversion", s: "1 km/h = [1000 m|3600 s] = [5|18] m/s." },
       { t: "ul", items: ["**km/h → m/s:** multiply by [5|18]. 72 km/h = 72 × [5|18] = 20 m/s.", "**m/s → km/h:** multiply by [18|5]. 15 m/s = 15 × [18|5] = 54 km/h."] },
+      ...examples(X, 39),
     ],
   },
   {
@@ -87,25 +89,13 @@ export const SK_UNITS: CTopic[] = [
     sub: "Carry 1000, 100 or 60, as the units ask.",
     blocks: [
       { t: "key", title: "Mixed units", s: "Write the units in columns and work from the smaller unit. Carry or borrow **1000** for km-m and kg-g, **100** for m-cm and ₹-paise, and **60** for h-min and min-s." },
-      ...examples(X, 5, 8),
       { t: "h", s: "Important facts to remember" },
       { t: "ul", items: ["Always change all quantities into the same unit before comparing, adding or ordering.", "1 m² = 10,000 cm², 1 hectare = 10,000 m², 1 m³ = 1000 L.", "1 L of water has a mass of 1 kg, and 1 mL = 1 cm³.", "1 day = 24 × 60 = 1440 minutes = 86,400 seconds; 1 week = 10,080 minutes.", "A century year is a leap year only if it is divisible by 400."] },
+      ...examples(X, 5, 6),
     ],
   },
-  ...practice("sku", X, 9, 50),
   {
     id: "sku_map", category: "Mind map", title: "Mind Map", heading: "Conversion of Units at a Glance", sub: "The whole topic on one page.",
     blocks: [{ t: "mindmap" }],
-  },
-  {
-    id: "sku_cc", category: "Competition Corner", title: "Calendar and Clock Puzzles", heading: "Competition Corner: Odd Days and Faulty Clocks",
-    sub: "Harder questions for a high rank.",
-    blocks: [
-      { t: "key", title: "Odd days", s: "The days left over after complete weeks. 365 days = 52 weeks + 1 day, so an ordinary year has **1 odd day** and a leap year has **2**." },
-      { t: "p", s: "So the same date falls one weekday later after an ordinary year, and two weekdays later when 29 February is crossed." },
-      { t: "key", title: "Clocks that gain or lose", s: "A clock that gains x minutes in an hour shows (60 + x) minutes for every 60 real minutes; a losing clock shows (60 − x)." },
-      { t: "key", title: "Chains of units", s: "Change one unit at a time and multiply the factors: km/h → m/min is × [1000|60]; L/min → mL/s is × [1000|60]." },
-      ...examples(X, 51, 60),
-    ],
   },
 ];

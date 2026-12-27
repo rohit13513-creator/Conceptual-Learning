@@ -1,5 +1,5 @@
 import type { CTopic } from "../carbonNotesTypes";
-import { examples, practice } from "./build";
+import { examples } from "./build";
 import { SK_ANGLES_EX as X } from "./anglesEx";
 
 export const SK_ANGLES: CTopic[] = [
@@ -31,6 +31,7 @@ export const SK_ANGLES: CTopic[] = [
         ["Complete angle", "exactly 360°", "One full turn of a wheel"],
       ] },
       { t: "key", title: "Reflex angle of an angle", s: "Every angle has an ‘outside’ angle: **reflex angle = 360° − the angle**. For 120°, it is 360° − 120° = 240°." },
+      ...examples(X, 3),
     ],
   },
   {
@@ -57,7 +58,7 @@ export const SK_ANGLES: CTopic[] = [
         ["Angles around a point", "Sum = 360°", "90° + 120° + 75° + 75°"],
       ] },
       { t: "note", title: "Do not mix them up", s: "**C**omplementary → **C**orner (90°). **S**upplementary → **S**traight line (180°). Only angles less than 90° have a complement." },
-      ...examples(X, 1, 3),
+      ...examples(X, 1, 2),
     ],
   },
   {
@@ -68,6 +69,7 @@ export const SK_ANGLES: CTopic[] = [
       { t: "anim", id: "sk-trisum" },
       { t: "ul", items: ["All angles acute: **acute-angled** triangle.", "One right angle: **right-angled** triangle.", "One obtuse angle: **obtuse-angled** triangle.", "A triangle can have at most one right or obtuse angle."] },
       { t: "key", title: "Quadrilateral (4 sides)", s: "The four angles add up to **360°**. Every angle of a square or a rectangle is 90°." },
+      ...examples(X, 36),
     ],
   },
   {
@@ -78,26 +80,13 @@ export const SK_ANGLES: CTopic[] = [
       { t: "ul", items: ["Minute hand: 360° in 60 minutes = **6° per minute**.", "Hour hand: 30° in 60 minutes = **½° per minute**.", "At exact hours: angle = number of hour gaps × 30°: at 3:00, 90°; at 4:00, 120°; at 6:00, 180°."] },
       { t: "anim", id: "sk-hands" },
       { t: "key", title: "Formula for any time H : M", s: "The hour hand is at 30H + ½M degrees from 12 and the minute hand at 6M degrees. So **Angle = | 30H − 5.5M |**. If the answer is more than 180°, subtract it from 360° to get the smaller angle." },
-      ...examples(X, 4, 5),
       { t: "h", s: "Important facts to remember" },
       { t: "ul", items: ["The middle letter in the name of an angle is always its vertex.", "An angle and its reflex angle add up to 360°.", "The bisectors of a linear pair are always at right angles.", "The minute hand gains 5.5° on the hour hand every minute.", "A triangle has angle sum 180°; a quadrilateral 360°.", "In 24 hours the hands are at a right angle 44 times, in a straight line (opposite) 22 times and together 22 times."] },
+      ...examples(X, 4, 5),
     ],
   },
-  ...practice("ska", X, 6, 57),
   {
     id: "ska_map", category: "Mind map", title: "Mind Map", heading: "Types of Angles at a Glance", sub: "The whole topic on one page.",
     blocks: [{ t: "mindmap" }],
-  },
-  {
-    id: "ska_cc", category: "Competition Corner", title: "Clocks and Polygons", heading: "Competition Corner: Clocks, Mirrors and Polygons",
-    sub: "Harder questions for a high rank.",
-    blocks: [
-      { t: "key", title: "When do the hands meet?", s: "The minute hand gains **5.5°** every minute. At H o’clock it is 30H degrees behind, so the hands meet after [30H|5.5] = [60H|11] minutes." },
-      { t: "key", title: "Mirror time", s: "The time seen in a mirror and the real time add up to **12:00** (or 11:60). For 3:20, the mirror shows 8:40." },
-      { t: "key", title: "Angle sum of a polygon", s: "A polygon with n sides can be cut into (n − 2) triangles from one vertex, so its angle sum is **(n − 2) × 180°**." },
-      { t: "p", s: "In a regular polygon all angles are equal, each = [(n − 2) × 180°|n]. The exterior angles of any polygon add up to 360°." },
-      { t: "key", title: "Counting angles", s: "If n rays start from one point on one side of a line, every pair of rays forms an angle, so the number of angles is [n(n − 1)|2]." },
-      ...examples(X, 58, 70),
-    ],
   },
 ];

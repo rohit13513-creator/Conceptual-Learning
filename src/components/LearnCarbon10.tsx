@@ -151,7 +151,6 @@ import { PY_B } from "../data/pyNotesB";
 import { PY_C } from "../data/pyNotesC";
 import { PY_D } from "../data/pyNotesD";
 import { TRI_A } from "../data/triNotesA";
-import { TRI_B } from "../data/triNotesB";
 import { TRI_C } from "../data/triNotesC";
 import { TRI_D } from "../data/triNotesD";
 import type { CBlock, CTopic } from "../data/carbonNotesTypes";
@@ -209,7 +208,7 @@ const CHAPTERS = {
   harmony: { topics: insertBeforeRevision([...HARM_A, ...HARM_B, ...HARM_C], DF_HARMONY), title: "How Nature Works in Harmony", mapId: "hm_mindmap", pdfUrl: "/download/downloads/Class-8-Science-How-Nature-Works-Notes.pdf" as string | undefined, pdfName: "Class-8-Science-How-Nature-Works-Notes.pdf" },
   realNumbers: { topics: [...RN_A, ...RN_B, ...RN_C, ...RN_D], title: "Real Numbers", mapId: "rn_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Real-Numbers-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Real-Numbers-Notes.pdf" },
   poly10: { topics: [...PY_A, ...PY_B, ...PY_C, ...PY_D], title: "Polynomials", mapId: "py_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Polynomials-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Polynomials-Notes.pdf" },
-  tri10: { topics: [...TRI_A, ...TRI_B, ...TRI_C, ...TRI_D], title: "Triangles", mapId: "tr_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Triangles-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Triangles-Notes.pdf" },
+  tri10: { topics: [...TRI_A, ...TRI_C, ...TRI_D], title: "Triangles", mapId: "tr_mindmap", pdfUrl: "/download/downloads/Class-10-Maths-Triangles-Notes.pdf" as string | undefined, pdfName: "Class-10-Maths-Triangles-Notes.pdf" },
   tales8: { topics: [...TD_A, ...TD_B, ...TD_C, ...TD_D, ...TD_E], title: "Tales by Dots and Lines", mapId: "td_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Tales-by-Dots-and-Lines-Notes.pdf" },
   themes8: { topics: [...GT_A, ...GT_B, ...GT_C, ...GT_D, ...GT_E], title: "Exploring Some Geometric Themes", mapId: "gt_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Geometric-Themes-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Geometric-Themes-Notes.pdf" },
   area8: { topics: [...AREA_A, ...AREA_B, ...AREA_C, ...AREA_D, ...AREA_E], title: "Area", mapId: "area_mindmap", pdfUrl: "/download/downloads/Class-8-Maths-Area-Notes.pdf" as string | undefined, pdfName: "Class-8-Maths-Area-Notes.pdf" },
