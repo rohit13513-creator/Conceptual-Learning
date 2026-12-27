@@ -3155,8 +3155,8 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
   const [chemChapter10, setChemChapter10] = useState<'reactions' | 'carbon' | 'acids' | 'metals'>('reactions');
   // Class X Physics has two chapters (Light, Electricity) -- tracked whenever preparingFor === '10th' && qbSubject === 'physics'.
   const [physicsChapter10, setPhysicsChapter10] = useState<'light' | 'electricity' | 'magnetic'>('light');
-  // Class X Maths has two chapters (Real Numbers, Polynomials).
-  const [mathsChapter10, setMathsChapter10] = useState<'real' | 'poly'>('real');
+  // Class X Maths chapters. Triangles has notes only so far (no question bank), so it is left when the notes are.
+  const [mathsChapter10, setMathsChapter10] = useState<'real' | 'poly' | 'tri'>('real');
   const [bioChapter9, setBioChapter9] = useState<'cell' | 'tissues' | 'diversity' | 'reproduction'>('cell');
   // Class IX Chemistry has two chapters (Journey Inside the Atom, Atomic Foundations of Matter).
   const [chemChapter9, setChemChapter9] = useState<'atom' | 'bond' | 'mixtures'>('atom');
@@ -3237,6 +3237,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
   // The question banks for a class are downloaded the first time one of the three screens that show
   // them is opened (not at log-in). Until then the lists are empty and those screens show a loading note.
+  useEffect(() => { if (mathsChapter10 === 'tri' && activeView !== 'mathsNotes10') setMathsChapter10('real'); }, [mathsChapter10, activeView]);
   const bankParams = useMemo(() => ({ preparingFor, qbSubject, physicsChapter9, physicsChapter10, bioChapter9, bioChapter10, chemChapter10, chemChapter9, mathsChapter8, mathsChapter9, mathsChapter10, scienceChapter8, genChapter9 }), [preparingFor, qbSubject, mathsChapter10, physicsChapter9, physicsChapter10, bioChapter9, bioChapter10, chemChapter10, chemChapter9, mathsChapter8, mathsChapter9, scienceChapter8, genChapter9]);
   // the open Class IX Science chapter, when it is one of the chapters on the newest pattern (data/s9Chapters.ts)
   const s9 = s9Of(preparingFor, qbSubject, { physics: physicsChapter9, chemistry: chemChapter9, biology: bioChapter9, foundations: genChapter9 });
@@ -5846,7 +5847,7 @@ export default function App({ initialAuthTab }: { initialAuthTab?: 'login' | 're
 
       {activeView === 'mathsNotes10' && (
         <div className="flex-1 flex flex-col overflow-hidden h-full">
-          <LearnCarbon10 key={mathsChapter10} chapter={mathsChapter10 === 'poly' ? "poly10" : "realNumbers"} isLightMode={isLightMode} onCompleteNotes={() => { setPreparingFor('10th'); setQbSubject('maths'); changeView('ncert'); }} onBack={() => changeView('hub')} />
+          <LearnCarbon10 key={mathsChapter10} chapter={mathsChapter10 === 'tri' ? "tri10" : mathsChapter10 === 'poly' ? "poly10" : "realNumbers"} isLightMode={isLightMode} onCompleteNotes={mathsChapter10 === 'tri' ? undefined : () => { setPreparingFor('10th'); setQbSubject('maths'); changeView('ncert'); }} onBack={() => changeView('hub')} />
         </div>
       )}
 

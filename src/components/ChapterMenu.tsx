@@ -30,7 +30,7 @@ export type NotesMenuActions = {
   setPhysicsChapter10: (v: P10) => void;
   setChemChapter10: (v: C10) => void;
   setBioChapter10: (v: B10) => void;
-  setMathsChapter10: (v: 'real' | 'poly') => void;
+  setMathsChapter10: (v: 'real' | 'poly' | 'tri') => void;
 };
 
 type Props = {
@@ -175,6 +175,8 @@ export default function ChapterMenu({ menuId, title, icon, mode, practiceView = 
           branch('c10>maths', 'Maths', [
             leaf('rn', 'Real Numbers', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('real'); changeView(dest('mathsNotes10')); }),
             leaf('po', 'Polynomials', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('poly'); changeView(dest('mathsNotes10')); }),
+            // Triangles has notes only so far, so it is offered under Notes and not under the practice tabs
+            ...(notes ? [leaf('tr', 'Triangles', () => { setPreparingFor('10th'); setQbSubject('maths'); setMathsChapter10('tri'); changeView('mathsNotes10'); })] : []),
           ]),
           branch('c10>science', 'Science', [
             branch('c10>science>physics', 'Physics', [
