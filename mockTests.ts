@@ -24,7 +24,7 @@ export interface MockTest {
 export interface MockSeries { classLabel: MockClass; title: string; summary: string; totalTests?: number }
 
 export const MOCK_SERIES_LIST: MockSeries[] = [
-  { classLabel: "X", title: "Class X Mock Test Series", summary: "7 Maths and Science tests till the Board examinations.", totalTests: 7 },
+  { classLabel: "X", title: "Class X Mock Test Series", summary: "8 Maths and Science tests till the Board examinations.", totalTests: 8 },
   { classLabel: "IX", title: "Class IX Mock Test Series", summary: "Mock tests for Class IX, written offline." },
 ];
 export const seriesFor = (classLabel: unknown): MockSeries | undefined => MOCK_SERIES_LIST.find((s) => s.classLabel === classLabel);
@@ -132,6 +132,14 @@ export const MOCK_TESTS: MockTest[] = [
     maxMarks: 80,
     paperFile: "mock-x-science-1-paper.pdf",
     solutionsFile: "mock-x-science-1-solutions.pdf",
+  },
+  {
+    id: "x-maths-4",
+    classLabel: "X",
+    number: 8,
+    title: "Maths Mock Test 4",
+    subject: "Mathematics (Standard): full syllabus",
+    date: "2027-01-03",
   },
   {
     id: "ix-maths-1",
