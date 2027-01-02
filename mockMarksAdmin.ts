@@ -1,7 +1,8 @@
 // The teacher's marks sheet for the mock tests (admin panel: "Enter Mock Test Marks"), used by the two /api/admin/mock-marks routes.
 // "Save" keeps the entries in a private draft file; only "Publish" changes what students see. The version of the results being replaced is
 // kept in a backup file. The storage is passed in, so that all of this is tested without the live site (scripts/test-mock-results.mts).
-import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
+import { MOCK_TESTS } from "./mockTests.js";
+import type { MockClass } from "./mockTests.js";
 import { marksSheet, sheetProblems, resultFromSheet, hasAnswerCounts, normName, tidyName } from "./mockResults.js";
 import type { MockResults, MarksEntry } from "./mockResults.js";
 
@@ -13,21 +14,21 @@ export interface MarksStore {
   /** the text of a private file, or null when the file does not exist. It must THROW on any other failure. */
   read(name: string): Promise<string | null>;
   write(name: string, text: string): Promise<void>;
-  /** the names on the approved accounts of the students of the mock test class */
-  classNames(): Promise<string[]>;
+  /** the names on the approved accounts of the students of one class */
+  classNames(classLabel: MockClass): Promise<string[]>;
 }
 export interface Reply { status: number; body: any }
 type Drafts = Record<string, { savedAt: string; entries: MarksEntry[] }>;
 
-export const marksTests = () => MOCK_TESTS.filter((t) => t.classLabel === MOCK_SERIES.classLabel && t.maxMarks)
-  .map((t) => ({ id: t.id, number: t.number, title: t.title, date: t.date, maxMarks: t.maxMarks as number }));
+export const marksTests = () => MOCK_TESTS.filter((t) => t.maxMarks)
+  .map((t) => ({ id: t.id, classLabel: t.classLabel, number: t.number, title: `Class ${t.classLabel} ${t.title}`, date: t.date, maxMarks: t.maxMarks as number }));
 
-async function load(store: MarksStore, testId: string) {
+async function load(store: MarksStore, testId: string, classLabel: MockClass) {
   const resultsText = await store.read(RESULTS_FILE);
   const results: MockResults = resultsText ? JSON.parse(resultsText) : {};
   const draftText = await store.read(DRAFT_FILE);
   const drafts: Drafts = draftText ? JSON.parse(draftText) : {};
-  const classNames = await store.classNames();
+  const classNames = await store.classNames(classLabel);
   if (!classNames.length) throw new Error("the class list came back empty");
   const result = results[testId];
   const rows = marksSheet(result, drafts[testId]?.entries, classNames);
@@ -41,7 +42,7 @@ export async function getMarks(store: MarksStore, testId: string): Promise<Reply
   const test = marksTests().find((t) => t.id === testId);
   if (!test) return { status: 404, body: { error: "That test was not found." } };
   try {
-    const s = await load(store, testId);
+    const s = await load(store, testId, test.classLabel);
     return { status: 200, body: { test, rows: s.rows, published: !!s.result, readOnly: hasAnswerCounts(s.result), draftSavedAt: s.drafts[testId]?.savedAt || null, sameName: s.sameName } };
   } catch (e: any) {
     console.error("Marks sheet could not be read:", e?.message);
@@ -56,7 +57,7 @@ export async function postMarks(store: MarksStore, input: any): Promise<Reply> {
   if (!Array.isArray(entries) || entries.length === 0 || entries.length > 1000) return { status: 400, body: { error: "No marks were received." } };
   const refuse = (status: number, error: string): Reply => ({ status, body: { error } });
   try {
-    const s = await load(store, test.id);
+    const s = await load(store, test.id, test.classLabel);
     if (hasAnswerCounts(s.result)) return refuse(400, "This result records correct and wrong answers, so it cannot be changed here.");
     if (s.sameName.length) return refuse(409, `Two student accounts have the same name (${s.sameName.join(", ")}). Change one name first, so that each gets the right marks.`);
     const byKey = new Map<string, any>(entries.map((e: any) => [String(e?.key || ""), e]));

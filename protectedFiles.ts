@@ -3,7 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { verifyToken, readCookie, SESSION_COOKIE } from "./sessionToken.js";
-import { findMockTest } from "./mockTests.js";
+import { findMockTest, isReleased } from "./mockTests.js";
 
 // Serves the study material that must only be visible after login:
 //   kind "a"  the website's notes / question-bank code files   (any approved, logged-in account)
@@ -114,6 +114,8 @@ export async function handleProtected(req: IncomingMessage, res: ServerResponse,
     if (!mayDownload) return send(res, 403, "PDF downloads are available to offline (classroom) students only.");
     const [bucket, file, ...rest] = rel.split("/");
     if (rest.length || !bucket || !file || !DOWNLOAD_BUCKETS.has(bucket) || !SAFE_PDF.test(file)) return send(res, 400, "Bad request");
+    // the Mock Test PDFs share this folder and are opened only through kind "m", which checks class and release time
+    if (file.toLowerCase().startsWith("mock-")) return send(res, 404, "Not found");
     const signed = await deps.signStorage(bucket, file, 120);
     if (!signed) return send(res, 404, "Not found");
     res.statusCode = 302;
@@ -128,6 +130,7 @@ export async function handleProtected(req: IncomingMessage, res: ServerResponse,
     const test = findMockTest(testId || "");
     if (rest.length || !test || (which !== "paper" && which !== "key" && which !== "solutions") || (action !== undefined && action !== "download")) return send(res, 400, "Bad request");
     if (user.role !== "admin" && user.studentClass !== test.classLabel) return send(res, 403, "This test is not part of your class.");
+    if (user.role !== "admin" && !isReleased(test)) return send(res, 403, "This is not open yet. Please try again a little later.");
     const fileName = which === "paper" ? test.paperFile : which === "key" ? test.keyFile : test.solutionsFile;
     if (!fileName || !SAFE_PDF.test(fileName)) return send(res, 404, "Not available yet.");
     // Opening is for every student of the class (they need the paper to take the test); a saved copy follows the

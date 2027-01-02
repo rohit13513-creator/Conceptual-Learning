@@ -1,10 +1,13 @@
 // The Class X Mock Test Series shown on the home page. Shared by the server (which hands out the list and the PDFs
 // after login) and the checks. To add a test: upload its PDFs with  node scripts/upload-mock-test.mjs  and add an entry
 // below. Dates are the day of the test (YYYY-MM-DD). A test with no PDF files yet is shown as an upcoming test.
+export type MockClass = "X" | "IX";
+
 export interface MockTest {
   id: string;
-  classLabel: "X";
-  number: number; // 1 to 7
+  classLabel: MockClass;
+  releaseAt?: string; // e.g. "2027-01-02T17:45:00+05:30": students cannot see or open the PDFs before this moment
+  number: number; // counted separately for each class
   title: string;
   subject: string;
   date: string;
@@ -18,12 +21,16 @@ export interface MockTest {
   award?: { headline: string; conditions: string[] }; // a prize announced for the test, shown on its card with its conditions
 }
 
-export const MOCK_SERIES = {
-  classLabel: "X" as const,
-  title: "Class X Mock Test Series",
-  summary: "7 Maths and Science tests till the Board examinations.",
-  totalTests: 7,
-};
+export interface MockSeries { classLabel: MockClass; title: string; summary: string; totalTests?: number }
+
+export const MOCK_SERIES_LIST: MockSeries[] = [
+  { classLabel: "X", title: "Class X Mock Test Series", summary: "7 Maths and Science tests till the Board examinations.", totalTests: 7 },
+  { classLabel: "IX", title: "Class IX Mock Test Series", summary: "Mock tests for Class IX, written offline." },
+];
+export const seriesFor = (classLabel: unknown): MockSeries | undefined => MOCK_SERIES_LIST.find((s) => s.classLabel === classLabel);
+
+/** false while the PDFs of a test are still held back from students */
+export const isReleased = (t: Pick<MockTest, "releaseAt">, now = Date.now()): boolean => !t.releaseAt || now >= Date.parse(t.releaseAt);
 
 export const MOCK_TESTS: MockTest[] = [
   {
@@ -125,6 +132,30 @@ export const MOCK_TESTS: MockTest[] = [
     maxMarks: 80,
     paperFile: "mock-x-science-1-paper.pdf",
     solutionsFile: "mock-x-science-1-solutions.pdf",
+  },
+  {
+    id: "ix-maths-1",
+    classLabel: "IX",
+    number: 1,
+    title: "Maths Mock Test",
+    subject: "Mathematics",
+    date: "2027-01-02",
+    startTime: "15:00",
+    durationMinutes: 150,
+    maxMarks: 80,
+    releaseAt: "2027-01-02T17:45:00+05:30",
+    note: "Paper of 38 questions in five sections. Calculator is not allowed.",
+    paperFile: "mock-ix-maths-1-paper.pdf",
+    keyFile: "mock-ix-maths-1-key.pdf",
+    award: {
+      headline: "Cash award for the student who ranks first in this test, on these conditions:",
+      conditions: [
+        "The student must have the highest marks in the test.",
+        "The marks must be 72 or more out of 80.",
+        "The academic profile in the Profile section must be complete.",
+        "The student must have written the test offline.",
+      ],
+    },
   },
 ];
 

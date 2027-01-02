@@ -25,13 +25,16 @@ interface MockTestInfo {
   id: string; number: number; title: string; subject: string; date: string; startTime?: string | null;
   durationMinutes: number | null; maxMarks: number | null; note: string | null; hasPaper: boolean; hasKey: boolean; hasSolutions: boolean;
   award: { headline: string; conditions: string[] } | null;
+  opensAt?: string | null;   // the PDFs are held back until this moment
   result: MockResultInfo | null;
 }
 const num = (n: number) => (Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100));
 const hasCounts = (r: MockResultInfo) => !!r.all?.some((x) => x.correct !== undefined);
 const joinNames = (names: string[]) => (names.length <= 1 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]);
-interface MockTestsResponse { series: { title: string; summary: string; totalTests: number } | null; tests: MockTestInfo[]; canDownload: boolean; isAdmin?: boolean }
+interface MockGroup { series: { title: string; summary: string; totalTests: number | null }; tests: MockTestInfo[] }
+interface MockTestsResponse { series: MockGroup['series'] | null; tests: MockTestInfo[]; groups?: MockGroup[]; canDownload: boolean; isAdmin?: boolean }
 
+const clock = (iso: string) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
 const todayIST = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 const prettyDuration = (m: number) => (m >= 60 && m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m > 60 ? `${Math.floor(m / 60)} hour${m < 120 ? '' : 's'} ${m % 60} minutes` : `${m} minutes`);
 const prettyDate =(iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -52,6 +55,16 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
       .catch(() => { /* the upload box simply shows no earlier upload */ });
   };
 
+  const [reload, setReload] = useState(0);
+  // when a paper is being held back, ask again at its release time, so that an open page shows it without a refresh
+  useEffect(() => {
+    const waits = (data?.groups || []).flatMap((g) => g.tests).map((t) => (t.opensAt ? Date.parse(t.opensAt) - Date.now() : Infinity));
+    const next = Math.min(Infinity, ...waits);
+    if (next > 12 * 3600_000) return;
+    const timer = setTimeout(() => setReload((n) => n + 1), Math.max(next, 0) + 3000 + Math.random() * 5000);
+    return () => clearTimeout(timer);
+  }, [data]);
+
   useEffect(() => {
     let cancelled = false;
     fetch('/api/mock-tests', { headers: { Authorization: `Bearer ${token}` } })
@@ -59,9 +72,11 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
       .then((d) => { if (!cancelled && d) { setData(d); if (d.series && !d.isAdmin) loadSheets(); } })
       .catch(() => { /* the section simply stays hidden */ });
     return () => { cancelled = true; };
-  }, [token]);
+  }, [token, reload]);
 
-  if (!data || !data.series || data.tests.length === 0) return null;
+  if (!data || !data.series) return null;
+  const groups = (data.groups || [{ series: data.series, tests: data.tests }]).filter((g) => g.tests.length > 0);
+  if (!groups.length) return null;
   const light = isLightMode;
   const today = todayIST();
   const heading = light ? 'text-slate-900' : 'text-white';
@@ -177,23 +192,23 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
     );
   };
 
-  return (
-    <div className={`border rounded-2xl p-5 shadow-lg ${light ? 'bg-white border-slate-200' : 'bg-slate-900/60 border-slate-800'}`}>
+  const card = ({ series, tests }: MockGroup) => (
+    <div key={series.title} className={`border rounded-2xl p-5 shadow-lg ${light ? 'bg-white border-slate-200' : 'bg-slate-900/60 border-slate-800'}`}>
       <div className="flex items-start gap-3">
         <span className="shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center bg-gradient-to-br from-amber-300 to-orange-400 shadow-lg shadow-amber-500/20"><ClipboardCheck className="w-6 h-6 text-slate-950" /></span>
         <div>
-          <h2 className={`text-base font-black ${heading}`}>{data.series.title}</h2>
-          <p className={`text-xs font-semibold mt-0.5 ${muted}`}>{data.series.summary}</p>
+          <h2 className={`text-base font-black ${heading}`}>{series.title}</h2>
+          <p className={`text-xs font-semibold mt-0.5 ${muted}`}>{series.summary}</p>
         </div>
       </div>
 
       <div className="mt-4 space-y-4">
-        {[...data.tests].sort((a, b) => b.number - a.number).map((t) => {
+        {[...tests].sort((a, b) => b.number - a.number).map((t) => {
           const upcoming = isUpcoming(t, today);
           return (
             <div key={t.id} className={`rounded-xl border p-4 space-y-3 ${light ? 'bg-slate-50 border-slate-200' : 'bg-slate-950/60 border-slate-800'}`}>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500">Test {t.number} of {data.series!.totalTests}</span>
+                <span className="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500">Test {t.number}{series.totalTests ? ` of ${series.totalTests}` : ''}</span>
                 {upcoming && <span className="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-500">Upcoming</span>}
               </div>
               <div>
@@ -222,7 +237,7 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
                   {t.hasSolutions && fileRow(t, 'solutions', 'Solutions', BookOpenCheck)}
                 </div>
               ) : (
-                <p className={`text-xs font-semibold ${muted}`}>{upcoming ? 'This test will be held offline.' : 'The question paper will be added here soon.'}</p>
+                <p className={`text-xs font-semibold ${muted}`}>{t.opensAt ? `The question paper and answer key will open here at ${clock(t.opensAt)}.` : upcoming ? 'This test will be held offline.' : 'The question paper will be added here soon.'}</p>
               )}
 
               {t.result ? (
@@ -252,4 +267,6 @@ export function MockTestSeries({ token, isLightMode }: { token: string; isLightM
       <p className={`text-[11px] font-semibold mt-3 ${muted}`}>Notice of the next test will be shown here before it is held.</p>
     </div>
   );
+
+  return <div className="space-y-5">{groups.map(card)}</div>;
 }

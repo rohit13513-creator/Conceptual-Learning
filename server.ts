@@ -17,7 +17,7 @@ import { makeStudentRefs } from "./studentRef.js";
 import { VERIFY_SYSTEM, VERIFY_TOOL, buildClaimText, decideVerification } from "./marksVerification.js";
 import { signMarksReviewToken, verifyMarksReviewToken } from "./marksReviewToken.js";
 import { COUNTRIES, statesOf, citiesOf } from "./places.js";
-import { MOCK_SERIES, MOCK_TESTS } from "./mockTests.js";
+import { MOCK_SERIES_LIST, MOCK_TESTS, seriesFor, isReleased } from "./mockTests.js";
 import { MAX_SHEET_PART_BYTES, MAX_SHEET_PARTS, sheetFolder, sheetPartName, sheetBaseName, parseSheetPart, sheetStatus, mockTestIsOver } from "./mockAnswerSheets.js";
 import { mockResultView } from "./mockResults.js";
 import type { MockResults } from "./mockResults.js";
@@ -9080,29 +9080,39 @@ function buildApp(): express.Express {
     const { data: row } = await supabase.from("users").select("name, student_class, student_type, role").eq("email", auth.email).maybeSingle();
     if (!row) return res.status(404).json({ error: "Account not found." });
     const isAdmin = row.role === "admin";
-    if (!isAdmin && row.student_class !== MOCK_SERIES.classLabel) return res.json({ series: null, tests: [], canDownload: false });
+    // a student sees the series of his or her own class; the teacher sees every series
+    const own = seriesFor(row.student_class);
+    const shown = isAdmin ? MOCK_SERIES_LIST : own ? [own] : [];
+    if (!shown.length) return res.json({ series: null, tests: [], groups: [], canDownload: false });
     // The published results. A student gets the top three and only his or her own row; the teacher gets every row and the names of the
-    // Class X students who are not in the result (they did not attempt the test).
+    // students of that class who are not in the result (they did not attempt the test).
     const MOCK_RESULTS = await loadMockResults();
-    let classNames: string[] | null = null;
-    if (isAdmin && Object.keys(MOCK_RESULTS).length > 0) {
-      const { data: cls } = await supabase.from("users").select("name").eq("student_class", MOCK_SERIES.classLabel).eq("role", "student").eq("status", "approved");
-      classNames = (cls || []).map((u: any) => String(u.name || "").trim()).filter(Boolean);
+    const groups: any[] = [];
+    for (const series of shown) {
+      let classNames: string[] | null = null;
+      if (isAdmin && Object.keys(MOCK_RESULTS).length > 0) {
+        const { data: cls } = await supabase.from("users").select("name").eq("student_class", series.classLabel).eq("role", "student").eq("status", "approved");
+        classNames = (cls || []).map((u: any) => String(u.name || "").trim()).filter(Boolean);
+      }
+      const resultFor = (testId: string, maxMarks: number) => {
+        const r = MOCK_RESULTS[testId];
+        return r ? mockResultView(r, maxMarks, { isAdmin, name: row.name, classNames }) : null;
+      };
+      groups.push({
+        series: { title: series.title, summary: series.summary, totalTests: series.totalTests ?? null },
+        tests: MOCK_TESTS.filter((t) => t.classLabel === series.classLabel).map((t) => {
+          const open = isAdmin || isReleased(t); // before the release time a student is not even told which files there are
+          return {
+            id: t.id, number: t.number, title: t.title, subject: t.subject, date: t.date, startTime: t.startTime ?? null, durationMinutes: t.durationMinutes ?? null,
+            maxMarks: t.maxMarks ?? null, note: t.note || null, hasPaper: open && !!t.paperFile, hasKey: open && !!t.keyFile, hasSolutions: open && !!t.solutionsFile, award: t.award || null,
+            opensAt: isReleased(t) ? null : t.releaseAt ?? null,
+            result: t.maxMarks ? resultFor(t.id, t.maxMarks) : null,
+          };
+        }),
+      });
     }
-    const resultFor = (testId: string, maxMarks: number) => {
-      const r = MOCK_RESULTS[testId];
-      return r ? mockResultView(r, maxMarks, { isAdmin, name: row.name, classNames }) : null;
-    };
-    return res.json({
-      series: { title: MOCK_SERIES.title, summary: MOCK_SERIES.summary, totalTests: MOCK_SERIES.totalTests },
-      canDownload: isAdmin || row.student_type !== "online",
-      isAdmin,
-      tests: MOCK_TESTS.filter((t) => t.classLabel === MOCK_SERIES.classLabel).map((t) => ({
-        id: t.id, number: t.number, title: t.title, subject: t.subject, date: t.date, startTime: t.startTime ?? null, durationMinutes: t.durationMinutes ?? null,
-        maxMarks: t.maxMarks ?? null, note: t.note || null, hasPaper: !!t.paperFile, hasKey: !!t.keyFile, hasSolutions: !!t.solutionsFile, award: t.award || null,
-        result: t.maxMarks ? resultFor(t.id, t.maxMarks) : null,
-      })),
-    });
+    res.setHeader("Cache-Control", "no-store");
+    return res.json({ series: groups[0].series, tests: groups[0].tests, groups, canDownload: isAdmin || row.student_type !== "online", isAdmin });
   });
 
   // ── The teacher's marks sheet for the mock tests (admin panel: "Enter Mock Test Marks") ──
@@ -9123,8 +9133,8 @@ function buildApp(): express.Express {
       const { error } = await supabase.storage.from("downloads").upload(name, Buffer.from(text), { contentType: "application/json", upsert: true });
       if (error) throw new Error(error.message);
     },
-    async classNames() {
-      const { data, error } = await supabase.from("users").select("name").eq("student_class", MOCK_SERIES.classLabel).eq("role", "student").eq("status", "approved");
+    async classNames(classLabel) {
+      const { data, error } = await supabase.from("users").select("name").eq("student_class", classLabel).eq("role", "student").eq("status", "approved");
       if (error) throw new Error(error.message);
       return (data || []).map((u: any) => String(u.name || "").trim()).filter(Boolean);
     },
@@ -9165,9 +9175,9 @@ function buildApp(): express.Express {
     if (!auth) return;
     if (rateLimited(req, res, "mock-sheet", 60, 60 * 60_000, auth.email, false)) return;
     const { data: me } = await supabase.from("users").select("student_class, role, status, name").eq("email", auth.email).maybeSingle();
-    if (!me || me.role !== "student" || me.student_class !== MOCK_SERIES.classLabel) return res.status(403).json({ error: "Only Class X students upload answer sheets for the mock tests." });
+    if (!me || me.role !== "student" || !seriesFor(me.student_class)) return res.status(403).json({ error: "Only students of a mock test class upload answer sheets." });
     const test = MOCK_TESTS.find((t) => t.id === String(req.body.testId || ""));
-    if (!test || test.classLabel !== MOCK_SERIES.classLabel) return res.status(404).json({ error: "Which test is this for?" });
+    if (!test || test.classLabel !== me.student_class) return res.status(404).json({ error: "Which test is this for?" });
     if (!mockTestIsOver(test)) return res.status(400).json({ error: "You can upload your answer sheet once the test is over." });
     const n = Number(req.body.part), m = Number(req.body.parts);
     if (!Number.isInteger(n) || !Number.isInteger(m) || n < 1 || m < n || m > MAX_SHEET_PARTS) return res.status(400).json({ error: "Your answer sheet is too long to upload in one go. Please upload it in two turns." });
@@ -9196,7 +9206,8 @@ function buildApp(): express.Express {
     res.setHeader("Cache-Control", "no-store");
     const sheets: Record<string, { uploaded: boolean; partial: boolean; parts: number; at: string | null }> = {};
     try {
-      for (const t of MOCK_TESTS.filter((x) => x.classLabel === MOCK_SERIES.classLabel && mockTestIsOver(x))) {
+      const { data: me } = await supabase.from("users").select("student_class").eq("email", auth.email).maybeSingle();
+      for (const t of MOCK_TESTS.filter((x) => x.classLabel === me?.student_class && mockTestIsOver(x))) {
         const s = sheetStatus(await listSheetFolder(sheetFolder(t.id, studentRefs.refOf(auth.email))));
         sheets[t.id] = { uploaded: s.uploaded, partial: s.partial, parts: s.parts, at: s.at };
       }
@@ -9228,7 +9239,7 @@ function buildApp(): express.Express {
         uploaded.push({ ref, file: first, name: (email && nameOf.get(email.toLowerCase())) || "(student not found)", parts: s.parts, complete: s.uploaded, at: s.at, kb: Math.round(s.bytes / 1024) });
       }
       uploaded.sort((a, b) => a.name.localeCompare(b.name));
-      const { data: cls } = await supabase.from("users").select("name").eq("student_class", MOCK_SERIES.classLabel).eq("role", "student").eq("status", "approved");
+      const { data: cls } = await supabase.from("users").select("name").eq("student_class", test.classLabel).eq("role", "student").eq("status", "approved");
       const done = new Set(uploaded.filter((u) => u.complete).map((u) => u.name.toLowerCase().trim()));
       const missing = (cls || []).map((u: any) => String(u.name || "").trim()).filter((n: string) => n && !done.has(n.toLowerCase())).sort((a: string, b: string) => a.localeCompare(b));
       return res.json({ uploaded, missing });
