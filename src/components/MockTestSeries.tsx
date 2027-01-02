@@ -39,11 +39,14 @@ const todayIST = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/
 const prettyDuration = (m: number) => (m >= 60 && m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m > 60 ? `${Math.floor(m / 60)} hour${m < 120 ? '' : 's'} ${m % 60} minutes` : `${m} minutes`);
 const prettyDate =(iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const prettyTime = (hhmm: string) => { const [h, m] = hhmm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
-// A test with a start time is still to come until it is over (India time); without one, until its day arrives, and on
-// the day itself too while its paper (marks) is not announced yet.
-const isUpcoming = (t: MockTestInfo, today: string) => (t.startTime
-  ? Date.now() < new Date(`${t.date}T${t.startTime}:00+05:30`).getTime() + (t.durationMinutes ?? 0) * 60000
-  : t.date > today || (t.date === today && t.maxMarks == null));
+// A test with a start time is still to come until it is over (India time); without one, until its day arrives. While its
+// paper is not announced yet (no duration, no marks) we do not know when it ends, so it stays "Upcoming" all that day.
+const isUpcoming = (t: MockTestInfo, today: string) => {
+  if (t.durationMinutes == null && t.maxMarks == null) return t.date >= today;
+  return t.startTime
+    ? Date.now() < new Date(`${t.date}T${t.startTime}:00+05:30`).getTime() + (t.durationMinutes ?? 0) * 60000
+    : t.date > today;
+};
 
 export function MockTestSeries({ token, isLightMode }: { token: string; isLightMode: boolean }) {
   const [data, setData] = useState<MockTestsResponse | null>(null);
